@@ -19,6 +19,7 @@
       --calendar-line: #b5aaa0;
       --calendar-text: #6f675f;
       --cream-text: #fffaf3;
+      --wishes-bg: #6b2d1a;
     }
 
     * {
@@ -62,7 +63,6 @@
       container-type: inline-size;
     }
 
-    /* SVG-сердце: плавное появление сбоку */
     .heart-svg {
       position: absolute;
       inset: 0;
@@ -92,7 +92,6 @@
       }
     }
 
-    /* Текст строго прямо, белый, сдвинут правее */
     .heart-text {
       position: absolute;
       top: 14.2%;
@@ -387,7 +386,6 @@
       filter: blur(0);
     }
 
-    /* Абзац по центру, минимальные отступы по краям */
     .invite-paragraph {
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
@@ -447,7 +445,6 @@
       filter: blur(0);
     }
 
-    /* Календарная лента */
     .calendar-strip {
       position: relative;
       width: min(100%, 440px);
@@ -525,7 +522,6 @@
     .date-block.is-visible .cal-cell:nth-child(2) .cal-day { transition-delay: 0.42s; }
     .date-block.is-visible .cal-cell:nth-child(3) .cal-day { transition-delay: 0.52s; }
 
-    /* Двойное контурное сердце от руки — мягкая плавная пульсация */
     .cal-heart-svg {
       position: absolute;
       left: 50%;
@@ -742,7 +738,6 @@
       padding: 1cqw 0;
     }
 
-    /* Центральная вертикальная линия */
     .timeline::before {
       content: "";
       position: absolute;
@@ -774,7 +769,6 @@
       align-items: start;
     }
 
-    /* Точка на линии */
     .timeline-dot {
       position: absolute;
       left: 50%;
@@ -810,7 +804,6 @@
         filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Правые пункты выезжают справа */
     .timeline-item.right .timeline-content {
       grid-column: 2;
       text-align: left;
@@ -818,7 +811,6 @@
       transform: translateX(42px);
     }
 
-    /* Левые пункты выезжают слева */
     .timeline-item.left .timeline-content {
       grid-column: 1;
       text-align: right;
@@ -833,7 +825,6 @@
       filter: blur(0);
     }
 
-    /* Строгая очерёдность появления с каждой стороны */
     .schedule-block.is-visible .timeline-item:nth-child(1) .timeline-content { transition-delay: 0.42s; }
     .schedule-block.is-visible .timeline-item:nth-child(2) .timeline-content { transition-delay: 0.92s; }
     .schedule-block.is-visible .timeline-item:nth-child(3) .timeline-content { transition-delay: 1.42s; }
@@ -868,15 +859,15 @@
       color: #6d533f;
     }
 
-    /* ================= БЛОК ДРЕСС-КОД ================= */
+    /* ================= БЛОК ДРЕСС-КОД (ПОСЛЕ ПРОГРАММЫ, КВАДРАТНОЕ ФОТО ВПЛОТНУЮ К ПРАВОМУ КРАЮ) ================= */
     .dresscode-block {
       width: calc(100% + 8cqw);
       margin-inline: -4cqw;
-      padding: 4cqw 4cqw 0;
+      padding: 2cqw 0;
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
-      gap: 3.5cqw;
+      gap: 0;
       text-align: left;
       position: relative;
     }
@@ -884,17 +875,18 @@
     .dress-left {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      padding-left: 2cqw;
+      align-items: center;
+      justify-content: center;
+      padding: 2cqw 3.5cqw 2cqw 4.5cqw;
     }
 
     .dress-hint {
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
-      font-size: clamp(0.58rem, 2.15cqw, 0.72rem);
+      font-size: clamp(0.58rem, 2.1cqw, 0.72rem);
       color: #c9c0b8;
       letter-spacing: 0.01em;
-      margin-bottom: 5cqw;
+      margin-bottom: 4.5cqw;
       opacity: 0;
       transform: translateY(10px);
       transition:
@@ -910,12 +902,13 @@
     .dress-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
-      font-size: clamp(1.15rem, 5.2cqw, 1.65rem);
+      font-size: clamp(1.1rem, 4.9cqw, 1.55rem);
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--cappuccino-dark);
       line-height: 1.12;
-      margin-bottom: 3.5cqw;
+      margin-bottom: 3.2cqw;
+      text-align: center;
       opacity: 0;
       transform: translateX(-18px);
       filter: blur(3px);
@@ -934,11 +927,11 @@
     .dress-text {
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
-      font-size: clamp(0.76rem, 3.05cqw, 0.96rem);
+      font-size: clamp(0.72rem, 2.9cqw, 0.92rem);
       line-height: 1.52;
       color: #5a4230;
       text-align: center;
-      margin-bottom: 5.5cqw;
+      margin-bottom: 5cqw;
       opacity: 0;
       transform: translateY(14px);
       transition:
@@ -951,11 +944,11 @@
       transform: translateY(0);
     }
 
-    /* Цветовые образцы палитры */
     .palette-swatches {
       display: flex;
-      gap: 1.6cqw;
+      gap: 1.5cqw;
       width: 100%;
+      max-width: 180px;
       opacity: 0;
       transform: translateY(12px);
       transition:
@@ -980,13 +973,14 @@
       transform: translateY(-2px) scale(1.04);
     }
 
-    /* Правая колонка с фото-галереей образов */
+    /* Квадратное фото без отступа справа */
     .dress-gallery-wrap {
       position: relative;
       width: 100%;
-      height: clamp(320px, 76cqw, 500px);
+      aspect-ratio: 1 / 1;
       overflow: hidden;
       background-color: #e7ddd0;
+      margin-right: 0;
       opacity: 0;
       transform: translateX(22px);
       transition:
@@ -1030,10 +1024,9 @@
       pointer-events: none;
     }
 
-    /* Точки-индикаторы под/поверх галереи */
     .dress-dots {
       position: absolute;
-      bottom: 2.4cqw;
+      bottom: 2.2cqw;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -1057,6 +1050,161 @@
     .dress-dot.active {
       background-color: #ffffff;
       transform: scale(1.3);
+    }
+
+    /* ================= БЛОК ПОЖЕЛАНИЯ И ДЕТАЛИ ================= */
+    .wishes-block {
+      position: relative;
+      width: calc(100% + 8cqw);
+      margin-inline: -4cqw;
+      margin-top: 5cqw;
+      padding-top: 13.5cqw;
+    }
+
+    .wishes-photos {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88cqw;
+      height: 28cqw;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .wish-photo {
+      position: absolute;
+      width: 25cqw;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      padding: 1.1cqw;
+      border-radius: 2px;
+      box-shadow: 0 8px 20px rgba(45, 22, 10, 0.28);
+      opacity: 0;
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition:
+        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wish-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.12) saturate(0.92) contrast(0.98);
+    }
+
+    .wish-photo.photo-left {
+      left: 7.5cqw;
+      top: 2.2cqw;
+      z-index: 2;
+      transform: translateY(-28px) scale(0.84) rotate(-14deg);
+    }
+
+    .wish-photo.photo-center {
+      left: 50%;
+      margin-left: -12.5cqw;
+      top: 4.6cqw;
+      z-index: 4;
+      transform: translateY(-36px) scale(0.86) rotate(6deg);
+    }
+
+    .wish-photo.photo-right {
+      right: 7.5cqw;
+      top: 2.2cqw;
+      z-index: 3;
+      transform: translateY(-28px) scale(0.84) rotate(16deg);
+    }
+
+    .wishes-block.is-visible .wish-photo.photo-left {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(-9deg);
+      transition-delay: 0.18s;
+    }
+
+    .wishes-block.is-visible .wish-photo.photo-center {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(2.5deg);
+      transition-delay: 0.34s;
+    }
+
+    .wishes-block.is-visible .wish-photo.photo-right {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(11.5deg);
+      transition-delay: 0.5s;
+    }
+
+    .wishes-block.is-visible .wish-photo.photo-left:hover {
+      z-index: 6;
+      transform: translateY(-4px) scale(1.04) rotate(-7deg);
+      transition-delay: 0s;
+    }
+
+    .wishes-block.is-visible .wish-photo.photo-center:hover {
+      z-index: 6;
+      transform: translateY(-4px) scale(1.04) rotate(1deg);
+      transition-delay: 0s;
+    }
+
+    .wishes-block.is-visible .wish-photo.photo-right:hover {
+      z-index: 6;
+      transform: translateY(-4px) scale(1.04) rotate(9.5deg);
+      transition-delay: 0s;
+    }
+
+    .wishes-card {
+      background-color: var(--wishes-bg);
+      color: var(--cream-text);
+      padding: 17.5cqw 6.5cqw 9.5cqw;
+      text-align: center;
+    }
+
+    .wishes-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.35rem, 6.4cqw, 2.05rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.16;
+      color: #fffaf3;
+      margin-bottom: 3.4cqw;
+      opacity: 0;
+      transform: translateY(16px);
+      filter: blur(3px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s,
+        filter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+    }
+
+    .wishes-block.is-visible .wishes-title {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .wishes-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: clamp(0.8rem, 3.25cqw, 1rem);
+      line-height: 1.55;
+      color: #f4e6d6;
+      max-width: 84%;
+      margin: 0 auto;
+      text-wrap: balance;
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.72s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.72s;
+    }
+
+    .wishes-block.is-visible .wishes-text {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1130,7 +1278,7 @@
       <audio id="bgAudio" src="music.mp3" loop preload="none"></audio>
     </main>
 
-    <!-- НИЖЕ: обращение, абзац, календарь, место праздника, дресс-код и программа дня -->
+    <!-- НИЖЕ: обращение, абзац, календарь, место праздника, программа дня, дресс-код и пожелания -->
     <section class="invite-content">
       <article class="reveal">
         <h2 class="greeting-title">Дорогие родные!</h2>
@@ -1249,51 +1397,6 @@
         </div>
       </article>
 
-      <!-- БЛОК ДРЕСС-КОД -->
-      <article class="dresscode-block reveal" id="dressBlock">
-        <div class="dress-left">
-          <span class="dress-hint">Листайте примеры образов →</span>
-          <h2 class="dress-title">Дресс-код</h2>
-          <p class="dress-text">
-            Мы будем очень рады,<br>
-            если в своих нарядах<br>
-            вы поддержите стиль<br>
-            нашей свадьбы
-          </p>
-
-          <!-- Палитра в капучино/оливково-коричневых тонах -->
-          <div class="palette-swatches" aria-label="Палитра цветов дресс-кода">
-            <span class="swatch" style="background:#2a1c13;" title="Тёмный шоколад"></span>
-            <span class="swatch" style="background:#4f331e;" title="Капучино"></span>
-            <span class="swatch" style="background:#6d6f4e;" title="Оливковый мох"></span>
-            <span class="swatch" style="background:#a99684;" title="Тёплый тауп"></span>
-            <span class="swatch" style="background:#eee5d8;" title="Кремовый"></span>
-          </div>
-        </div>
-
-        <div class="dress-gallery-wrap">
-          <div class="dress-gallery" id="dressGallery">
-            <div class="dress-slide">
-              <img src="Изображение 8.jpeg" data-fallback="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Пример образа 1" loading="lazy" />
-            </div>
-            <div class="dress-slide">
-              <img src="Изображение 6.jpeg" data-fallback="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=85" alt="Пример образа 2" loading="lazy" />
-            </div>
-            <div class="dress-slide">
-              <img src="Изображение 5.jpeg" data-fallback="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=85" alt="Пример образа 3" loading="lazy" />
-            </div>
-            <div class="dress-slide">
-              <img src="Изображение 4.jpeg" data-fallback="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=85" alt="Пример образа 4" loading="lazy" />
-            </div>
-            <div class="dress-slide">
-              <img src="Изображение 3.jpeg" data-fallback="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85" alt="Пример образа 5" loading="lazy" />
-            </div>
-          </div>
-
-          <div class="dress-dots" id="dressDots" aria-label="Переключение фото образов"></div>
-        </div>
-      </article>
-
       <!-- БЛОК ПРОГРАММА ДНЯ -->
       <article class="schedule-block reveal" id="scheduleBlock">
         <h2 class="schedule-title">Программа дня</h2>
@@ -1344,6 +1447,88 @@
           </div>
         </div>
       </article>
+
+      <!-- БЛОК ДРЕСС-КОД (ПОСЛЕ ПРОГРАММЫ ДНЯ, КВАДРАТНОЕ ФОТО У ПРАВОГО КРАЯ) -->
+      <article class="dresscode-block reveal" id="dressBlock">
+        <div class="dress-left">
+          <span class="dress-hint">Листайте примеры образов →</span>
+          <h2 class="dress-title">Дресс-код</h2>
+          <p class="dress-text">
+            Мы будем очень рады,<br>
+            если в своих нарядах<br>
+            вы поддержите стиль<br>
+            нашей свадьбы
+          </p>
+
+          <div class="palette-swatches" aria-label="Палитра цветов дресс-кода">
+            <span class="swatch" style="background:#2a1c13;" title="Тёмный шоколад"></span>
+            <span class="swatch" style="background:#4f331e;" title="Капучино"></span>
+            <span class="swatch" style="background:#6d6f4e;" title="Оливковый мох"></span>
+            <span class="swatch" style="background:#a99684;" title="Тёплый тауп"></span>
+            <span class="swatch" style="background:#eee5d8;" title="Кремовый"></span>
+          </div>
+        </div>
+
+        <div class="dress-gallery-wrap">
+          <div class="dress-gallery" id="dressGallery">
+            <div class="dress-slide">
+              <img src="Изображение 8.jpeg" data-fallback="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Пример образа 1" loading="lazy" />
+            </div>
+            <div class="dress-slide">
+              <img src="Изображение 6.jpeg" data-fallback="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=85" alt="Пример образа 2" loading="lazy" />
+            </div>
+            <div class="dress-slide">
+              <img src="Изображение 5.jpeg" data-fallback="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=85" alt="Пример образа 3" loading="lazy" />
+            </div>
+            <div class="dress-slide">
+              <img src="Изображение 4.jpeg" data-fallback="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=85" alt="Пример образа 4" loading="lazy" />
+            </div>
+            <div class="dress-slide">
+              <img src="Изображение 3.jpeg" data-fallback="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85" alt="Пример образа 5" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="dress-dots" id="dressDots" aria-label="Переключение фото образов"></div>
+        </div>
+      </article>
+
+      <!-- БЛОК ПОЖЕЛАНИЯ И ДЕТАЛИ -->
+      <article class="wishes-block reveal" id="wishesBlock">
+        <div class="wishes-photos">
+          <div class="wish-photo photo-left">
+            <img
+              src="Изображение 9.jpeg"
+              data-fallback="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=85"
+              alt="Фото пары 1"
+              loading="lazy"
+            />
+          </div>
+          <div class="wish-photo photo-center">
+            <img
+              src="Изображение 8.jpeg"
+              data-fallback="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85"
+              alt="Фото пары 2"
+              loading="lazy"
+            />
+          </div>
+          <div class="wish-photo photo-right">
+            <img
+              src="Изображение 7.jpeg"
+              data-fallback="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=85"
+              alt="Фото пары 3"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="wishes-card">
+          <h2 class="wishes-title">Пожелания<br>и детали</h2>
+          <p class="wishes-text">
+            Пожалуйста, не ломайте голову над подарком, мы будем очень рады
+            вашему приятному вкладу в наше свадебное путешествие.
+          </p>
+        </div>
+      </article>
     </section>
   </div>
 
@@ -1381,10 +1566,10 @@
         });
       }
 
-      // Подстраховка для фото дресс-кода, если локальные файлы не найдены
-      document.querySelectorAll('.dress-slide img').forEach((img) => {
-        img.addEventListener('error', function onDressErr() {
-          img.removeEventListener('error', onDressErr);
+      // Подстраховка для всех фото с data-fallback
+      document.querySelectorAll('.dress-slide img, .wish-photo img').forEach((img) => {
+        img.addEventListener('error', function onImgErr() {
+          img.removeEventListener('error', onImgErr);
           const fb = img.getAttribute('data-fallback');
           if (fb) img.src = fb;
         });
@@ -1427,7 +1612,7 @@
               }
             });
           },
-          { threshold: 0.18 }
+          { threshold: 0.15 }
         );
         revealEls.forEach((el) => observer.observe(el));
       } else {
