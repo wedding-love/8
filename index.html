@@ -3,24 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Свадебное приглашение</title>
-  <!-- Шрифты: старинный серифный + акцидентный и печатная машинка для билетов -->
+  <title>Свадебное приглашение — Трофим & Ульяна</title>
+  <!-- Шрифты Google: каллиграфия для Wedding day и антиква с кириллицей -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-paper: #f6f2ea;
-      --bg-paper-dark: #e8e0d2;
-      --navy-dark: #07162c;
-      --navy-light: #102a4c;
-      --gold-dark: #b38728;
-      --gold-mid: #d4af37;
-      --gold-light: #fbf5b7;
-      --red-pass: #982323;
-      --red-pass-dark: #701616;
-      --ink: #2b2623;
+      /* Замените ссылку на ваше фото (например: url('Изображение.jpeg')) */
+      --photo-url: url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=85');
+      
+      --card-bg: #f6f3ec;
+      --gold-border: #c5a077;
+      --text-dark: #433325;
+      --brown-btn: #7c4b27;
+      --wave-color: #8f6c4f;
+      --hint-color: #c8c0b4;
     }
 
     * {
@@ -32,771 +30,489 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at center, var(--bg-paper) 0%, var(--bg-paper-dark) 100%);
-      color: var(--ink);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow-x: hidden;
-      position: relative;
-      padding: 24px 16px;
-    }
-
-    /* Тонкая винтажная рамка по краям экрана */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 14px;
-      border: 1px solid rgba(179, 135, 40, 0.35);
-      pointer-events: none;
-      z-index: 1;
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 18px;
-      border: 1px solid rgba(179, 135, 40, 0.18);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .scene {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Верхний текст: "Вам пришло приглашение" */
-    .top-message {
-      text-align: center;
-      margin-bottom: 18px;
-      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .top-message .eyebrow {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .top-message h1 {
-      font-size: 28px;
-      font-weight: 500;
-      color: var(--navy-dark);
-      letter-spacing: 0.03em;
-      line-height: 1.15;
-      font-style: italic;
-    }
-
-    .top-message .divider {
-      width: 90px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
-      margin: 10px auto 0;
-      position: relative;
-    }
-
-    /* Контейнер для паспорта и билетов */
-    .travel-stack-wrap {
-      position: relative;
-      width: 330px;
-      height: 430px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      perspective: 1000px;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-    }
-
-    /* Общий стиль билетов */
-    .boarding-pass {
-      position: absolute;
-      background: #fcfaf5;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0,0,0,0.12);
-      border-radius: 4px;
-      overflow: hidden;
-      display: flex;
-      border: 1px solid rgba(0,0,0,0.06);
-      transition: transform 0.6s ease;
-    }
-
-    /* Задний правый билет */
-    .pass-back-right {
-      width: 150px;
-      height: 290px;
-      top: 10px;
-      right: 16px;
-      transform: rotate(11deg);
-      z-index: 1;
-      flex-direction: row;
-    }
-
-    /* Задний левый билет */
-    .pass-back-left {
-      width: 250px;
-      height: 220px;
-      top: 0px;
-      left: 8px;
-      transform: rotate(-4deg);
-      z-index: 2;
-      flex-direction: column;
-      padding: 14px 14px 0 18px;
-    }
-
-    /* Красная полоса билета */
-    .pass-red-strip {
-      background: linear-gradient(180deg, var(--red-pass) 0%, var(--red-pass-dark) 100%);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 8px;
-      position: relative;
-    }
-
-    .pass-red-strip::after {
-      content: "";
-      position: absolute;
-      inset: 3px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      pointer-events: none;
-    }
-
-    .pass-back-left .pass-red-strip {
-      position: absolute;
-      top: -10px;
-      bottom: 0;
-      right: 32px;
-      width: 46px;
-      border-radius: 4px 4px 0 0;
-      box-shadow: -2px 0 8px rgba(0,0,0,0.15);
-    }
-
-    .pass-back-right .pass-red-strip {
-      width: 44px;
-      height: 100%;
-      order: 2;
-    }
-
-    .plane-icon {
-      width: 22px;
-      height: 22px;
-      fill: #fff;
-      transform: rotate(35deg);
-    }
-
-    .pass-back-left .plane-icon {
-      transform: rotate(90deg);
-      margin-top: 6px;
-    }
-
-    .strip-text {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: 13px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-
-    /* Баркоды */
-    .barcode {
-      height: 32px;
-      width: 145px;
-      background: repeating-linear-gradient(
-        90deg,
-        #1a1a1a 0px, #1a1a1a 2px,
-        transparent 2px, transparent 4px,
-        #1a1a1a 4px, #1a1a1a 5px,
-        transparent 5px, transparent 8px,
-        #1a1a1a 8px, #1a1a1a 11px,
-        transparent 11px, transparent 13px,
-        #1a1a1a 13px, #1a1a1a 14px,
-        transparent 14px, transparent 17px
-      );
-      margin-bottom: 14px;
-    }
-
-    .barcode.small {
-      width: 82px;
-      height: 28px;
-      margin-bottom: 10px;
-    }
-
-    /* Поля на билете */
-    .pass-fields {
-      display: flex;
-      gap: 10px;
-      align-items: flex-end;
-      padding-right: 36px;
-    }
-
-    .pass-field {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .pass-field .bar {
-      width: 14px;
-      height: 44px;
-      background: #e5b7b7;
-      opacity: 0.75;
-      border-radius: 1px;
-    }
-
-    .pass-field label {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: #3a3633;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .pass-back-right-content {
-      padding: 16px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      flex: 1;
-    }
-
-    .pass-back-right-content span {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      letter-spacing: 0.15em;
-      writing-mode: vertical-rl;
-      text-transform: uppercase;
-      color: #444;
-      margin-top: 12px;
-    }
-
-    /* ПАСПОРТ (главный элемент) */
-    .passport {
-      position: relative;
-      z-index: 5;
-      width: 245px;
-      height: 325px;
-      margin-bottom: 8px;
-      border-radius: 10px 14px 14px 10px;
-      background: radial-gradient(circle at 30% 20%, var(--navy-light) 0%, var(--navy-dark) 85%);
-      box-shadow: 
-        -4px 6px 0 #041021,
-        0 22px 38px rgba(0, 0, 0, 0.42),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-        inset -6px 0 12px rgba(0,0,0,0.4);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 46px 20px 38px;
-      overflow: hidden;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
-    }
-
-    /* Корешок паспорта слева */
-    .passport::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 14px;
-      background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(255,255,255,0.06) 45%, rgba(0,0,0,0.25) 100%);
-      border-right: 1px solid rgba(255,255,255,0.05);
-    }
-
-    /* Тиснение рамки */
-    .passport::after {
-      content: "";
-      position: absolute;
-      inset: 12px 10px 12px 18px;
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      border-radius: 5px;
-      pointer-events: none;
-    }
-
-    .passport-title {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
-      font-size: 23px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      background: linear-gradient(135deg, #9e7420 0%, #fbf5b7 35%, #d4af37 65%, #aa7c1d 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.6));
-      margin-left: 6px;
-    }
-
-    /* Золотой глобус */
-    .globe-wrap {
-      width: 132px;
-      height: 132px;
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.65));
-    }
-
-    .globe-svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Нижняя кнопка */
-    .cta-wrap {
-      margin-top: 26px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: all 0.5s ease;
-      z-index: 10;
-    }
-
-    .open-btn {
-      position: relative;
-      background: linear-gradient(135deg, #0b1f3a 0%, #071529 100%);
-      color: #f6e6b4;
-      border: 1px solid var(--gold-mid);
-      outline: 1px solid rgba(212, 175, 55, 0.35);
-      outline-offset: 4px;
-      padding: 16px 42px;
+      background: radial-gradient(circle at center, #eae3d7 0%, #d6cbbd 100%);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: 3px;
-      box-shadow: 0 10px 24px rgba(7, 21, 41, 0.28);
-      transition: all 0.35s ease;
-      overflow: hidden;
+      padding: 16px;
     }
 
-    .open-btn::before {
-      content: "";
+    /* Карточка приглашения */
+    .invite-card {
+      position: relative;
+      width: min(92vw, 430px);
+      aspect-ratio: 590 / 945;
+      background-color: var(--card-bg);
+      border-radius: 24px;
+      overflow: hidden;
+      container-type: inline-size;
+      border: 2.5px solid var(--gold-border);
+      box-shadow: 
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+        0 22px 55px rgba(45, 30, 15, 0.28),
+        0 4px 12px rgba(45, 30, 15, 0.15);
+      user-select: none;
+    }
+
+    /* SVG-маска в форме сердца как на референсе */
+    .svg-defs {
       position: absolute;
-      top: 0;
-      left: -100%;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    /* Контейнер с фото внутри сердца */
+    .heart-photo-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: url(#heart-clip);
+      background-color: #e9c8a2;
+      background-image: 
+        /* Тёплая дымка сверху для читаемости текста */
+        linear-gradient(
+          180deg,
+          rgba(246, 224, 196, 0.88) 0%,
+          rgba(245, 208, 170, 0.58) 26%,
+          rgba(232, 165, 128, 0.18) 45%,
+          rgba(0, 0, 0, 0) 65%
+        ),
+        var(--photo-url);
+      background-size: cover, cover;
+      background-position: center, 50% 62%;
+      background-repeat: no-repeat;
+      filter: saturate(0.95) contrast(0.98);
+    }
+
+    /* Мягкий светлый ореол по краю сердца */
+    .heart-soft-edge {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse at 55% 35%,
+        transparent 55%,
+        rgba(246, 243, 236, 0.25) 85%,
+        rgba(246, 243, 236, 0.55) 100%
+      );
+      mix-blend-mode: screen;
+    }
+
+    /* Текстовый блок внутри сердца */
+    .heart-text {
+      position: absolute;
+      top: 13.5%;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 88%;
+      text-align: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .wedding-day {
+      font-family: 'Great Vibes', cursive;
+      font-size: 18.2cqw;
+      font-weight: 400;
+      color: #3e2f23;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 6px rgba(255, 240, 220, 0.55);
+      margin-bottom: 1.8cqw;
+    }
+
+    .names {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 5.4cqw;
+      color: #473627;
+      letter-spacing: 0.025em;
+      text-shadow: 0 1px 4px rgba(255, 238, 215, 0.7);
+    }
+
+    /* Нижний блок с аудиоволной и кнопкой Play */
+    .audio-player {
+      position: absolute;
+      right: 6.5%;
+      bottom: 6.8%;
+      width: 47%;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .music-hint {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 1.95cqw;
+      line-height: 1.25;
+      color: var(--hint-color);
+      text-align: right;
+      margin-right: 4cqw;
+      margin-bottom: 1.2cqw;
+      letter-spacing: 0.01em;
+      transition: opacity 0.4s ease;
+    }
+
+    .audio-player.playing .music-hint {
+      opacity: 0.45;
+    }
+
+    .waveform-box {
+      position: relative;
+      width: 100%;
+      height: 17cqw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85cqw;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
-      transition: left 0.6s ease;
     }
 
-    .open-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(7, 21, 41, 0.38);
-      color: #fff6d1;
+    .wave-bar {
+      width: 0.55cqw;
+      min-width: 1.5px;
+      background-color: var(--wave-color);
+      border-radius: 99px;
+      transform-origin: center center;
+      transition: background-color 0.3s ease;
+      will-change: transform, height;
     }
 
-    .open-btn:hover::before {
-      left: 100%;
-    }
-
-    .open-btn:active {
-      transform: translateY(1px);
-    }
-
-    /* ==========================================
-       САМО ПРИГЛАШЕНИЕ (РАСКРЫВАЕТСЯ ПО КЛИКУ)
-       ========================================== */
-    .invitation-card {
-      position: fixed;
-      inset: 0;
-      margin: auto;
-      width: min(92vw, 520px);
-      max-height: 88vh;
-      overflow-y: auto;
-      background: 
-        radial-gradient(circle at 50% 0%, #fffdf9 0%, #f3ebd9 100%);
-      border: 1px solid rgba(179, 135, 40, 0.55);
-      box-shadow: 
-        0 30px 70px rgba(0, 0, 0, 0.45),
-        inset 0 0 0 6px #f6f0e2,
-        inset 0 0 0 7px rgba(179, 135, 40, 0.35);
-      border-radius: 4px;
-      padding: 44px 32px 38px;
-      text-align: center;
-      z-index: 50;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(60px) scale(0.92);
-      transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .invitation-card.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Когда открыто — паспорт красиво отъезжает вверх и уменьшается */
-    .scene.opened .travel-stack-wrap {
-      transform: translateY(-190px) scale(0.76);
-      opacity: 0.22;
-      pointer-events: none;
-    }
-
-    .scene.opened .top-message,
-    .scene.opened .cta-wrap {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-20px);
-    }
-
-    /* Внутренности приглашения */
-    .inv-ornament {
-      color: var(--gold-dark);
-      font-size: 22px;
-      letter-spacing: 0.3em;
-      margin-bottom: 10px;
-    }
-
-    .inv-subtitle {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.34em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      margin-bottom: 18px;
-    }
-
-    .inv-names {
-      font-size: 46px;
-      font-weight: 500;
-      line-height: 1.05;
-      color: var(--navy-dark);
-      margin-bottom: 14px;
-    }
-
-    .inv-names span {
-      display: block;
-      font-size: 24px;
-      font-style: italic;
-      color: var(--gold-dark);
-      margin: 4px 0;
-    }
-
-    .inv-text {
-      font-size: 19px;
-      line-height: 1.55;
-      color: #3d352e;
-      max-width: 390px;
-      margin: 0 auto 24px;
-    }
-
-    .inv-divider {
-      width: 140px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
-      margin: 20px auto;
-      position: relative;
-    }
-
-    .inv-divider::after {
-      content: "✦";
+    /* Круглая кнопка Play по центру волны */
+    .play-btn {
       position: absolute;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      background: #f8f3e8;
-      padding: 0 8px;
-      color: var(--gold-dark);
-      font-size: 12px;
-    }
-
-    .inv-date-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 12px;
-      margin: 22px 0;
-      padding: 16px 10px;
-      border-top: 1px solid rgba(179, 135, 40, 0.3);
-      border-bottom: 1px solid rgba(179, 135, 40, 0.3);
-    }
-
-    .inv-date-item strong {
-      display: block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--navy-dark);
-      letter-spacing: 0.06em;
-      margin-bottom: 4px;
-    }
-
-    .inv-date-item small {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #7a6c5d;
-    }
-
-    .inv-location {
-      font-size: 20px;
-      font-style: italic;
-      color: var(--navy-dark);
-      margin-bottom: 24px;
-    }
-
-    .inv-location strong {
-      display: block;
-      font-style: normal;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      margin-bottom: 6px;
-    }
-
-    .inv-footer {
-      margin-top: 22px;
-      font-size: 16px;
-      color: #6b5e51;
-      font-style: italic;
-    }
-
-    .close-btn {
-      margin-top: 24px;
-      background: transparent;
-      border: 1px solid var(--gold-dark);
-      color: var(--navy-dark);
-      padding: 10px 26px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      width: 11.6cqw;
+      height: 11.6cqw;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--brown-btn);
+      box-shadow: 
+        0 3px 10px rgba(80, 45, 15, 0.32),
+        inset 0 1px 2px rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: transform 0.2s ease, background-color 0.25s ease;
+      z-index: 4;
     }
 
-    .close-btn:hover {
-      background: var(--navy-dark);
-      color: #f6e6b4;
+    .play-btn:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      background-color: #8e572f;
     }
 
-    /* Адаптив для маленьких экранов */
-    @media (max-width: 380px) {
-      .travel-stack-wrap {
-        transform: scale(0.88);
-        margin: -20px 0;
+    .play-btn:active {
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    /* Иконка треугольника Play */
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 2.3cqw 0 2.3cqw 3.8cqw;
+      border-color: transparent transparent transparent #f7f3ec;
+      margin-left: 0.7cqw;
+      transition: all 0.2s ease;
+    }
+
+    /* Иконка паузы при воспроизведении */
+    .play-btn.is-playing .play-icon {
+      width: 3.2cqw;
+      height: 3.9cqw;
+      border: none;
+      margin-left: 0;
+      background: linear-gradient(
+        90deg,
+        #f7f3ec 0%,
+        #f7f3ec 36%,
+        transparent 36%,
+        transparent 64%,
+        #f7f3ec 64%,
+        #f7f3ec 100%
+      );
+    }
+
+    /* Анимация появления карточки */
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
       }
-      .top-message h1 {
-        font-size: 23px;
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
       }
-      .inv-names {
-        font-size: 38px;
-      }
-      .invitation-card {
-        padding: 32px 20px 28px;
-      }
+    }
+
+    .invite-card {
+      animation: cardAppear 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
 </head>
 <body>
 
-  <div class="scene" id="scene">
-    <!-- Верхняя надпись -->
-    <div class="top-message">
-      <span class="eyebrow">Персональное послание</span>
-      <h1>Вам пришло приглашение</h1>
-      <div class="divider"></div>
-    </div>
+  <!-- Скрытый SVG с контуром сердца -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+        <path d="
+          M 0,0.055
+          C 0.075,0.085 0.155,0.155 0.215,0.258
+          C 0.305,0.105 0.445,0.02 0.605,0.026
+          C 0.785,0.032 0.905,0.155 0.875,0.325
+          C 0.845,0.485 0.615,0.705 0.18,0.935
+          C 0.11,0.89 0.04,0.83 0,0.78
+          Z" />
+      </clipPath>
+    </defs>
+  </svg>
 
-    <!-- Паспорт и два посадочных талона -->
-    <div class="travel-stack-wrap">
-      
-      <!-- Задний правый билет -->
-      <div class="boarding-pass pass-back-right">
-        <div class="pass-back-right-content">
-          <div class="barcode small"></div>
-          <span>PASSENGER</span>
-        </div>
-        <div class="pass-red-strip">
-          <svg class="plane-icon" viewBox="0 0 24 24">
-            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-          </svg>
-          <span class="strip-text">BOARDING PASS</span>
-        </div>
+  <main class="invite-card">
+    <!-- Фото в форме сердца -->
+    <div class="heart-photo-wrap"></div>
+    <div class="heart-soft-edge"></div>
+
+    <!-- Заголовок и имена -->
+    <header class="heart-text">
+      <h1 class="wedding-day">Wedding day</h1>
+      <p class="names">Трофим &amp; Ульяна</p>
+    </header>
+
+    <!-- Аудиоплеер с волной -->
+    <section class="audio-player" id="audioPlayer">
+      <div class="music-hint">нажмите здесь<br>чтобы включить музыку</div>
+      <div class="waveform-box" id="waveformBox" role="button" aria-label="Включить музыку" tabindex="0">
+        <div class="waveform" id="waveform"></div>
+        <button class="play-btn" id="playBtn" aria-label="Воспроизвести">
+          <span class="play-icon"></span>
+        </button>
       </div>
+    </section>
 
-      <!-- Задний левый билет -->
-      <div class="boarding-pass pass-back-left">
-        <div class="barcode"></div>
-        <div class="pass-fields">
-          <div class="pass-field">
-            <div class="bar"></div>
-            <label>GATE</label>
-          </div>
-          <div class="pass-field">
-            <div class="bar"></div>
-            <label>SEAT</label>
-          </div>
-          <div class="pass-field">
-            <div class="bar"></div>
-            <label>BOARDING TIME</label>
-          </div>
-          <div class="pass-field">
-            <div class="bar"></div>
-            <label>PASSENGER</label>
-          </div>
-        </div>
-        <div class="pass-red-strip">
-          <svg class="plane-icon" viewBox="0 0 24 24">
-            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-          </svg>
-          <span class="strip-text">BOARDING PASS</span>
-        </div>
-      </div>
-
-      <!-- Синий Паспорт с золотым тиснением -->
-      <div class="passport" id="passport">
-        <div class="passport-title">PASSPORT</div>
-
-        <!-- Золотой глобус (SVG) -->
-        <div class="globe-wrap">
-          <svg class="globe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#b38728"/>
-                <stop offset="35%" stop-color="#fbf5b7"/>
-                <stop offset="70%" stop-color="#d4af37"/>
-                <stop offset="100%" stop-color="#9e7420"/>
-              </linearGradient>
-            </defs>
-            <g stroke="url(#goldGrad)" stroke-width="3.6" stroke-linecap="round">
-              <!-- Внешний круг -->
-              <circle cx="60" cy="60" r="50"/>
-              <!-- Центральный вертикальный меридиан -->
-              <line x1="60" y1="10" x2="60" y2="110"/>
-              <!-- Боковые меридианы -->
-              <path d="M36 15 C 22 40, 22 80, 36 105"/>
-              <path d="M84 15 C 98 40, 98 80, 84 105"/>
-              <!-- Центральный экватор -->
-              <line x1="10" y1="60" x2="110" y2="60"/>
-              <!-- Северная и южная параллели -->
-              <path d="M19 35 C 40 43, 80 43, 101 35"/>
-              <path d="M19 85 C 40 77, 80 77, 101 85"/>
-            </g>
-          </svg>
-        </div>
-
-        <!-- Небольшая декоративная пустота снизу для баланса -->
-        <div style="height: 6px;"></div>
-      </div>
-
-    </div>
-
-    <!-- Кнопка "Открыть приглашение" -->
-    <div class="cta-wrap">
-      <button class="open-btn" id="openBtn">Открыть приглашение</button>
-    </div>
-  </div>
-
-  <!-- Раскрывающееся свадебное приглашение -->
-  <div class="invitation-card" id="invitationCard" aria-hidden="true">
-    <div class="inv-ornament">❦ ✦ ❦</div>
-    <div class="inv-subtitle">Вы приглашены на свадьбу</div>
-
-    <div class="inv-names">
-      Александр
-      <span>&</span>
-      Екатерина
-    </div>
-
-    <div class="inv-divider"></div>
-
-    <p class="inv-text">
-      С радостью и волнением приглашаем вас разделить с нами самый тёплый и памятный день нашей жизни — день создания нашей семьи.
-    </p>
-
-    <div class="inv-date-box">
-      <div class="inv-date-item">
-        <strong>14.09</strong>
-        <small>Суббота</small>
-      </div>
-      <div class="inv-date-item">
-        <strong>15:30</strong>
-        <small>Начало</small>
-      </div>
-      <div class="inv-date-item">
-        <strong>2024</strong>
-        <small>Год</small>
-      </div>
-    </div>
-
-    <div class="inv-location">
-      <strong>Место торжества</strong>
-      Усадьба «Старинный парк», главный шатёр
-    </div>
-
-    <p class="inv-text" style="font-size: 17px; margin-bottom: 0;">
-      Будем счастливы видеть вас в этот день. Пожалуйста, подтвердите своё присутствие до 1 сентября.
-    </p>
-
-    <div class="inv-footer">С любовью, Александр и Екатерина</div>
-
-    <button class="close-btn" id="closeBtn">Вернуться к билетам</button>
-  </div>
+    <!-- Если положить рядом music.mp3, он заиграет первым -->
+    <audio id="bgAudio" src="music.mp3" loop preload="none"></audio>
+  </main>
 
   <script>
-    const openBtn = document.getElementById('openBtn');
-    const closeBtn = document.getElementById('closeBtn');
-    const scene = document.getElementById('scene');
-    const invitationCard = document.getElementById('invitationCard');
-    const passport = document.getElementById('passport');
+    (function () {
+      const waveformEl = document.getElementById('waveform');
+      const playBtn = document.getElementById('playBtn');
+      const waveformBox = document.getElementById('waveformBox');
+      const audioPlayer = document.getElementById('audioPlayer');
+      const bgAudio = document.getElementById('bgAudio');
 
-    // Открытие приглашения
-    openBtn.addEventListener('click', () => {
-      scene.classList.add('opened');
-      invitationCard.classList.add('open');
-      invitationCard.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    });
+      const BAR_COUNT = 27;
+      const bars = [];
+      const baseHeights = [];
 
-    // Закрытие и возврат к паспорту/билетам
-    closeBtn.addEventListener('click', () => {
-      scene.classList.remove('opened');
-      invitationCard.classList.remove('open');
-      invitationCard.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    });
+      // Создаём столбики звуковой волны, симметричные как на фото
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'wave-bar';
 
-    // Лёгкий 3D-эффект наклона паспорта при движении мыши (на десктопе)
-    if (window.matchMedia('(pointer: fine)').matches) {
-      const stack = document.querySelector('.travel-stack-wrap');
-      document.addEventListener('mousemove', (e) => {
-        if (scene.classList.contains('opened')) return;
-        const x = (window.innerWidth / 2 - e.clientX) / 35;
-        const y = (window.innerHeight / 2 - e.clientY) / 35;
-        stack.style.transform = `rotateY(${x * 0.25}deg) rotateX(${y * 0.25}deg)`;
+        const distFromCenter = Math.abs(i - (BAR_COUNT - 1) / 2);
+        const normDist = distFromCenter / ((BAR_COUNT - 1) / 2);
+
+        // Плавная огибающая: выше в центре, ниже к краям + живая вариация
+        const envelope = Math.pow(1 - normDist, 1.25);
+        const jitter = 0.72 + 0.28 * Math.sin(i * 2.4 + 0.7);
+        const randomDetail = 0.85 + ((i * 37) % 10) * 0.035;
+
+        const heightPercent = Math.max(14, Math.min(98, (16 + envelope * 78 * jitter * randomDetail)));
+        bar.style.height = heightPercent + '%';
+
+        baseHeights.push(heightPercent);
+        bars.push(bar);
+        waveformEl.appendChild(bar);
+      }
+
+      let isPlaying = false;
+      let animFrameId = null;
+      let audioCtx = null;
+      let synthTimer = null;
+      let masterGain = null;
+      let usesSynth = false;
+
+      // Проверяем, доступен ли файл music.mp3
+      bgAudio.addEventListener('error', () => {
+        usesSynth = true;
       });
-      document.addEventListener('mouseleave', () => {
-        stack.style.transform = '';
+
+      // Анимация столбиков при воспроизведении
+      function animateWave() {
+        const time = performance.now() * 0.0055;
+        bars.forEach((bar, i) => {
+          const dist = Math.abs(i - (BAR_COUNT - 1) / 2);
+          const wave1 = Math.sin(time * 1.4 + i * 0.45) * 0.22;
+          const wave2 = Math.cos(time * 2.1 - dist * 0.55) * 0.14;
+          const factor = 0.72 + wave1 + wave2;
+          const currentH = Math.max(12, Math.min(100, baseHeights[i] * factor));
+          bar.style.height = currentH + '%';
+        });
+        animFrameId = requestAnimationFrame(animateWave);
+      }
+
+      function startWaveAnimation() {
+        if (!animFrameId) animateWave();
+      }
+
+      function stopWaveAnimation() {
+        if (animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+        bars.forEach((bar, i) => {
+          bar.style.height = baseHeights[i] + '%';
+        });
+      }
+
+      // Генерация романтичной мелодии + шума волн через Web Audio API (если нет mp3)
+      function startSynthMusic() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.18;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        // Мягкий шум прибоя (фильтрованный белый шум)
+        const bufferSize = audioCtx.sampleRate * 3;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = (Math.random() * 2 - 1) * 0.12;
+        }
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        const waveFilter = audioCtx.createBiquadFilter();
+        waveFilter.type = 'lowpass';
+        waveFilter.frequency.value = 420;
+
+        const waveGain = audioCtx.createGain();
+        waveGain.gain.value = 0.22;
+
+        whiteNoise.connect(waveFilter);
+        waveFilter.connect(waveGain);
+        waveGain.connect(masterGain);
+        whiteNoise.start();
+
+        // Нежная последовательность аккордов в стиле музыкальной шкатулки
+        const notes = [
+          392.00, 493.88, 587.33, 493.88, // G4 B4 D5 B4
+          349.23, 440.00, 523.25, 440.00, // F4 A4 C5 A4
+          329.63, 392.00, 493.88, 392.00, // E4 G4 B4 G4
+          293.66, 369.99, 440.00, 369.99  // D4 F#4 A4 F#4
+        ];
+        let noteIndex = 0;
+
+        function playNote() {
+          if (!isPlaying || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc2.type = 'triangle';
+          const freq = notes[noteIndex % notes.length];
+          osc.frequency.setValueAtTime(freq, now);
+          osc2.frequency.setValueAtTime(freq * 2, now);
+
+          noteGain.gain.setValueAtTime(0.001, now);
+          noteGain.gain.exponentialRampToValueAtTime(0.32, now + 0.06);
+          noteGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.25);
+
+          osc.connect(noteGain);
+          osc2.connect(noteGain);
+          noteGain.connect(masterGain);
+
+          osc.start(now);
+          osc2.start(now);
+          osc.stop(now + 1.3);
+          osc2.stop(now + 1.3);
+
+          noteIndex++;
+        }
+
+        playNote();
+        synthTimer = setInterval(playNote, 560);
+      }
+
+      function stopSynthMusic() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+        if (audioCtx && audioCtx.state === 'running') {
+          audioCtx.suspend();
+        }
+      }
+
+      async function toggleMusic() {
+        if (!isPlaying) {
+          isPlaying = true;
+          playBtn.classList.add('is-playing');
+          audioPlayer.classList.add('playing');
+          startWaveAnimation();
+
+          // Пробуем проиграть прикреплённый аудиофайл
+          try {
+            if (!usesSynth) {
+              await bgAudio.play();
+              return;
+            }
+          } catch (e) {
+            usesSynth = true;
+          }
+
+          startSynthMusic();
+        } else {
+          isPlaying = false;
+          playBtn.classList.remove('is-playing');
+          audioPlayer.classList.remove('playing');
+          stopWaveAnimation();
+
+          bgAudio.pause();
+          stopSynthMusic();
+        }
+      }
+
+      playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMusic();
       });
-    }
+
+      waveformBox.addEventListener('click', toggleMusic);
+
+      waveformBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleMusic();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
