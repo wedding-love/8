@@ -6,13 +6,14 @@
   <title>Wedding day — Александр & Екатерина</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;
-      --cappuccino: #7c4b27;        /* основной цвет капучино (как кнопка музыки) */
-      --cappuccino-soft: #9a7252;   /* мягкий капучино для волны */
-      --cappuccino-hint: #ad8c70;   /* светлый капучино для подписи */
+      --bg: #f5f2eb;
+      --cappuccino-dark: #5c3d26;   /* цвет текста Wedding day и имён */
+      --cappuccino: #7c4b27;        /* цвет кнопки Play */
+      --cappuccino-wave: #9a7a5c;   /* цвет звуковой волны */
+      --cappuccino-hint: #b6a798;   /* цвет подписи */
     }
 
     * {
@@ -36,104 +37,96 @@
       justify-content: center;
       background-color: var(--bg);
       font-family: 'Cormorant Garamond', serif;
-      padding:
-        max(12px, env(safe-area-inset-top))
-        max(12px, env(safe-area-inset-right))
-        max(12px, env(safe-area-inset-bottom))
-        max(12px, env(safe-area-inset-left));
       overflow: hidden;
     }
 
-    /* Полноэкранный белый контейнер без рамок */
-    .screen {
-      width: 100%;
-      height: 100%;
-      max-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: clamp(6px, 1.4dvh, 18px);
+    /* Полноэкранная сцена без рамок: на телефоне занимает весь экран,
+       на широких экранах сохраняет вертикальные пропорции по центру */
+    .stage {
+      position: relative;
+      width: min(100vw, calc(68dvh));
+      height: 100vh;
+      height: 100dvh;
       background-color: var(--bg);
+      container-type: inline-size;
+      overflow: hidden;
+      user-select: none;
     }
 
-    /* Верхний блок: Wedding day + имена */
-    .header-block {
+    /* SVG-слой: сердце вырезает фото */
+    .heart-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Заголовок и имена поверх верхней части сердца */
+    .heart-text {
+      position: absolute;
+      top: 14.8%;
+      left: 53.5%;
+      transform: translateX(-50%) rotate(-2.2deg);
+      width: 88%;
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(2px, 0.6dvh, 6px);
-      flex-shrink: 0;
-      padding-top: clamp(2px, 1dvh, 10px);
+      pointer-events: none;
+      z-index: 2;
     }
 
     .wedding-day {
       font-family: 'Great Vibes', cursive;
       font-weight: 400;
-      font-size: clamp(3rem, min(12.5vw, 8.6dvh), 5.8rem);
-      color: var(--cappuccino);
+      font-size: 19.5cqw;
+      color: var(--cappuccino-dark);
       line-height: 1.02;
       letter-spacing: 0.01em;
+      margin-bottom: 2.2cqw;
+      text-shadow: 0 1px 10px rgba(255, 248, 236, 0.85);
     }
 
     .names {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
-      font-size: clamp(1.35rem, min(5.6vw, 3.8dvh), 2.5rem);
-      color: var(--cappuccino);
-      letter-spacing: 0.04em;
+      font-size: 5.8cqw;
+      color: var(--cappuccino-dark);
+      letter-spacing: 0.03em;
       white-space: nowrap;
+      text-shadow: 0 1px 6px rgba(255, 245, 230, 0.85);
     }
 
-    /* Сердце сбоку с фото (увеличенное) */
-    .heart-wrap {
-      position: relative;
-      width: min(94vw, 56dvh, 500px);
-      aspect-ratio: 520 / 480;
-      flex-shrink: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 12px 28px rgba(124, 75, 39, 0.16));
-    }
-
-    .heart-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-    }
-
-    /* Нижний блок: музыка */
+    /* Блок музыки внизу справа */
     .audio-player {
-      width: min(78vw, 310px);
+      position: absolute;
+      right: 4.5%;
+      bottom: 6%;
+      width: 50%;
+      z-index: 3;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      flex-shrink: 0;
-      padding-bottom: clamp(2px, 1dvh, 10px);
+      align-items: flex-end;
     }
 
     .music-hint {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
-      font-size: clamp(0.68rem, 2.1vw, 0.82rem);
-      line-height: 1.25;
+      font-weight: 300;
+      font-size: 1.95cqw;
+      line-height: 1.28;
       color: var(--cappuccino-hint);
-      text-align: center;
-      margin-bottom: clamp(4px, 0.8dvh, 8px);
+      text-align: right;
+      margin-right: 4.2cqw;
+      margin-bottom: 1cqw;
       transition: opacity 0.4s ease;
     }
 
     .audio-player.playing .music-hint {
-      opacity: 0.45;
+      opacity: 0.4;
     }
 
     .waveform-box {
       position: relative;
       width: 100%;
-      height: clamp(40px, 7.8dvh, 66px);
+      height: 18cqw;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -144,14 +137,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(2px, 0.75vw, 4.5px);
+      gap: 0.9cqw;
       width: 100%;
       height: 100%;
     }
 
     .wave-bar {
-      width: clamp(1.5px, 0.45vw, 2.6px);
-      background-color: var(--cappuccino-soft);
+      width: 0.55cqw;
+      min-width: 1.4px;
+      background-color: var(--cappuccino-wave);
       border-radius: 99px;
       transform-origin: center center;
       will-change: height;
@@ -162,13 +156,13 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: clamp(38px, 9.5vw, 52px);
-      height: clamp(38px, 9.5vw, 52px);
+      width: 12.2cqw;
+      height: 12.2cqw;
       border-radius: 50%;
       border: none;
       background-color: var(--cappuccino);
       box-shadow:
-        0 4px 12px rgba(124, 75, 39, 0.32),
+        0 3px 10px rgba(90, 50, 20, 0.28),
         inset 0 1px 2px rgba(255, 255, 255, 0.22);
       display: flex;
       align-items: center;
@@ -191,75 +185,82 @@
       width: 0;
       height: 0;
       border-style: solid;
-      border-width: clamp(6.5px, 1.8vw, 10.5px) 0 clamp(6.5px, 1.8vw, 10.5px) clamp(11px, 3vw, 17px);
-      border-color: transparent transparent transparent #ffffff;
-      margin-left: clamp(2px, 0.55vw, 4px);
+      border-width: 2.3cqw 0 2.3cqw 3.8cqw;
+      border-color: transparent transparent transparent #f7f3ec;
+      margin-left: 0.7cqw;
       transition: all 0.2s ease;
     }
 
     .play-btn.is-playing .play-icon {
-      width: clamp(10px, 2.4vw, 14px);
-      height: clamp(12px, 3vw, 17px);
+      width: 3.2cqw;
+      height: 3.9cqw;
       border: none;
       margin-left: 0;
       background: linear-gradient(
         90deg,
-        #ffffff 0%,
-        #ffffff 36%,
+        #f7f3ec 0%,
+        #f7f3ec 36%,
         transparent 36%,
         transparent 64%,
-        #ffffff 64%,
-        #ffffff 100%
+        #f7f3ec 64%,
+        #f7f3ec 100%
       );
     }
   </style>
 </head>
 <body>
 
-  <main class="screen">
-    <!-- Сверху: Wedding day и имена -->
-    <header class="header-block">
+  <main class="stage">
+    <!-- SVG: сердце сбоку, вырезанное из фото -->
+    <svg class="heart-svg" viewBox="0 0 590 945" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <!-- Наклонный контур сердца «сбоку» точно как на образце -->
+        <path id="heartCutoutPath" d="
+          M 0,48
+          C 48,90 86,158 118,232
+          C 185,88 300,16 405,20
+          C 505,24 552,118 524,232
+          C 490,392 338,650 106,904
+          C 74,862 34,818 0,780
+          Z" />
+
+        <!-- ClipPath вырезает форму сердца из фото -->
+        <clipPath id="heartClip">
+          <use href="#heartCutoutPath" />
+        </clipPath>
+
+        <!-- Мягкая пастельная дымка вверху сердца под текст (как на фото) -->
+        <linearGradient id="skyTextFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f5f2eb" stop-opacity="0.96" />
+          <stop offset="42%" stop-color="#f3e5d2" stop-opacity="0.62" />
+          <stop offset="100%" stop-color="#f5f2eb" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Фото внутри вырезанного сердца (увеличено, slice адаптирует под любой экран) -->
+      <g clip-path="url(#heartClip)">
+        <image
+          id="couplePhoto"
+          href="Изображение.jpeg"
+          x="-32"
+          y="-28"
+          width="654"
+          height="1048"
+          preserveAspectRatio="xMidYMid slice"
+        />
+        <rect x="0" y="0" width="590" height="360" fill="url(#skyTextFade)" />
+      </g>
+    </svg>
+
+    <!-- Сверху: Wedding day и имена пары -->
+    <header class="heart-text">
       <h1 class="wedding-day">Wedding day</h1>
       <p class="names" id="coupleNames">Александр &amp; Екатерина</p>
     </header>
 
-    <!-- Сердце сбоку, вырезанное из фото -->
-    <section class="heart-wrap" aria-label="Фото пары в форме сердца">
-      <svg class="heart-svg" viewBox="0 0 520 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <defs>
-          <!-- Асимметричное наклонное сердце «сбоку» как на референсе -->
-          <path id="heartPath" d="
-            M 12,22
-            C 52,38 96,76 122,126
-            C 168,48 242,8 326,12
-            C 418,16 478,74 462,162
-            C 444,260 322,356 112,454
-            C 74,428 38,400 12,376
-            Z" />
-
-          <clipPath id="heartClip">
-            <use href="#heartPath" />
-          </clipPath>
-        </defs>
-
-        <!-- Увеличенное фото внутри наклонного сердца -->
-        <g clip-path="url(#heartClip)">
-          <image
-            id="couplePhoto"
-            href="Изображение.jpeg"
-            x="-28"
-            y="-24"
-            width="576"
-            height="530"
-            preserveAspectRatio="xMidYMid slice"
-          />
-        </g>
-      </svg>
-    </section>
-
-    <!-- Внизу: музыка в цвете капучино -->
+    <!-- Внизу справа: музыка -->
     <section class="audio-player" id="audioPlayer">
-      <div class="music-hint">нажмите здесь, чтобы включить музыку</div>
+      <div class="music-hint">нажмите здесь<br>чтобы включить музыку</div>
       <div class="waveform-box" id="waveformBox" role="button" aria-label="Включить музыку" tabindex="0">
         <div class="waveform" id="waveform"></div>
         <button class="play-btn" id="playBtn" aria-label="Воспроизвести">
@@ -282,33 +283,35 @@
 
       document.getElementById('coupleNames').textContent = CONFIG.names;
 
-      // Локальное фото или резервное
+      // Подключаем локальное фото Изображение.jpeg; если файла нет — резервное
       const photoEl = document.getElementById('couplePhoto');
       const probe = new Image();
       probe.onload = () => photoEl.setAttribute('href', CONFIG.photoSrc);
       probe.onerror = () => photoEl.setAttribute('href', CONFIG.fallbackPhoto);
       probe.src = CONFIG.photoSrc;
 
-      /* ====== АУДИОВОЛНА ====== */
+      /* ====== ЗВУКОВАЯ ВОЛНА ====== */
       const waveformEl = document.getElementById('waveform');
       const playBtn = document.getElementById('playBtn');
       const waveformBox = document.getElementById('waveformBox');
       const audioPlayer = document.getElementById('audioPlayer');
       const bgAudio = document.getElementById('bgAudio');
 
-      const BAR_COUNT = 27;
+      const BAR_COUNT = 31;
       const bars = [];
       const baseHeights = [];
 
+      // Форма волны как на референсе: высокие пики вокруг кнопки и спад к краям
       for (let i = 0; i < BAR_COUNT; i++) {
         const bar = document.createElement('div');
         bar.className = 'wave-bar';
 
         const dist = Math.abs(i - (BAR_COUNT - 1) / 2);
         const normDist = dist / ((BAR_COUNT - 1) / 2);
-        const envelope = Math.pow(1 - normDist, 1.15);
-        const spike = (i % 2 === 0) ? 1.0 : 0.68;
-        const heightPercent = Math.max(12, Math.min(98, 14 + envelope * 84 * spike));
+
+        const envelope = Math.pow(1 - normDist, 1.25);
+        const spike = (i % 2 === 0) ? 1.0 : 0.62;
+        const heightPercent = Math.max(10, Math.min(98, 10 + envelope * 88 * spike));
 
         bar.style.height = heightPercent + '%';
         baseHeights.push(heightPercent);
@@ -329,7 +332,7 @@
         const t = performance.now() * 0.0055;
         bars.forEach((bar, i) => {
           const wave = Math.sin(t * 1.5 + i * 0.45) * 0.2 + Math.cos(t * 2.2 - i * 0.3) * 0.12;
-          const h = Math.max(12, Math.min(100, baseHeights[i] * (0.76 + wave)));
+          const h = Math.max(10, Math.min(100, baseHeights[i] * (0.76 + wave)));
           bar.style.height = h + '%';
         });
         animFrameId = requestAnimationFrame(animateWave);
@@ -347,6 +350,7 @@
         bars.forEach((bar, i) => { bar.style.height = baseHeights[i] + '%'; });
       }
 
+      // Резервная нежная мелодия + прибой через Web Audio API (если нет music.mp3)
       function startSynthMusic() {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!audioCtx) {
