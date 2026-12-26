@@ -1,48 +1,39 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="blue">
+<html lang="ru" data-passport="navy">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Свадебное приглашение — Дмитрий & Диана | 17 сентября 2027</title>
+  <title>Свадебное приглашение — Дмитрий & Диана | 17.09.2027</title>
 
   <!-- Шрифты с поддержкой кириллицы -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      /* Синяя тема (единая с первым экраном) */
-      --bg-top: #0f4cd6;
-      --bg-mid: #2378f7;
-      --bg-bottom: #64b5ff;
-      --accent: #1665e8;
-      --accent-light: #3b93ff;
-      --accent-soft: #e8f2ff;
-      --dash-color: #7db3ff;
-      --btn-shadow: rgba(22, 101, 232, 0.38);
-      --map-opacity: 0.14;
-
-      --card-bg: #ffffff;
+      --navy-deep: #142b4a;
+      --navy-mid: #1f3c66;
+      --accent: #2365d8;
+      --accent-soft: #e9f2ff;
+      --gold-foil: #e6ca9c;
       --text-main: #172334;
-      --text-secondary: #4e6078;
-      --text-muted: #8797ab;
-      --navy-deep: #1b3358;
-      --barcode-color: #1d2939;
-      --page-bg: #0b36a3;
+      --text-muted: #6c7d92;
+      --page-bg: #eef4fb;
+
+      /* Цвета обложки паспорта (по умолчанию — тёмно-синий) */
+      --pass-top: #1e3a63;
+      --pass-bottom: #122644;
+      --pass-stitch: rgba(230, 202, 156, 0.52);
+      --pass-foil: #ecd5ae;
     }
 
-    html[data-theme="red"] {
-      --bg-top: #d91b1b;
-      --bg-mid: #f53b3b;
-      --bg-bottom: #ff8080;
-      --accent: #e02424;
-      --accent-light: #ff5c5c;
-      --accent-soft: #fff0f0;
-      --dash-color: #ff9c9c;
-      --btn-shadow: rgba(224, 36, 36, 0.35);
-      --map-opacity: 0.15;
-      --page-bg: #9c1111;
+    /* Пудрово-розовая обложка (как на фото-референсе) */
+    html[data-passport="rose"] {
+      --pass-top: #e5b8c1;
+      --pass-bottom: #cf96a3;
+      --pass-stitch: rgba(255, 240, 244, 0.72);
+      --pass-foil: #ffffff;
     }
 
     * {
@@ -56,44 +47,48 @@
       width: 100%;
       min-height: 100%;
       overflow-x: hidden;
-      background: var(--page-bg);
       font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-main);
+      background: var(--page-bg);
     }
 
-    /* ================= ЗАТЕМНЕНИЕ ПРИ ПЕРЕХОДЕ ================= */
-    .dark-transition {
+    /* =========================================================
+       БЕЛЫЙ ЭКРАН ПЕРЕХОДА (ЗАТУХАНИЕ КНОПКИ -> БЕЛЫЙ ЭКРАН)
+       ========================================================= */
+    .white-transition {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #060f1e;
+      background: #ffffff;
       opacity: 0;
       pointer-events: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: opacity 0.52s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .dark-transition.active {
+    .white-transition.active {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .transition-plane {
-      width: 64px;
-      height: 54px;
+    .white-loader-plane {
+      width: 48px;
+      height: 48px;
       opacity: 0;
-      transform: translateX(-26px) scale(0.9);
-      transition: opacity 0.32s ease, transform 0.55s ease;
+      transform: translateX(-18px);
+      transition: opacity 0.25s ease, transform 0.45s ease;
     }
 
-    .dark-transition.active .transition-plane {
-      opacity: 0.95;
-      transform: translateX(18px) scale(1);
+    .white-transition.active .white-loader-plane {
+      opacity: 0.25;
+      transform: translateX(16px);
     }
 
-    /* ================= СТРАНИЦЫ ================= */
+    /* =========================================================
+       СТРАНИЦЫ
+       ========================================================= */
     .page {
       display: none;
       width: 100%;
@@ -105,406 +100,583 @@
     }
 
     /* =========================================================
-       СТРАНИЦА 1: BOARDING PASS (ЕДИНЫЙ СТИЛЬ)
+       СТРАНИЦА 1: ГЛАВНЫЙ ЭКРАН — ПАСПОРТ + 2 БИЛЕТА
        ========================================================= */
-    #pageBoarding {
+    #pagePassport {
       justify-content: center;
-      background: var(--page-bg);
-      transition: background 0.4s ease;
+      align-items: center;
+      background: linear-gradient(180deg, #f8fbff 0%, #eaf2fc 55%, #dde9f8 100%);
+      position: relative;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
     }
 
-    .app-shell {
-      position: relative;
+    .passport-screen-wrap {
       width: 100%;
-      max-width: 480px;
-      min-height: 100dvh;
-      background: linear-gradient(
-        180deg,
-        var(--bg-top) 0%,
-        var(--bg-mid) 38%,
-        var(--bg-bottom) 100%
-      );
+      max-width: 520px;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      transition: background 0.45s ease;
+      align-items: center;
+      justify-content: space-between;
+      min-height: calc(100dvh - 40px);
+      gap: 14px;
     }
 
-    @media (min-width: 560px) {
-      #pageBoarding {
-        align-items: center;
-        padding: 24px 16px;
-        background: radial-gradient(circle at 50% 20%, var(--bg-mid) 0%, var(--bg-top) 45%, var(--page-bg) 100%);
-      }
-
-      .app-shell {
-        min-height: auto;
-        border-radius: 36px;
-        box-shadow:
-          0 30px 70px rgba(0, 0, 0, 0.35),
-          0 0 0 8px rgba(255, 255, 255, 0.08);
-        padding-bottom: 24px;
-      }
-    }
-
-    .world-map-bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 310px;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .world-map-bg svg {
-      width: 140%;
-      height: 100%;
-      margin-left: -20%;
-      fill: #ffffff;
-      opacity: var(--map-opacity);
-    }
-
-    .top-bar {
-      position: relative;
-      z-index: 2;
+    /* Верхняя строка главного экрана */
+    .hero-top {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: max(16px, env(safe-area-inset-top)) 20px 8px;
-      color: #ffffff;
+      z-index: 5;
     }
 
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
+    .brand-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-      transform: scale(1.05);
-    }
-
-    .icon-btn svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .top-bar-right {
-      display: flex;
       gap: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy-mid);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(20, 43, 74, 0.1);
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(20, 43, 74, 0.06);
     }
 
-    .theme-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: currentColor;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+    .brand-pill svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--accent);
     }
 
-    .header-section {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 8px 20px 22px;
-      color: #ffffff;
-    }
-
-    .boarding-title {
-      font-size: 21px;
-      font-weight: 600;
+    .passport-color-btn {
+      border: 1px solid rgba(20, 43, 74, 0.14);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--navy-mid);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-    }
-
-    .boarding-subtitle {
-      margin-top: 4px;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .ticket-container {
-      position: relative;
-      z-index: 2;
-      padding: 0 18px 16px;
-      display: flex;
-      flex-direction: column;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(20, 43, 74, 0.06);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .ticket-card {
-      position: relative;
-      width: 100%;
-      background: var(--card-bg);
-      border-radius: 28px;
-      box-shadow:
-        0 20px 45px rgba(7, 28, 78, 0.24),
-        0 4px 14px rgba(7, 28, 78, 0.12);
-      padding: 26px 22px 22px;
-      animation: cardRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-
-      --cut-y: 318px;
-      --cut-r: 15px;
-      -webkit-mask-image:
-        radial-gradient(circle var(--cut-r) at 0 var(--cut-y), transparent 97%, #000 100%),
-        radial-gradient(circle var(--cut-r) at 100% var(--cut-y), transparent 97%, #000 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        radial-gradient(circle var(--cut-r) at 0 var(--cut-y), transparent 97%, #000 100%),
-        radial-gradient(circle var(--cut-r) at 100% var(--cut-y), transparent 97%, #000 100%);
-      mask-composite: intersect;
+    .passport-color-btn:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
     }
 
-    @keyframes cardRise {
-      from { opacity: 0; transform: translateY(28px) scale(0.96); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .route-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .route-side {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .route-side.right {
-      align-items: flex-end;
-      text-align: right;
-    }
-
-    .route-code {
-      font-size: 38px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1;
-      color: var(--accent);
-      transition: color 0.35s ease;
-    }
-
-    .route-city {
-      margin-top: 5px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-main);
-    }
-
-    .route-meta {
-      margin-top: 3px;
-      font-size: 10.5px;
-      font-weight: 500;
-      line-height: 1.35;
-      color: var(--text-muted);
-    }
-
-    /* Линия полёта и самолёт сверху вправо */
-    .flight-line-box {
-      position: relative;
-      height: 88px;
-      margin: 6px 0 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .flight-dashed-line {
-      position: absolute;
-      left: 2px;
-      right: 2px;
-      top: 50%;
-      height: 2.5px;
-      transform: translateY(-50%);
-      background-image: linear-gradient(
-        to right,
-        var(--dash-color) 55%,
-        transparent 55%
-      );
-      background-size: 10px 2.5px;
-      background-repeat: repeat-x;
-      opacity: 0.9;
-    }
-
-    .line-dot {
-      position: absolute;
-      top: 50%;
+    .swatch-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      border: 2.5px solid var(--dash-color);
-      background: var(--card-bg);
-      transform: translateY(-50%);
-      z-index: 2;
+      background: var(--pass-top);
+      border: 1.5px solid rgba(0,0,0,0.2);
     }
 
-    .line-dot.left { left: 0; }
-    .line-dot.right { right: 0; }
-
-    .center-plane {
-      position: relative;
-      z-index: 3;
-      width: 96px;
-      height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    /* Заголовок над композицией */
+    .hero-heading {
+      text-align: center;
+      z-index: 4;
+      animation: fadeDown 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
 
-    .center-plane svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
-    .plane-grad-1 { stop-color: #1b5ee0; }
-    .plane-grad-2 { stop-color: #49a8ff; }
-    html[data-theme="red"] .plane-grad-1 { stop-color: #c91818; }
-    html[data-theme="red"] .plane-grad-2 { stop-color: #ff6464; }
-
-    .info-grid-top {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 12px;
-      margin-bottom: 15px;
+    .hero-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
     }
 
-    .info-grid-bottom {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(32px, 9vw, 46px);
+      line-height: 0.98;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--navy-deep);
     }
 
-    .info-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .info-cell.right {
-      align-items: flex-end;
-      text-align: right;
-    }
-
-    .info-label {
+    .hero-date {
+      margin-top: 5px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
       color: var(--text-muted);
     }
 
-    .info-value {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.25;
-    }
-
-    .tear-divider {
+    /* ================= СЦЕНА С ПАСПОРТОМ И 2 БИЛЕТАМИ ================= */
+    .passport-stage {
       position: relative;
-      margin: 20px -22px 18px;
-      height: 2px;
-      background-image: linear-gradient(
-        to right,
-        var(--dash-color) 55%,
-        transparent 55%
-      );
-      background-size: 9px 2px;
-      background-repeat: repeat-x;
-      opacity: 0.75;
-    }
-
-    .barcode-wrap {
+      width: 100%;
+      max-width: 430px;
+      aspect-ratio: 1 / 1.04;
       display: flex;
+      align-items: center;
       justify-content: center;
-      padding: 4px 0 18px;
+      margin: 4px auto;
+      animation: stageRise 0.95s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .barcode-svg {
-      width: 210px;
-      height: 44px;
+    @keyframes stageRise {
+      from { opacity: 0; transform: translateY(26px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Декоративные звёзды вокруг, как на фото */
+    .deco-star {
+      position: absolute;
+      z-index: 1;
+      filter: drop-shadow(0 6px 10px rgba(20, 43, 74, 0.18));
+      animation: starTwinkle 4.2s ease-in-out infinite;
+    }
+
+    .deco-star svg {
+      width: 100%;
+      height: 100%;
       display: block;
     }
 
-    .barcode-svg rect {
-      fill: var(--barcode-color);
+    .star-1 { width: 44px; height: 44px; top: 12%; right: 4%; animation-delay: -0.5s; }
+    .star-2 { width: 56px; height: 56px; bottom: 16%; left: 2%; animation-delay: -1.8s; }
+    .star-3 { width: 30px; height: 30px; bottom: 30%; left: 10%; animation-delay: -3s; }
+    .star-4 { width: 22px; height: 22px; bottom: 22%; left: 5%; animation-delay: -2.2s; }
+    .star-5 { width: 28px; height: 28px; top: 34%; right: 8%; animation-delay: -1.2s; }
+
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.92; }
+      50%      { transform: scale(1.09) rotate(6deg); opacity: 1; }
     }
 
-    .cta-button {
+    /* --- БИЛЕТ 1 (ЗАДНИЙ, ВЫГЛЯДЫВАЕТ СПРАВА-СВЕРХУ) --- */
+    .ticket-back {
+      position: absolute;
+      width: 56%;
+      height: 63%;
+      top: 8%;
+      right: 3%;
+      background: #fdfefe;
+      border-radius: 4px;
+      transform: rotate(19deg);
+      transform-origin: bottom left;
+      box-shadow:
+        0 14px 28px rgba(16, 36, 66, 0.16),
+        0 3px 8px rgba(16, 36, 66, 0.1);
+      padding: 8% 6% 6% 8%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border: 1px solid rgba(20, 43, 74, 0.08);
+    }
+
+    /* Перфорация по краю билета */
+    .ticket-back::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 18%;
+      border-right: 1.5px dashed rgba(20, 43, 74, 0.18);
+    }
+
+    .tb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .tb-year {
+      font-size: clamp(7px, 1.6vw, 9px);
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: 0.1em;
+    }
+
+    .tb-route {
+      text-align: right;
+      font-size: clamp(7.5px, 1.7vw, 9.5px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--navy-deep);
+      line-height: 1.3;
+    }
+
+    .tb-route span {
+      display: block;
+      font-size: 0.85em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Штрих-код и подпись на заднем билете */
+    .tb-barcode {
+      width: 68%;
+      height: 18%;
+      margin-top: auto;
+      background-image: repeating-linear-gradient(
+        to right,
+        #1c2d42 0px, #1c2d42 1.5px,
+        transparent 1.5px, transparent 3px,
+        #1c2d42 3px, #1c2d42 4px,
+        transparent 4px, transparent 6px,
+        #1c2d42 6px, #1c2d42 8.5px,
+        transparent 8.5px, transparent 10px
+      );
+      opacity: 0.85;
+    }
+
+    .tb-signature {
+      width: 42%;
+      height: 20px;
+      align-self: flex-end;
+      margin-top: -8px;
+    }
+
+    /* --- БИЛЕТ 2 (СРЕДНИЙ/ПЕРЕДНИЙ, ВЫГЛЯДЫВАЕТ ИЗ ПАСПОРТА) --- */
+    .ticket-front {
+      position: absolute;
+      width: 55%;
+      height: 62%;
+      top: 12%;
+      right: 13%;
+      background: #ffffff;
+      border-radius: 4px;
+      transform: rotate(8deg);
+      transform-origin: bottom left;
+      box-shadow:
+        0 18px 34px rgba(16, 36, 66, 0.2),
+        0 4px 10px rgba(16, 36, 66, 0.12);
+      padding: 8% 6% 6% 8%;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border: 1px solid rgba(20, 43, 74, 0.08);
+    }
+
+    .tf-stub-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 22%;
+      border-right: 1.5px dashed rgba(20, 43, 74, 0.2);
+    }
+
+    .tf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tf-tag {
+      font-size: clamp(6.5px, 1.5vw, 8.5px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .tf-year {
+      font-size: clamp(7px, 1.6vw, 9px);
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .tf-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(13px, 3.4vw, 18px);
+      line-height: 1;
+      color: var(--navy-deep);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .tf-names {
+      font-size: clamp(7.5px, 1.8vw, 10px);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--navy-deep);
+      margin-top: 2px;
+    }
+
+    .tf-details {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .tf-col small {
+      display: block;
+      font-size: clamp(5.5px, 1.3vw, 7px);
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tf-col strong {
+      font-size: clamp(7px, 1.6vw, 9px);
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .tf-barcode {
+      width: 64%;
+      height: 16%;
+      margin-top: auto;
+      background-image: repeating-linear-gradient(
+        to right,
+        #192a3f 0px, #192a3f 1.8px,
+        transparent 1.8px, transparent 3.4px,
+        #192a3f 3.4px, #192a3f 4.4px,
+        transparent 4.4px, transparent 6.5px,
+        #192a3f 6.5px, #192a3f 9px,
+        transparent 9px, transparent 10.5px
+      );
+      opacity: 0.88;
+    }
+
+    /* --- ПАСПОРТ (ГЛАВНЫЙ ОБЪЕКТ СПЕРЕДИ СЛЕВА) --- */
+    .passport-book {
+      position: absolute;
+      width: 52%;
+      height: 68%;
+      left: 8%;
+      bottom: 9%;
+      z-index: 5;
+      transform: rotate(-14deg);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease;
+    }
+
+    .passport-stage:hover .passport-book {
+      transform: rotate(-11deg) translateY(-4px);
+    }
+
+    /* Выступающие страницы справа */
+    .passport-pages {
+      position: absolute;
+      top: 2.5%;
+      left: 4%;
+      width: 98%;
+      height: 95%;
+      background: linear-gradient(90deg, #d7dee8 0%, #f7f9fc 35%, #e4eaf2 100%);
+      border-radius: 4px 7px 7px 4px;
+      box-shadow: 4px 6px 14px rgba(14, 32, 58, 0.2);
+      z-index: 1;
+    }
+
+    /* Обложка паспорта */
+    .passport-cover {
       position: relative;
       width: 100%;
-      border: none;
-      border-radius: 13px;
-      padding: 15px 20px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #ffffff;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
-      box-shadow: 0 10px 22px var(--btn-shadow);
-      cursor: pointer;
+      height: 100%;
+      border-radius: 4px 10px 10px 4px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.12), transparent 55%),
+        linear-gradient(145deg, var(--pass-top) 0%, var(--pass-bottom) 100%);
+      box-shadow:
+        -6px 12px 26px rgba(14, 32, 58, 0.32),
+        inset -3px 0 6px rgba(0, 0, 0, 0.22),
+        inset 3px 0 5px rgba(255, 255, 255, 0.12);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13% 9% 11%;
       overflow: hidden;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.35s ease;
     }
 
-    .cta-button::after {
+    /* Прошивка (пунктир по периметру) */
+    .passport-cover::before {
+      content: '';
+      position: absolute;
+      inset: 3.5%;
+      border: 1.5px dashed var(--pass-stitch);
+      border-radius: 2px 6px 6px 2px;
+      pointer-events: none;
+    }
+
+    /* Корешок слева */
+    .passport-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 7%;
+      background: linear-gradient(90deg, rgba(0,0,0,0.28), rgba(255,255,255,0.08));
+    }
+
+    .passport-top-emblem {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 6%;
+    }
+
+    .passport-emblem-svg {
+      width: clamp(26px, 7.5vw, 38px);
+      height: clamp(26px, 7.5vw, 38px);
+      margin: 0 auto 6px;
+      display: block;
+    }
+
+    .passport-word {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(17px, 5.3vw, 25px);
+      letter-spacing: 0.1em;
+      color: var(--pass-foil);
+      text-transform: uppercase;
+      line-height: 1;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25), 0 -1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .passport-subword {
+      font-size: clamp(6px, 1.6vw, 8px);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--pass-foil);
+      opacity: 0.82;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .passport-bottom-mark {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: var(--pass-foil);
+      opacity: 0.82;
+    }
+
+    .passport-bottom-mark svg {
+      width: clamp(34px, 9vw, 48px);
+      height: auto;
+      display: block;
+      margin: 0 auto 4px;
+    }
+
+    .passport-bottom-text {
+      font-size: clamp(5.5px, 1.4vw, 7px);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* ================= КНОПКА "ОТКРЫТЬ ПРИГЛАШЕНИЕ" ================= */
+    .cta-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 6;
+      animation: fadeUpBtn 0.9s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @keyframes fadeUpBtn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-open-invite {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 28px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1b3b68 0%, #2664cf 100%);
+      box-shadow:
+        0 14px 30px rgba(20, 52, 102, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      overflow: hidden;
+      transition:
+        transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.38s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .btn-open-invite::after {
       content: '';
       position: absolute;
       top: 0;
       left: -70%;
       width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
       transform: skewX(-22deg);
-      animation: shineSweep 4.2s ease-in-out infinite;
+      animation: btnShine 4s ease-in-out infinite;
     }
 
-    @keyframes shineSweep {
-      0%, 60% { left: -70%; }
-      100% { left: 140%; }
+    @keyframes btnShine {
+      0%, 62% { left: -70%; }
+      100%    { left: 140%; }
     }
 
-    .cta-button:hover {
+    .btn-open-invite:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 28px var(--btn-shadow);
+      box-shadow: 0 18px 36px rgba(20, 52, 102, 0.38);
+    }
+
+    /* Состояние затухания кнопки при нажатии */
+    .btn-open-invite.fading {
+      opacity: 0;
+      transform: scale(0.94) translateY(4px);
+      pointer-events: none;
+    }
+
+    .hero-hint {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
     /* =========================================================
-       СТРАНИЦА 2: ГЛОБУС И МАРШРУТ В ЕДИНОМ СТИЛЕ
+       СТРАНИЦА 2: ПРИГЛАШЕНИЕ (ГЛОБУС, ИМЕНА, 17.09.2027)
        ========================================================= */
     #pageInvitation {
       position: relative;
       justify-content: center;
-      background: #dbe9f9;
+      background: #ffffff;
       overflow-x: hidden;
     }
 
-    .map-poster {
+    .invite-poster {
       position: relative;
       width: 100%;
       max-width: 520px;
@@ -512,8 +684,8 @@
       background: linear-gradient(
         180deg,
         #ffffff 0%,
-        #f5f9ff 32%,
-        #e3effd 68%,
+        #f5f9ff 34%,
+        #e3effd 70%,
         #d4e5fa 100%
       );
       display: flex;
@@ -522,18 +694,25 @@
       justify-content: space-between;
       padding: max(26px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
       overflow: hidden;
-      box-shadow: 0 0 70px rgba(15, 42, 86, 0.25);
+      box-shadow: 0 0 70px rgba(15, 42, 86, 0.16);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .invite-poster.revealed {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     @media (min-width: 600px) {
-      .map-poster {
+      .invite-poster {
         min-height: 92dvh;
         border-radius: 34px;
         margin: 20px 0;
       }
     }
 
-    /* Кнопка назад */
     .back-btn {
       position: absolute;
       top: max(16px, env(safe-area-inset-top));
@@ -543,7 +722,7 @@
       height: 40px;
       border-radius: 50%;
       border: 1px solid rgba(23, 54, 102, 0.16);
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       color: var(--navy-deep);
       display: inline-flex;
       align-items: center;
@@ -569,19 +748,12 @@
       stroke-linejoin: round;
     }
 
-    /* Верхний текст */
     .map-header {
       position: relative;
       z-index: 5;
       width: 100%;
       text-align: center;
       padding-top: 10px;
-      animation: fadeDown 0.8s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-18px); }
-      to   { opacity: 1; transform: translateY(0); }
     }
 
     .miles-tagline {
@@ -590,13 +762,13 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: #647893;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .names-title {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
-      font-size: clamp(44px, 12.5vw, 68px);
+      font-size: clamp(42px, 12vw, 66px);
       line-height: 0.94;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -622,7 +794,7 @@
       background: var(--accent-soft);
       padding: 7px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(22, 101, 232, 0.16);
+      border: 1px solid rgba(35, 101, 216, 0.16);
     }
 
     .date-badge::before,
@@ -635,30 +807,24 @@
       opacity: 0.65;
     }
 
-    /* ================= ГЛОБУС С МАРШРУТАМИ ================= */
+    /* Глобус */
     .globe-stage {
       position: relative;
       z-index: 4;
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       aspect-ratio: 1 / 1;
-      margin: -6px auto;
+      margin: -4px auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: globeEnter 1s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    @keyframes globeEnter {
-      from { opacity: 0; transform: scale(0.88); }
-      to   { opacity: 1; transform: scale(1); }
     }
 
     .globe-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 24px 36px rgba(20, 48, 92, 0.22));
+      filter: drop-shadow(0 22px 34px rgba(20, 48, 92, 0.2));
     }
 
     .globe-body-anim {
@@ -668,13 +834,13 @@
 
     @keyframes globeFloat {
       0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-6px); }
+      50%      { transform: translateY(-5px); }
     }
 
     .route-arc-anim {
       stroke-dasharray: 420;
       stroke-dashoffset: 420;
-      animation: drawRoute 2.4s 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      animation: drawRoute 2.2s 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
     @keyframes drawRoute {
@@ -706,20 +872,14 @@
       56%      { transform: scale(1); }
     }
 
-    /* ================= НИЖНИЙ ПУНКТИРНЫЙ МАРШРУТ И САМОЛЁТ ================= */
+    /* Нижний маршрут с самолётом */
     .bottom-route-zone {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 480px;
-      height: clamp(108px, 16vh, 142px);
+      max-width: 460px;
+      height: clamp(102px, 15vh, 134px);
       margin-top: auto;
-      animation: fadeUp 0.9s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
     }
 
     .route-trail-svg {
@@ -752,7 +912,6 @@
       50%      { transform: translate(5px, -5px) rotate(1.5deg); }
     }
 
-    /* Кнопка "Детали торжества" на втором экране */
     .details-trigger-wrap {
       position: relative;
       z-index: 6;
@@ -767,7 +926,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--navy-deep);
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(23, 54, 102, 0.16);
       padding: 11px 24px;
       border-radius: 999px;
@@ -782,7 +941,7 @@
       box-shadow: 0 12px 24px rgba(20, 48, 92, 0.18);
     }
 
-    /* ================= ШТОРКА С ДЕТАЛЯМИ ТОРЖЕСТВА ================= */
+    /* Шторка с деталями */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -819,13 +978,8 @@
     }
 
     @media (min-width: 560px) {
-      .sheet-backdrop {
-        align-items: center;
-      }
-      .sheet-card {
-        border-radius: 26px;
-        padding-bottom: 26px;
-      }
+      .sheet-backdrop { align-items: center; }
+      .sheet-card { border-radius: 26px; padding-bottom: 26px; }
     }
 
     .sheet-handle {
@@ -897,170 +1051,159 @@
 </head>
 <body>
 
-  <!-- ЗАТЕМНЕНИЕ ПРИ ПЕРЕХОДЕ -->
-  <div class="dark-transition" id="darkTransition" aria-hidden="true">
-    <svg class="transition-plane" viewBox="0 0 130 94">
+  <!-- БЕЛЫЙ ЭКРАН ПЕРЕХОДА -->
+  <div class="white-transition" id="whiteTransition" aria-hidden="true">
+    <svg class="white-loader-plane" viewBox="0 0 130 94">
       <path d="M 88 43 L 68 8 C 67 6.5, 64.5 6.5, 63 8.5 L 58 16 L 60 22 L 68 21 L 69 25 L 64 28 L 74 41.5 Z
                M 88 51 L 68 86 C 67 87.5, 64.5 87.5, 63 85.5 L 58 78 L 60 72 L 68 73 L 69 69 L 64 66 L 74 52.5 Z
                M 22 47 C 30 45.8, 42 44.8, 54 43.8 C 68 42.7, 86 41.5, 102 42 C 110 42.3, 116 44.5, 118 47
                C 119 48.2, 119 49.5, 118 50.5 C 116 53, 110 55.2, 102 55.5 C 86 56, 68 54.8, 54 53.7
                C 42 52.7, 30 51.7, 22 50.5 C 20.5 50.2, 20.5 47.3, 22 47 Z"
-            fill="#4aa6ff"/>
+            fill="#2365d8"/>
     </svg>
   </div>
 
   <!-- =========================================================
-       СТРАНИЦА 1: BOARDING PASS
+       СТРАНИЦА 1: ПАСПОРТ + 2 БИЛЕТА
        ========================================================= -->
-  <div class="page active" id="pageBoarding">
-    <div class="app-shell">
+  <div class="page active" id="pagePassport">
+    <div class="passport-screen-wrap">
 
-      <div class="world-map-bg" aria-hidden="true">
-        <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
-          <path d="M70 90 C115 55, 190 60, 225 105 C250 140, 220 195, 185 230 C160 255, 150 295, 120 280 C95 265, 85 220, 65 175 C45 135, 40 110, 70 90 Z"/>
-          <path d="M195 265 C225 255, 255 275, 250 315 C245 350, 225 390, 205 405 C190 385, 180 340, 178 300 C176 280, 182 270, 195 265 Z"/>
-          <path d="M345 85 C385 65, 445 70, 465 105 C480 135, 450 165, 420 175 C435 205, 455 255, 430 305 C405 345, 370 370, 352 340 C338 315, 350 265, 338 225 C325 190, 315 165, 325 135 C332 115, 335 95, 345 85 Z"/>
-          <path d="M450 100 C500 85, 585 105, 625 150 C655 185, 630 225, 585 220 C545 215, 515 185, 480 165 C458 150, 440 115, 450 100 Z"/>
-          <path d="M585 290 C615 280, 645 295, 638 320 C630 340, 600 335, 588 315 Z"/>
-          <path d="M275 55 C305 42, 345 55, 338 82 C330 102, 295 98, 278 80 Z"/>
-        </svg>
+      <!-- Верхняя панель -->
+      <div class="hero-top">
+        <div class="brand-pill">
+          <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          <span>Wedding Airlines</span>
+        </div>
+
+        <button class="passport-color-btn" id="passportColorBtn" type="button" title="Сменить цвет паспорта">
+          <span class="swatch-dot"></span>
+          <span id="passportColorLabel">Синий</span>
+        </button>
       </div>
 
-      <nav class="top-bar">
-        <button class="icon-btn" type="button" aria-label="Наверх" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-          <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        </button>
-
-        <div class="top-bar-right">
-          <button class="icon-btn" id="themeToggle" type="button" title="Сменить цвет билета" aria-label="Сменить тему">
-            <span class="theme-dot"></span>
-          </button>
-          <button class="icon-btn" type="button" aria-label="Открыть приглашение" id="quickOpenBtn">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/>
-              <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
-              <circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/>
-            </svg>
-          </button>
-        </div>
-      </nav>
-
-      <header class="header-section">
-        <div class="boarding-title">BOARDING PASS</div>
-        <div class="boarding-subtitle" id="headerSub">Свадебный рейс • Дмитрий &amp; Диана</div>
+      <!-- Заголовок -->
+      <header class="hero-heading">
+        <div class="hero-kicker">Приглашение на свадьбу</div>
+        <h1 class="hero-names" id="heroNames">Дмитрий &amp; Диана</h1>
+        <div class="hero-date" id="heroDate">17 сентября 2027</div>
       </header>
 
-      <main class="ticket-container">
-        <section class="ticket-card" aria-label="Посадочный талон">
+      <!-- Сцена: паспорт и 2 билета + звёзды -->
+      <section class="passport-stage" aria-label="Свадебный паспорт и два билета">
 
-          <div class="route-row">
-            <div class="route-side">
-              <div class="route-code" id="fromCode">LOV</div>
-              <div class="route-city" id="fromCity">ОДИНОЧЕСТВО</div>
-              <div class="route-meta" id="fromMeta">17 сент. 2027<br>15:00</div>
+        <!-- Декоративные звёзды (как на референсе) -->
+        <span class="deco-star star-1" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><polygon points="32,4 40,23 60,24 44,37 49,57 32,46 15,57 20,37 4,24 24,23" fill="#d4b483"/></svg>
+        </span>
+        <span class="deco-star star-2" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><polygon points="32,4 40,23 60,24 44,37 49,57 32,46 15,57 20,37 4,24 24,23" fill="#9eb7d8"/></svg>
+        </span>
+        <span class="deco-star star-3" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><polygon points="32,4 40,23 60,24 44,37 49,57 32,46 15,57 20,37 4,24 24,23" fill="#c7a675"/></svg>
+        </span>
+        <span class="deco-star star-4" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><polygon points="32,4 40,23 60,24 44,37 49,57 32,46 15,57 20,37 4,24 24,23" fill="#8ea9cf"/></svg>
+        </span>
+        <span class="deco-star star-5" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><polygon points="32,4 40,23 60,24 44,37 49,57 32,46 15,57 20,37 4,24 24,23" fill="#d4b483"/></svg>
+        </span>
+
+        <!-- Билет 1 (задний, выходит вправо-вверх) -->
+        <div class="ticket-back">
+          <div class="tb-top">
+            <div class="tb-year">2027</div>
+            <div class="tb-route">
+              LOVE 2027
+              <span>17/09/27</span>
             </div>
+          </div>
+          <div class="tb-barcode"></div>
+          <svg class="tb-signature" viewBox="0 0 100 34" fill="none">
+            <path d="M8 24 C22 4, 34 30, 48 12 C58 0, 64 26, 82 14 C88 10, 92 16, 96 22" stroke="#1c3252" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
 
-            <div class="route-side right">
-              <div class="route-code" id="toCode">FAM</div>
-              <div class="route-city" id="toCity">СТРАНА ЛЮБВИ</div>
-              <div class="route-meta" id="toMeta">17 сент. 2027<br>15:00</div>
+        <!-- Билет 2 (передний, выходит из паспорта) -->
+        <div class="ticket-front">
+          <div class="tf-stub-line"></div>
+
+          <div class="tf-header">
+            <span class="tf-tag">Boarding Pass</span>
+            <span class="tf-year">17.09.27</span>
+          </div>
+
+          <div>
+            <div class="tf-title">БИЛЕТ</div>
+            <div class="tf-names" id="ticketNames">ДМИТРИЙ &amp; ДИАНА</div>
+            <div class="tf-details">
+              <div class="tf-col">
+                <small>From</small>
+                <strong>LOV</strong>
+              </div>
+              <div class="tf-col">
+                <small>To</small>
+                <strong>FAM</strong>
+              </div>
+              <div class="tf-col">
+                <small>Seat</small>
+                <strong>РЯДОМ</strong>
+              </div>
             </div>
           </div>
 
-          <div class="flight-line-box" aria-hidden="true">
-            <div class="flight-dashed-line"></div>
-            <span class="line-dot left"></span>
-            <span class="line-dot right"></span>
+          <div class="tf-barcode"></div>
+        </div>
 
-            <div class="center-plane">
-              <svg viewBox="0 0 130 94" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="topPlaneGrad" x1="15%" y1="10%" x2="85%" y2="90%">
-                    <stop offset="0%" class="plane-grad-1"/>
-                    <stop offset="100%" class="plane-grad-2"/>
-                  </linearGradient>
-                </defs>
-                <g fill="url(#topPlaneGrad)">
-                  <path d="M 38 44 L 29 31 C 27.5 29.5, 29 28.5, 31 29.5 L 43 43 Z"/>
-                  <path d="M 38 50 L 29 63 C 27.5 64.5, 29 65.5, 31 64.5 L 43 51 Z"/>
-                  <path d="M 22 47 C 27 46, 35 45.5, 43 45.5 L 43 48.5 C 35 48.5, 27 48, 22 47 Z"/>
-                  <path d="M 88 43 L 68 8 C 67 6.5, 64.5 6.5, 63 8.5 L 58 16 L 60 22 L 68 21 L 69 25 L 64 28 L 74 41.5 Z"/>
-                  <path d="M 88 51 L 68 86 C 67 87.5, 64.5 87.5, 63 85.5 L 58 78 L 60 72 L 68 73 L 69 69 L 64 66 L 74 52.5 Z"/>
-                  <path d="M 22 47 C 30 45.8, 42 44.8, 54 43.8 C 68 42.7, 86 41.5, 102 42 C 110 42.3, 116 44.5, 118 47 C 119 48.2, 119 49.5, 118 50.5 C 116 53, 110 55.2, 102 55.5 C 86 56, 68 54.8, 54 53.7 C 42 52.7, 30 51.7, 22 50.5 C 20.5 50.2, 20.5 47.3, 22 47 Z"/>
-                </g>
+        <!-- Свадебный паспорт (спереди слева) -->
+        <div class="passport-book">
+          <div class="passport-pages"></div>
+          <div class="passport-cover">
+            <div class="passport-spine"></div>
+
+            <div class="passport-top-emblem">
+              <!-- Эмблема с самолётом и крылом -->
+              <svg class="passport-emblem-svg" viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="27" stroke="var(--pass-foil)" stroke-width="1.6" opacity="0.85"/>
+                <path d="M16 33 C25 33, 36 28, 45 20 C42 29, 35 37, 24 39 C21 39.5, 18 37, 16 33 Z" fill="var(--pass-foil)"/>
+                <path d="M27 24 L39 15 L35 25 Z" fill="var(--pass-foil)" opacity="0.9"/>
               </svg>
+              <div class="passport-word">PASSPORT</div>
+              <div class="passport-subword">Свадебное путешествие</div>
+            </div>
+
+            <div class="passport-bottom-mark">
+              <svg viewBox="0 0 80 24" fill="none">
+                <line x1="6" y1="12" x2="30" y2="12" stroke="var(--pass-foil)" stroke-width="1" opacity="0.7"/>
+                <polygon points="40,4 44,14 54,14 46,20 49,29 40,23 31,29 34,20 26,14 36,14" fill="var(--pass-foil)" opacity="0.85" transform="translate(0,-4) scale(0.72) translate(15,0)"/>
+                <line x1="50" y1="12" x2="74" y2="12" stroke="var(--pass-foil)" stroke-width="1" opacity="0.7"/>
+              </svg>
+              <div class="passport-bottom-text" id="passportBottomText">17 · 09 · 2027</div>
             </div>
           </div>
+        </div>
 
-          <div class="info-grid-top">
-            <div class="info-cell">
-              <span class="info-label">Passenger</span>
-              <span class="info-value" id="valPassenger">ДМИТРИЙ &amp; ДИАНА</span>
-            </div>
-            <div class="info-cell right">
-              <span class="info-label">Flight</span>
-              <span class="info-value" id="valFlight">FRI/17/09/27</span>
-            </div>
-          </div>
+      </section>
 
-          <div class="info-grid-bottom">
-            <div class="info-cell">
-              <span class="info-label">Seat</span>
-              <span class="info-value" id="valSeat">РЯДОМ</span>
-            </div>
-            <div class="info-cell">
-              <span class="info-label">Gate</span>
-              <span class="info-value" id="valGate">ЗАГС</span>
-            </div>
-            <div class="info-cell">
-              <span class="info-label">Terminal</span>
-              <span class="info-value" id="valTerminal">15:00</span>
-            </div>
-          </div>
+      <!-- Кнопка открытия -->
+      <div class="cta-wrap">
+        <button class="btn-open-invite" id="openInviteBtn" type="button">ОТКРЫТЬ ПРИГЛАШЕНИЕ</button>
+        <div class="hero-hint">Нажмите, чтобы открыть билет</div>
+      </div>
 
-          <div class="tear-divider" aria-hidden="true"></div>
-
-          <div class="barcode-wrap" aria-hidden="true">
-            <svg class="barcode-svg" viewBox="0 0 220 46" xmlns="http://www.w3.org/2000/svg">
-              <rect x="2" y="0" width="2.2" height="46"/><rect x="6" y="0" width="4.5" height="46"/>
-              <rect x="13" y="0" width="1.8" height="46"/><rect x="17" y="0" width="3.2" height="46"/>
-              <rect x="23" y="0" width="5" height="46"/><rect x="31" y="0" width="2" height="46"/>
-              <rect x="36" y="0" width="1.8" height="46"/><rect x="41" y="0" width="4.6" height="46"/>
-              <rect x="48" y="0" width="2.4" height="46"/><rect x="53" y="0" width="5.2" height="46"/>
-              <rect x="61" y="0" width="1.8" height="46"/><rect x="66" y="0" width="3.4" height="46"/>
-              <rect x="72" y="0" width="2" height="46"/><rect x="77" y="0" width="4.8" height="46"/>
-              <rect x="85" y="0" width="1.8" height="46"/><rect x="90" y="0" width="3.2" height="46"/>
-              <rect x="97" y="0" width="2" height="46"/><rect x="102" y="0" width="6" height="46"/>
-              <rect x="111" y="0" width="1.8" height="46"/><rect x="116" y="0" width="3.5" height="46"/>
-              <rect x="122" y="0" width="2.2" height="46"/><rect x="127" y="0" width="4.5" height="46"/>
-              <rect x="135" y="0" width="1.8" height="46"/><rect x="140" y="0" width="3" height="46"/>
-              <rect x="146" y="0" width="5" height="46"/><rect x="154" y="0" width="2" height="46"/>
-              <rect x="159" y="0" width="3.6" height="46"/><rect x="166" y="0" width="1.8" height="46"/>
-              <rect x="171" y="0" width="4.8" height="46"/><rect x="179" y="0" width="2.2" height="46"/>
-              <rect x="184" y="0" width="3.2" height="46"/><rect x="190" y="0" width="2" height="46"/>
-              <rect x="195" y="0" width="5" height="46"/><rect x="203" y="0" width="2" height="46"/>
-              <rect x="208" y="0" width="3.8" height="46"/><rect x="215" y="0" width="2.2" height="46"/>
-            </svg>
-          </div>
-
-          <button class="cta-button" id="openInviteBtn" type="button">ОТКРЫТЬ ПРИГЛАШЕНИЕ</button>
-
-        </section>
-      </main>
     </div>
   </div>
 
   <!-- =========================================================
-       СТРАНИЦА 2: ГЛОБУС И СЕРДЕЧНЫЙ МАРШРУТ (ЕДИНЫЙ СТИЛЬ)
+       СТРАНИЦА 2: ПРИГЛАШЕНИЕ (ГЛОБУС И МАРШРУТ НА БЕЛОМ ФОНЕ)
        ========================================================= -->
   <div class="page" id="pageInvitation">
-    <div class="map-poster">
+    <div class="invite-poster" id="invitePoster">
 
-      <button class="back-btn" id="backToTicketBtn" type="button" aria-label="Назад к билету">
+      <button class="back-btn" id="backToTicketBtn" type="button" aria-label="Назад к паспорту">
         <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       </button>
 
-      <!-- Верх: слоган, имена, дата -->
       <header class="map-header">
         <div class="miles-tagline" id="mapTagline">ЛЮБОВЬ ИЗМЕРЯЕТСЯ МИЛЯМИ</div>
         <h1 class="names-title" id="mapNames">
@@ -1069,16 +1212,13 @@
         <div class="date-badge" id="mapDate">17 СЕНТЯБРЯ 2027</div>
       </header>
 
-      <!-- Центр: спутниковый глобус и маршруты -->
       <section class="globe-stage" aria-label="Карта нашего пути">
         <svg class="globe-svg" viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <!-- Клип сферы -->
             <clipPath id="globeSphereClip">
               <circle cx="220" cy="220" r="188"/>
             </clipPath>
 
-            <!-- Океан (реалистичный сине-голубой градиент) -->
             <radialGradient id="oceanSat" cx="42%" cy="35%" r="68%">
               <stop offset="0%" stop-color="#79b2e8"/>
               <stop offset="48%" stop-color="#3d76b8"/>
@@ -1086,7 +1226,6 @@
               <stop offset="100%" stop-color="#14345e"/>
             </radialGradient>
 
-            <!-- Текстура материков (золотисто-песочная спутниковая) -->
             <linearGradient id="landSand" x1="10%" y1="10%" x2="90%" y2="85%">
               <stop offset="0%" stop-color="#e5cca4"/>
               <stop offset="42%" stop-color="#cfa978"/>
@@ -1094,26 +1233,22 @@
               <stop offset="100%" stop-color="#8d785c"/>
             </linearGradient>
 
-            <!-- Текстура зелени/лесов на севере Евразии -->
             <radialGradient id="landGreen" cx="45%" cy="35%" r="55%">
               <stop offset="0%" stop-color="#98ab8d" stop-opacity="0.85"/>
               <stop offset="55%" stop-color="#889e7f" stop-opacity="0.55"/>
               <stop offset="100%" stop-color="#98ab8d" stop-opacity="0"/>
             </radialGradient>
 
-            <!-- Облака над глобусом -->
             <filter id="cloudBlur" x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="5"/>
             </filter>
 
-            <!-- Атмосферное свечение -->
             <radialGradient id="atmoGlow" cx="50%" cy="50%" r="50%">
               <stop offset="86%" stop-color="#8cc0ff" stop-opacity="0"/>
               <stop offset="94%" stop-color="#a9d1ff" stop-opacity="0.55"/>
               <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
             </radialGradient>
 
-            <!-- Объёмное затенение сферы -->
             <radialGradient id="sphereShadow" cx="35%" cy="30%" r="72%">
               <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
               <stop offset="48%" stop-color="#ffffff" stop-opacity="0"/>
@@ -1121,7 +1256,6 @@
               <stop offset="100%" stop-color="#071830" stop-opacity="0.48"/>
             </radialGradient>
 
-            <!-- Фильтр зернистости для спутниковой реалистичности -->
             <filter id="satTexture" x="0%" y="0%" width="100%" height="100%">
               <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise"/>
               <feColorMatrix type="matrix" values="
@@ -1134,53 +1268,34 @@
             </filter>
           </defs>
 
-          <!-- Внешнее свечение атмосферы -->
           <circle cx="220" cy="220" r="196" fill="url(#atmoGlow)"/>
 
-          <!-- Группа глобуса -->
           <g class="globe-body-anim">
-            <!-- Базовый океан -->
             <circle cx="220" cy="220" r="188" fill="url(#oceanSat)"/>
 
-            <!-- Материки (Евразия, Африка, Индия, Аравия — ракурс как на фото) -->
             <g clip-path="url(#globeSphereClip)">
-              <!-- Евразия + Африка (единый спутниковый контур) -->
               <path filter="url(#satTexture)" fill="url(#landSand)"
-                    d="M 34 210
-                       C 28 158, 64 116, 118 102
-                       C 156 92, 204 78, 254 68
-                       C 312 58, 384 78, 412 122
-                       C 426 146, 406 174, 368 182
-                       C 340 188, 316 180, 294 188
-                       C 268 198, 256 214, 278 232
-                       C 292 244, 280 268, 254 274
-                       C 232 278, 208 264, 198 242
-                       C 188 220, 160 214, 140 232
-                       C 126 246, 134 286, 156 318
-                       C 172 342, 164 378, 138 398
-                       C 112 416, 74 398, 62 356
+                    d="M 34 210 C 28 158, 64 116, 118 102 C 156 92, 204 78, 254 68 C 312 58, 384 78, 412 122
+                       C 426 146, 406 174, 368 182 C 340 188, 316 180, 294 188 C 268 198, 256 214, 278 232
+                       C 292 244, 280 268, 254 274 C 232 278, 208 264, 198 242 C 188 220, 160 214, 140 232
+                       C 126 246, 134 286, 156 318 C 172 342, 164 378, 138 398 C 112 416, 74 398, 62 356
                        C 50 314, 42 262, 34 210 Z"/>
 
-              <!-- Зелёный оттенок лесов севера -->
               <path clip-path="url(#globeSphereClip)" fill="url(#landGreen)"
                     d="M 95 110 C 165 82, 275 68, 365 98 C 385 118, 320 152, 240 162 C 165 170, 110 150, 95 110 Z"/>
 
-              <!-- Детали рельефа / пустыни (Сахара, Аравия, Гоби) -->
               <ellipse cx="115" cy="255" rx="44" ry="26" fill="#e7cba0" opacity="0.55" filter="url(#cloudBlur)"/>
               <ellipse cx="258" cy="222" rx="36" ry="22" fill="#e5c594" opacity="0.6" filter="url(#cloudBlur)"/>
               <ellipse cx="326" cy="168" rx="42" ry="20" fill="#d8b482" opacity="0.5" filter="url(#cloudBlur)"/>
 
-              <!-- Индия и Юго-Восточная Азия -->
               <path fill="#bfa078" opacity="0.88"
                     d="M 256 238 C 272 242, 286 266, 278 292 C 272 308, 260 294, 254 274 C 248 258, 248 242, 256 238 Z"/>
               <path fill="#b6946d" opacity="0.85"
                     d="M 316 218 C 338 214, 358 228, 354 248 C 348 266, 326 276, 314 262 C 304 250, 304 228, 316 218 Z"/>
-              <!-- Мадагаскар / острова -->
               <path fill="#c19d70" opacity="0.85"
                     d="M 186 332 C 194 326, 202 338, 198 356 C 194 370, 184 368, 182 352 C 180 342, 182 336, 186 332 Z"/>
               <ellipse cx="338" cy="276" rx="14" ry="6" fill="#b8966c" opacity="0.8" transform="rotate(24 338 276)"/>
 
-              <!-- Облачные вихри над планетой -->
               <g filter="url(#cloudBlur)" opacity="0.62" fill="#ffffff">
                 <path d="M 65 188 C 110 164, 175 170, 218 192 C 185 190, 130 182, 65 188 Z"/>
                 <path d="M 235 122 C 285 108, 345 118, 382 142 C 340 136, 280 130, 235 122 Z"/>
@@ -1189,36 +1304,21 @@
               </g>
             </g>
 
-            <!-- Затенение и объём сферы -->
             <circle cx="220" cy="220" r="188" fill="url(#sphereShadow)"/>
-
-            <!-- Тонкий световой ободок атмосферы -->
             <circle cx="220" cy="220" r="188" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>
 
-            <!-- ================= ДУГИ МАРШРУТА И ТОЧКИ НА ГЛОБУСЕ ================= -->
-            <!-- Дуга 1: длинная через север -->
-            <path class="route-arc-anim"
-                  d="M 142 204
-                     C 176 144, 276 128, 366 168"
+            <!-- Дуги маршрута -->
+            <path class="route-arc-anim" d="M 142 204 C 176 144, 276 128, 366 168"
                   fill="none" stroke="#fff7e6" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
-
-            <!-- Дуга 2: южная дуга -->
-            <path class="route-arc-anim"
-                  d="M 142 204
-                     C 126 246, 162 266, 188 262"
+            <path class="route-arc-anim" d="M 142 204 C 126 246, 162 266, 188 262"
+                  fill="none" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+            <path class="route-arc-anim" d="M 188 262 C 168 304, 122 318, 96 276"
                   fill="none" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
 
-            <!-- Дуга 3: к юго-восточной точке -->
-            <path class="route-arc-anim"
-                  d="M 188 262
-                     C 168 304, 122 318, 96 276"
-                  fill="none" stroke="#fff7e6" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
-
-            <!-- Точка 1 (главная — с сердцем): КАЗАНЬ / ЛЮБОВЬ -->
+            <!-- Главная точка с сердцем -->
             <g transform="translate(142, 204)">
               <circle class="node-pulse" r="14" fill="#ffffff" opacity="0.45"/>
               <circle r="5" fill="#ffffff"/>
-              <!-- Белое сердце (как на референсе) -->
               <path class="heart-pop" transform="translate(10, -14)"
                     d="M 10 18 C 3 13, 0 8, 2.5 4 C 4.5 1, 8.2 1.8, 10 4.8 C 11.8 1.8, 15.5 1, 17.5 4 C 20 8, 17 13, 10 18 Z"
                     fill="#ffffff" filter="drop-shadow(0 2px 5px rgba(10,32,66,0.35))"/>
@@ -1227,7 +1327,7 @@
                     id="labelMain">СТРАНА ЛЮБВИ</text>
             </g>
 
-            <!-- Точка 2 (верх-право): КАМЧАТКА / МЕЧТА -->
+            <!-- Точка 2 -->
             <g transform="translate(366, 168)">
               <circle class="node-pulse" r="10" fill="#ffffff" opacity="0.4"/>
               <circle r="4" fill="#ffffff"/>
@@ -1236,7 +1336,7 @@
                     filter="drop-shadow(0 2px 4px rgba(10,32,66,0.55))" id="labelEast">17.09.2027</text>
             </g>
 
-            <!-- Точка 3 (под главной): ГРУЗИЯ / СЧАСТЬЕ -->
+            <!-- Точка 3 -->
             <g transform="translate(188, 262)">
               <circle class="node-pulse" r="9" fill="#ffffff" opacity="0.4"/>
               <circle r="3.8" fill="#ffffff"/>
@@ -1245,7 +1345,7 @@
                     filter="drop-shadow(0 2px 4px rgba(10,32,66,0.55))" id="labelMid">ДОМ</text>
             </g>
 
-            <!-- Точка 4 (низ-лево): ДУБАЙ / ТЕПЛО -->
+            <!-- Точка 4 -->
             <g transform="translate(96, 276)">
               <circle class="node-pulse" r="9" fill="#ffffff" opacity="0.4"/>
               <circle r="3.8" fill="#ffffff"/>
@@ -1257,40 +1357,25 @@
         </svg>
       </section>
 
-      <!-- Нижний пунктирный маршрут с петлёй-сердцем и самолётом -->
       <section class="bottom-route-zone" aria-hidden="true">
         <svg class="route-trail-svg" viewBox="0 0 460 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Пунктирная траектория с сердцем слева и петлёй справа -->
           <path class="trail-dash"
-                d="M 8 118
-                   C 46 112, 76 92, 78 68
-                   C 80 46, 60 38, 48 52
-                   C 34 68, 52 98, 102 102
-                   C 148 106, 184 86, 198 68
-                   C 212 48, 192 34, 176 48
-                   C 160 64, 184 98, 234 92
-                   C 268 88, 288 68, 306 76
-                   C 326 84, 322 112, 344 112
-                   C 366 112, 376 86, 402 62
+                d="M 8 118 C 46 112, 76 92, 78 68 C 80 46, 60 38, 48 52 C 34 68, 52 98, 102 102
+                   C 148 106, 184 86, 198 68 C 212 48, 192 34, 176 48 C 160 64, 184 98, 234 92
+                   C 268 88, 288 68, 306 76 C 326 84, 322 112, 344 112 C 366 112, 376 86, 402 62
                    C 424 42, 444 38, 456 42"/>
-
-          <!-- Тёмно-синий самолёт на линии (в стиле единого дизайна) -->
           <g class="trail-plane-group">
             <g transform="translate(238, 86) rotate(-12) scale(0.78)">
-              <!-- Крылья -->
               <path d="M 38 29 L 28 -6 C 27.5 -8, 25 -8, 24 -6 L 19 2 L 21 8 L 29 7 L 30 11 L 25 14 L 35 27.5 Z" fill="#1c3b68"/>
               <path d="M 38 37 L 28 72 C 27.5 74, 25 74, 24 72 L 19 64 L 21 58 L 29 59 L 30 55 L 25 52 L 35 38.5 Z" fill="#1c3b68"/>
-              <!-- Хвост -->
               <path d="M 6 33 L -2 22 L 0 20 L 9 32 Z" fill="#1c3b68"/>
               <path d="M 6 36 L -2 47 L 0 49 L 9 37 Z" fill="#1c3b68"/>
-              <!-- Фюзеляж -->
               <path d="M 0 33 C 12 31, 32 29, 56 30 C 62 30.5, 65 32, 65 33.5 C 65 35, 62 36.5, 56 37 C 32 38, 12 36, 0 34 Z" fill="#1c3b68"/>
             </g>
           </g>
         </svg>
       </section>
 
-      <!-- Кнопка деталей торжества -->
       <div class="details-trigger-wrap">
         <button class="btn-details" id="openDetailsSheetBtn" type="button">Детали торжества</button>
       </div>
@@ -1298,9 +1383,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       ШТОРКА С ДЕТАЛЯМИ ТОРЖЕСТВА
-       ========================================================= -->
+  <!-- ШТОРКА С ДЕТАЛЯМИ -->
   <div class="sheet-backdrop" id="detailsSheet" role="dialog" aria-modal="true" aria-label="Детали торжества">
     <div class="sheet-card">
       <div class="sheet-handle"></div>
@@ -1321,7 +1404,7 @@
         </div>
         <div class="sheet-item">
           <small>Дресс-код</small>
-          <strong id="sheetDress">Синий / Пастель / Классика</strong>
+          <strong id="sheetDress">Тёмно-синий / Пастель / Классика</strong>
         </div>
         <div class="sheet-item">
           <small>RSVP</small>
@@ -1335,62 +1418,37 @@
 
   <script>
     // =========================================================
-    // НАСТРОЙКИ ПРИГЛАШЕНИЯ (меняйте здесь имена, дату и точки)
+    // НАСТРОЙКИ ПРИГЛАШЕНИЯ
     // =========================================================
     const weddingConfig = {
       coupleShort: "Дмитрий & Диана",
       couplePassenger: "ДМИТРИЙ & ДИАНА",
       coupleMapHtml: "ДМИТРИЙ<br><span class='amp'>&amp;</span> ДИАНА",
 
-      // Первый экран (Boarding Pass)
-      fromCode: "LOV",
-      fromCity: "ОДИНОЧЕСТВО",
-      fromMeta: "17 сент. 2027<br>15:00",
+      heroDate: "17 сентября 2027",
+      passportBottomText: "17 · 09 · 2027",
 
-      toCode: "FAM",
-      toCity: "СТРАНА ЛЮБВИ",
-      toMeta: "17 сент. 2027<br>15:00",
-
-      flight: "FRI/17/09/27",
-      seat: "РЯДОМ",
-      gate: "ЗАГС",
-      terminal: "15:00",
-
-      // Второй экран (Глобус и маршрут)
       mapTagline: "ЛЮБОВЬ ИЗМЕРЯЕТСЯ МИЛЯМИ",
       mapDate: "17 СЕНТЯБРЯ 2027",
 
-      // Подписи на точках глобуса (можно поменять на свои города)
       labelMain: "СТРАНА ЛЮБВИ",
       labelEast: "17.09.2027",
       labelMid: "ДОМ",
       labelSouth: "СЕМЬЯ",
 
-      // Шторка с деталями
       sheetDate: "17 сентября 2027",
       sheetTime: "15:00",
       sheetVenue: "Банкетный зал «Облака», ул. Небесная, 12",
-      sheetDress: "Синий / Пастель / Классика",
+      sheetDress: "Тёмно-синий / Пастель / Классика",
       sheetRsvp: "До 1 сентября 2027"
     };
 
     function applyConfig(cfg) {
-      document.getElementById("headerSub").innerHTML = `Свадебный рейс • ${cfg.coupleShort}`;
-      document.getElementById("fromCode").textContent = cfg.fromCode;
-      document.getElementById("fromCity").textContent = cfg.fromCity;
-      document.getElementById("fromMeta").innerHTML = cfg.fromMeta;
+      document.getElementById("heroNames").textContent = cfg.coupleShort;
+      document.getElementById("heroDate").textContent = cfg.heroDate;
+      document.getElementById("ticketNames").textContent = cfg.couplePassenger;
+      document.getElementById("passportBottomText").textContent = cfg.passportBottomText;
 
-      document.getElementById("toCode").textContent = cfg.toCode;
-      document.getElementById("toCity").textContent = cfg.toCity;
-      document.getElementById("toMeta").innerHTML = cfg.toMeta;
-
-      document.getElementById("valPassenger").textContent = cfg.couplePassenger;
-      document.getElementById("valFlight").textContent = cfg.flight;
-      document.getElementById("valSeat").textContent = cfg.seat;
-      document.getElementById("valGate").textContent = cfg.gate;
-      document.getElementById("valTerminal").textContent = cfg.terminal;
-
-      // Второй экран
       document.getElementById("mapTagline").textContent = cfg.mapTagline;
       document.getElementById("mapNames").innerHTML = cfg.coupleMapHtml;
       document.getElementById("mapDate").textContent = cfg.mapDate;
@@ -1400,7 +1458,6 @@
       document.getElementById("labelMid").textContent = cfg.labelMid;
       document.getElementById("labelSouth").textContent = cfg.labelSouth;
 
-      // Шторка
       document.getElementById("sheetTitle").textContent = cfg.coupleShort;
       document.getElementById("sheetDate").textContent = cfg.sheetDate;
       document.getElementById("sheetTime").textContent = cfg.sheetTime;
@@ -1408,93 +1465,116 @@
       document.getElementById("sheetDress").textContent = cfg.sheetDress;
       document.getElementById("sheetRsvp").textContent = cfg.sheetRsvp;
 
-      document.title = `Свадьба ${cfg.coupleShort} — ${cfg.mapDate}`;
+      document.title = `Свадьба ${cfg.coupleShort} — ${cfg.heroDate}`;
     }
 
     applyConfig(weddingConfig);
 
-    // Переключатель темы Blue / Red
-    const themeToggle = document.getElementById("themeToggle");
-    themeToggle.addEventListener("click", () => {
+    // =========================================================
+    // ПЕРЕКЛЮЧАТЕЛЬ ЦВЕТА ПАСПОРТА (Тёмно-синий / Пудрово-розовый)
+    // =========================================================
+    const passportColorBtn = document.getElementById("passportColorBtn");
+    const passportColorLabel = document.getElementById("passportColorLabel");
+
+    passportColorBtn.addEventListener("click", () => {
       const html = document.documentElement;
-      const next = html.getAttribute("data-theme") === "blue" ? "red" : "blue";
-      html.setAttribute("data-theme", next);
+      const next = html.getAttribute("data-passport") === "navy" ? "rose" : "navy";
+      html.setAttribute("data-passport", next);
+      passportColorLabel.textContent = next === "navy" ? "Синий" : "Пудра";
     });
 
     // =========================================================
-    // ПЕРЕХОД С ЗАТЕМНЕНИЕМ МЕЖДУ ЭКРАНАМИ В ТОЙ ЖЕ ВКЛАДКЕ
+    // ПЕРЕХОД: ЗАТУХАНИЕ КНОПКИ -> БЕЛЫЙ ЭКРАН -> ПРИГЛАШЕНИЕ
     // =========================================================
-    const darkOverlay = document.getElementById("darkTransition");
-    const pageBoarding = document.getElementById("pageBoarding");
-    const pageInvitation = document.getElementById("pageInvitation");
     const openInviteBtn = document.getElementById("openInviteBtn");
-    const quickOpenBtn = document.getElementById("quickOpenBtn");
     const backToTicketBtn = document.getElementById("backToTicketBtn");
+    const whiteTransition = document.getElementById("whiteTransition");
+    const pagePassport = document.getElementById("pagePassport");
+    const pageInvitation = document.getElementById("pageInvitation");
+    const invitePoster = document.getElementById("invitePoster");
 
     let isTransitioning = false;
 
-    function switchPageWithDarkFade(targetPage, hash) {
+    function goToInvitation() {
       if (isTransitioning) return;
       isTransitioning = true;
 
-      darkOverlay.classList.add("active");
+      // 1. Кнопка плавно затухает
+      openInviteBtn.classList.add("fading");
 
+      // 2. Появляется белый экран
       setTimeout(() => {
-        pageBoarding.classList.toggle("active", targetPage === "boarding");
-        pageInvitation.classList.toggle("active", targetPage === "invitation");
+        whiteTransition.classList.add("active");
+      }, 240);
 
+      // 3. Переключаем страницу под белым экраном
+      setTimeout(() => {
+        pagePassport.classList.remove("active");
+        pageInvitation.classList.add("active");
         window.scrollTo({ top: 0, behavior: "instant" });
+        history.pushState({ page: "invitation" }, "", "#invitation");
 
-        if (hash) {
-          history.pushState({ page: targetPage }, "", hash);
-        }
+        // Запускаем плавное проявление постера
+        requestAnimationFrame(() => {
+          invitePoster.classList.add("revealed");
+        });
 
+        // 4. Белый экран растворяется
         setTimeout(() => {
-          darkOverlay.classList.remove("active");
+          whiteTransition.classList.remove("active");
           isTransitioning = false;
-        }, 140);
-      }, 450);
+        }, 180);
+      }, 760);
     }
 
-    openInviteBtn.addEventListener("click", () => {
-      switchPageWithDarkFade("invitation", "#invitation");
-    });
+    function goBackToPassport() {
+      if (isTransitioning) return;
+      isTransitioning = true;
 
-    quickOpenBtn.addEventListener("click", () => {
-      switchPageWithDarkFade("invitation", "#invitation");
-    });
+      whiteTransition.classList.add("active");
 
-    backToTicketBtn.addEventListener("click", () => {
-      switchPageWithDarkFade("boarding", "#boarding-pass");
-    });
+      setTimeout(() => {
+        pageInvitation.classList.remove("active");
+        invitePoster.classList.remove("revealed");
+        pagePassport.classList.add("active");
+        openInviteBtn.classList.remove("fading");
+        window.scrollTo({ top: 0, behavior: "instant" });
+        history.pushState({ page: "passport" }, "", "#passport");
+
+        setTimeout(() => {
+          whiteTransition.classList.remove("active");
+          isTransitioning = false;
+        }, 180);
+      }, 520);
+    }
+
+    openInviteBtn.addEventListener("click", goToInvitation);
+    backToTicketBtn.addEventListener("click", goBackToPassport);
 
     window.addEventListener("popstate", () => {
       if (window.location.hash === "#invitation") {
-        switchPageWithDarkFade("invitation");
+        if (!pageInvitation.classList.contains("active")) {
+          pagePassport.classList.remove("active");
+          pageInvitation.classList.add("active");
+          invitePoster.classList.add("revealed");
+        }
       } else {
-        switchPageWithDarkFade("boarding");
+        pageInvitation.classList.remove("active");
+        invitePoster.classList.remove("revealed");
+        pagePassport.classList.add("active");
+        openInviteBtn.classList.remove("fading");
       }
     });
 
-    // =========================================================
-    // ШТОРКА С ДЕТАЛЯМИ ТОРЖЕСТВА
-    // =========================================================
+    // Шторка деталей
     const openDetailsSheetBtn = document.getElementById("openDetailsSheetBtn");
     const closeDetailsSheetBtn = document.getElementById("closeDetailsSheetBtn");
     const detailsSheet = document.getElementById("detailsSheet");
 
-    openDetailsSheetBtn.addEventListener("click", () => {
-      detailsSheet.classList.add("open");
-    });
-
-    closeDetailsSheetBtn.addEventListener("click", () => {
-      detailsSheet.classList.remove("open");
-    });
-
+    openDetailsSheetBtn.addEventListener("click", () => detailsSheet.classList.add("open"));
+    closeDetailsSheetBtn.addEventListener("click", () => detailsSheet.classList.remove("open"));
     detailsSheet.addEventListener("click", (e) => {
-      if (e.target === detailsSheet) {
-        detailsSheet.classList.remove("open");
-      }
+      if (e.target === detailsSheet) detailsSheet.classList.remove("open");
     });
   </script>
 </body>
