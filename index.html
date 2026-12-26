@@ -329,12 +329,12 @@
 
     /* ================= БЛОКИ ПРИГЛАШЕНИЯ НИЖЕ ================= */
     .invite-content {
-      /* Блок "Дорогие родные!" опущен чуть ниже */
-      padding: 9cqw 7cqw 12cqw;
+      /* Увеличен отступ сверху от картинки/музыки */
+      padding: 18cqw 7cqw 12cqw;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 9.5cqw;
+      gap: 11cqw;
       text-align: center;
     }
 
@@ -368,18 +368,20 @@
       margin-bottom: 2.8cqw;
     }
 
-    /* Абзац выровнен по всей ширине */
+    /* Текст выровнен по центру, небольшие отступы по краям, аккуратные переносы */
     .invite-paragraph {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 500;
       font-size: clamp(1.05rem, 4.9cqw, 1.45rem);
       line-height: 1.58;
       color: #5a4230;
-      width: 100%;
-      max-width: 100%;
-      text-align: justify;
-      text-justify: inter-word;
-      hyphens: auto;
+      width: 90%;
+      max-width: 90%;
+      margin: 0 auto;
+      padding: 0 1.5cqw;
+      text-align: center;
+      text-wrap: balance;
+      hyphens: none;
     }
 
     /* ================= БЛОК ДАТЫ С КАЛЕНДАРЁМ ================= */
@@ -400,7 +402,7 @@
       text-transform: uppercase;
     }
 
-    /* Календарная лента как на референсе */
+    /* Календарная лента */
     .calendar-strip {
       position: relative;
       width: min(100%, 420px);
@@ -446,23 +448,24 @@
       transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* Классическое обычное сердце вокруг 17 */
+    /* Тонкое пульсирующее сердце, похожее на реальное/живое */
     .cal-heart-svg {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 112%;
+      width: 108%;
       height: 132%;
-      transform: translate(-50%, -47%);
+      transform: translate(-50%, -48%);
       pointer-events: none;
       overflow: visible;
       z-index: 2;
+      transform-origin: 50% 54%;
     }
 
     .cal-heart-path {
       fill: none;
-      stroke: #7a4623; /* коричневое сердце */
-      stroke-width: 3.2;
+      stroke: #7a4623;
+      stroke-width: 2.1;
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-dasharray: 420;
@@ -470,19 +473,38 @@
       transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
     }
 
-    .cal-heart-path.second-stroke {
-      stroke-width: 1.6;
-      opacity: 0.65;
-      stroke-dasharray: 400;
-      stroke-dashoffset: 400;
-      transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
-    }
-
     .date-block.is-visible .cal-heart-path {
       stroke-dashoffset: 0;
     }
 
-    /* Задержки появления цифр */
+    /* Плавная пульсация сердца (сердцебиение) */
+    .date-block.is-visible .cal-heart-svg {
+      animation: realHeartPulse 1.8s ease-in-out 1.8s infinite;
+    }
+
+    @keyframes realHeartPulse {
+      0%, 100% {
+        transform: translate(-50%, -48%) scale(1);
+        opacity: 1;
+      }
+      14% {
+        transform: translate(-50%, -48%) scale(1.065);
+        opacity: 1;
+      }
+      28% {
+        transform: translate(-50%, -48%) scale(0.985);
+        opacity: 0.9;
+      }
+      42% {
+        transform: translate(-50%, -48%) scale(1.045);
+        opacity: 1;
+      }
+      60% {
+        transform: translate(-50%, -48%) scale(1);
+        opacity: 1;
+      }
+    }
+
     .date-block.is-visible .cal-cell:nth-child(1) .cal-day { transition-delay: 0.12s; }
     .date-block.is-visible .cal-cell:nth-child(2) .cal-day { transition-delay: 0.25s; }
     .date-block.is-visible .cal-cell:nth-child(3) .cal-day { transition-delay: 0.38s; }
@@ -560,7 +582,7 @@
 
     <!-- НИЖЕ: обращение, абзац приглашения и календарь на сентябрь -->
     <section class="invite-content">
-      <!-- Блок "Дорогие родные!" (опущен чуть ниже) + абзац на всю ширину -->
+      <!-- Блок "Дорогие родные!" + центрированный абзац с отступами по краям -->
       <article class="reveal">
         <h2 class="greeting-title">Дорогие родные!</h2>
         <p class="invite-paragraph">
@@ -570,7 +592,7 @@
         </p>
       </article>
 
-      <!-- Блок "Сентябрь" + календарная лента с коричневым сердцем вокруг 17 -->
+      <!-- Блок "Сентябрь" + календарная лента с пульсирующим сердцем вокруг 17 -->
       <article class="date-block reveal" id="dateBlock">
         <h3 class="date-title">Сентябрь</h3>
 
@@ -584,26 +606,17 @@
             <span class="cal-weekday">пятница</span>
             <span class="cal-day">17</span>
 
-            <!-- Обычное классическое сердце вокруг 17 -->
-            <svg class="cal-heart-svg" viewBox="0 0 120 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Живое/реалистичное тонкое сердце вокруг 17 -->
+            <svg class="cal-heart-svg" viewBox="0 0 120 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <path class="cal-heart-path" d="
-                M 60,122
-                C 52,113 10,82 10,44
-                C 10,20 28,8 46,8
-                C 54,8 58,14 60,20
-                C 62,14 66,8 74,8
-                C 92,8 110,20 110,44
-                C 110,82 68,113 60,122
+                M 61,131
+                C 51,119 15,89 14,53
+                C 13,27 31,10 50,11
+                C 57,11.5 63,19 65,31
+                C 69,19 77,10 89,11
+                C 105,12.5 116,29 112,55
+                C 107,86 73,116 61,131
                 Z
-              " />
-              <path class="cal-heart-path second-stroke" d="
-                M 60,119
-                C 54,110 14,80 14,44
-                C 14,22 30,11 46,11
-                C 53,11 58,16 60,23
-                C 62,16 67,11 74,11
-                C 90,11 106,22 106,44
-                C 106,80 66,110 60,119
               " />
             </svg>
           </div>
@@ -829,4 +842,3 @@
   </script>
 </body>
 </html>
-
