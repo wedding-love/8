@@ -9,11 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;
-      --cappuccino-dark: #4f331e;
-      --cappuccino-btn: #7c4b27;
-      --cappuccino-wave: #8e6a4c;
-      --cappuccino-hint: #7f5c3e;
+      --bg: #f6f3ec;
+      --cappuccino-dark: #4f331e;   /* цвет заголовка и имён (капучино как в примере) */
+      --cappuccino-btn: #7c4b27;    /* кнопка Play */
+      --cappuccino-wave: #8e6a4c;   /* звуковая волна */
+      --cappuccino-hint: #8b6546;   /* яркая подсказка про музыку */
     }
 
     * {
@@ -40,7 +40,7 @@
       overflow: hidden;
     }
 
-    /* Полноэкранная сцена без рамок, адаптируется под все экраны */
+    /* Полноэкранный холст без рамок и карточек, адаптируется под любой экран */
     .stage {
       position: relative;
       width: min(100vw, calc(100dvh * 590 / 945));
@@ -52,7 +52,7 @@
       user-select: none;
     }
 
-    /* SVG: простая половинка сердца, вырезающая фото */
+    /* SVG-слой с вырезанным из фото сердцем «сбоку» */
     .heart-svg {
       position: absolute;
       inset: 0;
@@ -61,13 +61,13 @@
       display: block;
     }
 
-    /* Текст поверх половинки сердца: в одну строку, белый, компактнее */
+    /* Текст строго прямо, без наклона, в одну строку */
     .heart-text {
       position: absolute;
-      top: 13%;
-      left: 55%;
-      transform: translateX(-50%) rotate(-2deg);
-      width: 90%;
+      top: 14.5%;
+      left: 54%;
+      transform: translateX(-50%);
+      width: 88%;
       text-align: center;
       pointer-events: none;
       z-index: 2;
@@ -76,23 +76,21 @@
     .wedding-day {
       font-family: 'Great Vibes', cursive;
       font-weight: 400;
-      font-size: 12.4cqw;
-      color: #ffffff;
+      font-size: 15.6cqw;
+      color: var(--cappuccino-dark);
       line-height: 1;
       letter-spacing: 0.01em;
       white-space: nowrap;
       margin-bottom: 1.8cqw;
-      text-shadow: 0 2px 10px rgba(40, 22, 8, 0.35);
     }
 
     .names {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
-      font-size: 4.7cqw;
-      color: #ffffff;
+      font-size: 5.3cqw;
+      color: var(--cappuccino-dark);
       letter-spacing: 0.03em;
       white-space: nowrap;
-      text-shadow: 0 1.5px 8px rgba(40, 22, 8, 0.4);
     }
 
     /* Музыка внизу справа на белом фоне */
@@ -209,31 +207,32 @@
 <body>
 
   <main class="stage">
-    <!-- SVG: простая половинка сердца с фото -->
+    <!-- SVG: сердце «половинка сбоку» точно по контуру референса -->
     <svg class="heart-svg" viewBox="0 0 590 945" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <!-- Чистая половинка сердца: прямой срез слева, один крупный лепесток справа -->
-        <path id="halfHeartPath" d="
-          M 150,48
-          C 232,10 358,8 452,56
-          C 552,108 578,228 536,350
-          C 480,512 292,748 72,896
-          L 150,48
+        <!-- Контур сердца как на образце: вырез по левому краю и диагональ к нижнему левому уголку -->
+        <path id="heartCutoutPath" d="
+          M 0,48
+          C 48,90 86,158 118,232
+          C 185,88 300,16 405,20
+          C 505,24 552,118 524,232
+          C 490,392 338,650 106,904
+          C 74,862 34,818 0,780
           Z" />
 
-        <clipPath id="halfHeartClip">
-          <use href="#halfHeartPath" />
+        <clipPath id="heartClip">
+          <use href="#heartCutoutPath" />
         </clipPath>
 
-        <!-- Лёгкое размытие для подложки из того же фото в уголках сердца -->
+        <!-- Мягкое размытие для подложки из того же фото, чтобы не было пустот -->
         <filter id="softBgBlur" x="-10%" y="-10%" width="120%" height="120%">
-          <feGaussianBlur stdDeviation="14" />
+          <feGaussianBlur stdDeviation="12" />
         </filter>
       </defs>
 
-      <!-- Внутри половинки сердца: фон из размытого фото + само фото целиком (meet) -->
-      <g clip-path="url(#halfHeartClip)">
-        <!-- Размытая подложка, чтобы не было пустых углов, если пропорции фото отличаются -->
+      <!-- Вырезаем сердце из фото -->
+      <g clip-path="url(#heartClip)">
+        <!-- Размытая подложка из этого же фото (заполняет края сердца) -->
         <image
           id="couplePhotoBg"
           href="Изображение.jpeg"
@@ -242,17 +241,17 @@
           filter="url(#softBgBlur)"
         />
 
-        <!-- Основное фото целиком помещается внутрь без обрезки -->
+        <!-- Основное фото целиком внутри сердца (meet — ничего не обрезается) -->
         <image
           id="couplePhoto"
           href="Изображение.jpeg"
-          x="35" y="35" width="530" height="875"
+          x="12" y="12" width="566" height="921"
           preserveAspectRatio="xMidYMid meet"
         />
       </g>
     </svg>
 
-    <!-- Заголовок белым цветом, компактный, в одну строку -->
+    <!-- Надпись Wedding day и имена строго горизонтально, в одну строку -->
     <header class="heart-text">
       <h1 class="wedding-day">Wedding day</h1>
       <p class="names" id="coupleNames">Александр &amp; Екатерина</p>
@@ -283,7 +282,7 @@
 
       document.getElementById('coupleNames').textContent = CONFIG.names;
 
-      // Загружаем локальное фото или резервное
+      // Подключаем локальное фото Изображение.jpeg; если файла нет — резервное
       const photoEl = document.getElementById('couplePhoto');
       const photoBgEl = document.getElementById('couplePhotoBg');
 
