@@ -329,7 +329,7 @@
 
     /* ================= БЛОКИ ПРИГЛАШЕНИЯ НИЖЕ ================= */
     .invite-content {
-      padding: 18cqw 7cqw 12cqw;
+      padding: 18cqw 4cqw 12cqw;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -381,17 +381,17 @@
       filter: blur(0);
     }
 
-    /* Текст выровнен по центру, небольшие отступы по краям, аккуратные переносы */
+    /* Абзац как был: по центру, с минимальным белым отступом по бокам */
     .invite-paragraph {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 500;
-      font-size: clamp(1.05rem, 4.85cqw, 1.42rem);
-      line-height: 1.58;
+      font-size: clamp(1.08rem, 5cqw, 1.48rem);
+      line-height: 1.56;
       color: #5a4230;
-      width: 90%;
-      max-width: 90%;
+      width: 98%;
+      max-width: 98%;
       margin: 0 auto;
-      padding: 0 1.5cqw;
+      padding: 0 0.5cqw;
       text-align: center;
       text-wrap: balance;
       hyphens: none;
@@ -444,7 +444,7 @@
     /* Календарная лента с анимацией раскрытия */
     .calendar-strip {
       position: relative;
-      width: min(100%, 420px);
+      width: min(100%, 440px);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       border-top: 1.5px solid var(--calendar-line);
@@ -519,60 +519,82 @@
     .date-block.is-visible .cal-cell:nth-child(2) .cal-day { transition-delay: 0.58s; }
     .date-block.is-visible .cal-cell:nth-child(3) .cal-day { transition-delay: 0.71s; }
 
-    /* Ровное симметричное сердце вокруг 17 */
+    /* Нарисованное от руки многолинейное сердце как на фото */
     .cal-heart-svg {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 110%;
-      height: 132%;
+      width: 116%;
+      height: 138%;
       transform: translate(-50%, -48%);
       pointer-events: none;
       overflow: visible;
       z-index: 2;
-      transform-origin: 50% 54%;
+      transform-origin: 50% 52%;
     }
 
     .cal-heart-path {
       fill: none;
-      stroke: #7a4623;
-      stroke-width: 2.1;
+      stroke: #7c4b27; /* коричневое сердце в тон капучино */
       stroke-linecap: round;
       stroke-linejoin: round;
-      stroke-dasharray: 460;
-      stroke-dashoffset: 460;
-      transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.65s;
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cal-heart-path.main-stroke {
+      stroke-width: 2.6;
+      transition-delay: 0.55s;
+    }
+
+    .cal-heart-path.sketch-1 {
+      stroke-width: 1.5;
+      opacity: 0.85;
+      transition-delay: 0.72s;
+    }
+
+    .cal-heart-path.sketch-2 {
+      stroke-width: 1.3;
+      opacity: 0.78;
+      transition-delay: 0.86s;
+    }
+
+    .cal-heart-path.sketch-3 {
+      stroke-width: 1.2;
+      opacity: 0.72;
+      transition-delay: 0.98s;
     }
 
     .date-block.is-visible .cal-heart-path {
       stroke-dashoffset: 0;
     }
 
-    /* Мягкая пульсация сердца после прорисовки */
+    /* Реалистичная пульсация (сердцебиение) */
     .date-block.is-visible .cal-heart-svg {
-      animation: realHeartPulse 1.85s ease-in-out 2.2s infinite;
+      animation: heartBeatPulse 1.75s ease-in-out 2.2s infinite;
     }
 
-    @keyframes realHeartPulse {
+    @keyframes heartBeatPulse {
       0%, 100% {
         transform: translate(-50%, -48%) scale(1);
-        opacity: 1;
+        filter: drop-shadow(0 0 0 rgba(124, 75, 39, 0));
       }
-      14% {
-        transform: translate(-50%, -48%) scale(1.06);
-        opacity: 1;
+      12% {
+        transform: translate(-50%, -48%) scale(1.065);
+        filter: drop-shadow(0 2px 4px rgba(124, 75, 39, 0.16));
       }
-      28% {
+      24% {
         transform: translate(-50%, -48%) scale(0.985);
-        opacity: 0.92;
+        filter: drop-shadow(0 0 0 rgba(124, 75, 39, 0));
       }
-      42% {
-        transform: translate(-50%, -48%) scale(1.04);
-        opacity: 1;
+      38% {
+        transform: translate(-50%, -48%) scale(1.045);
+        filter: drop-shadow(0 1px 3px rgba(124, 75, 39, 0.12));
       }
-      60% {
+      56% {
         transform: translate(-50%, -48%) scale(1);
-        opacity: 1;
+        filter: drop-shadow(0 0 0 rgba(124, 75, 39, 0));
       }
     }
 
@@ -647,19 +669,14 @@
       <audio id="bgAudio" src="music.mp3" loop preload="none"></audio>
     </main>
 
-    <!-- НИЖЕ: обращение, расширенный сердечный абзац и календарь на сентябрь -->
+    <!-- НИЖЕ: обращение, прежний абзац на всю ширину и календарь на сентябрь -->
     <section class="invite-content">
       <article class="reveal">
         <h2 class="greeting-title">Дорогие родные!</h2>
         <p class="invite-paragraph">
-          Наши дорогие и любимые родные и близкие! С огромной радостью,
-          теплом и волнением приглашаем вас разделить с нами один из самых
-          трогательных и счастливых дней в нашей жизни. Мы с нетерпением
-          ждём момента, когда сможем открыть главную тайну и узнать, кто же
-          совсем скоро появится в нашей семье. Ваше присутствие, искренние
-          улыбки и сердечная поддержка сделают этот праздник по-настоящему
-          светлым и незабываемым. Будем безмерно счастливы видеть вас рядом
-          в этот важный для нас день!
+          С радостью и трепетом приглашаем вас разделить с нами самый светлый
+          и важный день нашей жизни — день рождения нашей семьи. Будем счастливы
+          видеть вас рядом в этот торжественный момент!
         </p>
       </article>
 
@@ -676,17 +693,38 @@
             <span class="cal-weekday">пятница</span>
             <span class="cal-day">17</span>
 
-            <!-- Ровное симметричное настоящее сердце вокруг 17 -->
-            <svg class="cal-heart-svg" viewBox="0 0 120 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <path class="cal-heart-path" d="
-                M 60,126
-                C 55,118 14,88 14,50
-                C 14,26 30,11 48,11
-                C 55,11 59,16 60,25
-                C 61,16 65,11 72,11
-                C 90,11 106,26 106,50
-                C 106,88 65,118 60,126
-                Z
+            <!-- Нарисованное от руки многолинейное сердце как на фото -->
+            <svg class="cal-heart-svg" viewBox="0 0 140 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <!-- Основной штрих-контур -->
+              <path class="cal-heart-path main-stroke" d="
+                M 74,146
+                C 62,130 26,98 22,64
+                C 19,38 34,24 52,27
+                C 64,29 71,48 75,74
+                C 80,46 92,20 110,17
+                C 128,14 137,32 131,58
+                C 123,88 88,124 74,146
+              " />
+
+              <!-- Второй наложенный штрих (левый лепесток) -->
+              <path class="cal-heart-path sketch-1" d="
+                M 24,66
+                C 21,42 36,21 57,26
+                C 69,29 75,49 77,70
+              " />
+
+              <!-- Третий наложенный штрих (правый верхний изгиб) -->
+              <path class="cal-heart-path sketch-2" d="
+                M 86,38
+                C 98,18 119,13 131,28
+                C 138,40 133,64 123,84
+              " />
+
+              <!-- Четвертый штрих (нижний левый сбег и кончик) -->
+              <path class="cal-heart-path sketch-3" d="
+                M 27,78
+                C 38,102 58,126 72,142
+                C 74,145 77,147 79,150
               " />
             </svg>
           </div>
