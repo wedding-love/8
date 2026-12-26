@@ -6,15 +6,13 @@
   <title>Wedding day — Александр & Екатерина</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #ffffff;
-      --text-dark: #3e2f23;
-      --names-color: #574231;
-      --brown-btn: #7c4b27;
-      --wave-color: #8f6c4f;
-      --hint-color: #c2b9ad;
+      --cappuccino: #7c4b27;        /* основной цвет капучино (как кнопка музыки) */
+      --cappuccino-soft: #9a7252;   /* мягкий капучино для волны */
+      --cappuccino-hint: #ad8c70;   /* светлый капучино для подписи */
     }
 
     * {
@@ -39,14 +37,14 @@
       background-color: var(--bg);
       font-family: 'Cormorant Garamond', serif;
       padding:
-        max(14px, env(safe-area-inset-top))
-        max(14px, env(safe-area-inset-right))
-        max(14px, env(safe-area-inset-bottom))
-        max(14px, env(safe-area-inset-left));
+        max(12px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
       overflow: hidden;
     }
 
-    /* Контейнер на весь экран без рамок */
+    /* Полноэкранный белый контейнер без рамок */
     .screen {
       width: 100%;
       height: 100%;
@@ -54,82 +52,88 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-evenly;
-      gap: clamp(8px, 2dvh, 22px);
+      justify-content: space-between;
+      gap: clamp(6px, 1.4dvh, 18px);
       background-color: var(--bg);
     }
 
-    /* Верхний текстовый блок */
+    /* Верхний блок: Wedding day + имена */
     .header-block {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(2px, 0.8dvh, 8px);
+      gap: clamp(2px, 0.6dvh, 6px);
       flex-shrink: 0;
+      padding-top: clamp(2px, 1dvh, 10px);
     }
 
     .wedding-day {
       font-family: 'Great Vibes', cursive;
       font-weight: 400;
-      font-size: clamp(2.3rem, min(10vw, 7.5dvh), 4.8rem);
-      color: var(--text-dark);
-      line-height: 1.05;
+      font-size: clamp(3rem, min(12.5vw, 8.6dvh), 5.8rem);
+      color: var(--cappuccino);
+      line-height: 1.02;
       letter-spacing: 0.01em;
     }
 
     .names {
       font-family: 'Cormorant Garamond', serif;
-      font-weight: 600;
-      font-size: clamp(1.05rem, min(4.4vw, 3.2dvh), 2rem);
-      color: var(--names-color);
+      font-weight: 700;
+      font-size: clamp(1.35rem, min(5.6vw, 3.8dvh), 2.5rem);
+      color: var(--cappuccino);
       letter-spacing: 0.04em;
       white-space: nowrap;
     }
 
-    /* Сердце с фото по центру */
+    /* Сердце сбоку с фото (увеличенное) */
     .heart-wrap {
       position: relative;
-      width: min(82vw, 48dvh, 420px);
-      aspect-ratio: 500 / 460;
+      width: min(94vw, 56dvh, 500px);
+      aspect-ratio: 520 / 480;
       flex-shrink: 1;
-      filter: drop-shadow(0 10px 26px rgba(60, 35, 15, 0.14));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 12px 28px rgba(124, 75, 39, 0.16));
     }
 
     .heart-svg {
       width: 100%;
       height: 100%;
       display: block;
+      overflow: visible;
     }
 
-    /* Нижний блок с музыкой */
+    /* Нижний блок: музыка */
     .audio-player {
-      width: min(74vw, 290px);
+      width: min(78vw, 310px);
       display: flex;
       flex-direction: column;
       align-items: center;
       flex-shrink: 0;
+      padding-bottom: clamp(2px, 1dvh, 10px);
     }
 
     .music-hint {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
-      font-size: clamp(0.58rem, 1.9vw, 0.72rem);
+      font-weight: 400;
+      font-size: clamp(0.68rem, 2.1vw, 0.82rem);
       line-height: 1.25;
-      color: var(--hint-color);
+      color: var(--cappuccino-hint);
       text-align: center;
       margin-bottom: clamp(4px, 0.8dvh, 8px);
       transition: opacity 0.4s ease;
     }
 
     .audio-player.playing .music-hint {
-      opacity: 0.4;
+      opacity: 0.45;
     }
 
     .waveform-box {
       position: relative;
       width: 100%;
-      height: clamp(38px, 7.5dvh, 64px);
+      height: clamp(40px, 7.8dvh, 66px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -140,14 +144,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(2px, 0.7vw, 4px);
+      gap: clamp(2px, 0.75vw, 4.5px);
       width: 100%;
       height: 100%;
     }
 
     .wave-bar {
-      width: clamp(1.5px, 0.45vw, 2.5px);
-      background-color: var(--wave-color);
+      width: clamp(1.5px, 0.45vw, 2.6px);
+      background-color: var(--cappuccino-soft);
       border-radius: 99px;
       transform-origin: center center;
       will-change: height;
@@ -158,13 +162,13 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: clamp(34px, 8.5vw, 48px);
-      height: clamp(34px, 8.5vw, 48px);
+      width: clamp(38px, 9.5vw, 52px);
+      height: clamp(38px, 9.5vw, 52px);
       border-radius: 50%;
       border: none;
-      background-color: var(--brown-btn);
+      background-color: var(--cappuccino);
       box-shadow:
-        0 3px 10px rgba(80, 45, 15, 0.28),
+        0 4px 12px rgba(124, 75, 39, 0.32),
         inset 0 1px 2px rgba(255, 255, 255, 0.22);
       display: flex;
       align-items: center;
@@ -176,7 +180,7 @@
 
     .play-btn:hover {
       transform: translate(-50%, -50%) scale(1.06);
-      background-color: #8e572f;
+      background-color: #8f562d;
     }
 
     .play-btn:active {
@@ -187,15 +191,15 @@
       width: 0;
       height: 0;
       border-style: solid;
-      border-width: clamp(6px, 1.7vw, 10px) 0 clamp(6px, 1.7vw, 10px) clamp(10px, 2.8vw, 16px);
+      border-width: clamp(6.5px, 1.8vw, 10.5px) 0 clamp(6.5px, 1.8vw, 10.5px) clamp(11px, 3vw, 17px);
       border-color: transparent transparent transparent #ffffff;
-      margin-left: clamp(2px, 0.5vw, 4px);
+      margin-left: clamp(2px, 0.55vw, 4px);
       transition: all 0.2s ease;
     }
 
     .play-btn.is-playing .play-icon {
-      width: clamp(9px, 2.2vw, 13px);
-      height: clamp(11px, 2.8vw, 16px);
+      width: clamp(10px, 2.4vw, 14px);
+      height: clamp(12px, 3vw, 17px);
       border: none;
       margin-left: 0;
       background: linear-gradient(
@@ -219,43 +223,41 @@
       <p class="names" id="coupleNames">Александр &amp; Екатерина</p>
     </header>
 
-    <!-- Дальше: сердце, вырезанное из фото -->
+    <!-- Сердце сбоку, вырезанное из фото -->
     <section class="heart-wrap" aria-label="Фото пары в форме сердца">
-      <svg class="heart-svg" viewBox="0 0 500 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <svg class="heart-svg" viewBox="0 0 520 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
-          <!-- Контур сердца -->
+          <!-- Асимметричное наклонное сердце «сбоку» как на референсе -->
           <path id="heartPath" d="
-            M 250,436
-            C 232,418 18,285 18,142
-            C 18,66 78,18 146,18
-            C 196,18 234,52 250,94
-            C 266,52 304,18 354,18
-            C 422,18 482,66 482,142
-            C 482,285 268,418 250,436
+            M 12,22
+            C 52,38 96,76 122,126
+            C 168,48 242,8 326,12
+            C 418,16 478,74 462,162
+            C 444,260 322,356 112,454
+            C 74,428 38,400 12,376
             Z" />
 
-          <!-- Обрезка фото строго по сердцу -->
           <clipPath id="heartClip">
             <use href="#heartPath" />
           </clipPath>
         </defs>
 
-        <!-- Фото внутри сердца (slice адаптирует изображение под любой экран без искажений) -->
+        <!-- Увеличенное фото внутри наклонного сердца -->
         <g clip-path="url(#heartClip)">
           <image
             id="couplePhoto"
             href="Изображение.jpeg"
-            x="0"
-            y="0"
-            width="500"
-            height="460"
+            x="-28"
+            y="-24"
+            width="576"
+            height="530"
             preserveAspectRatio="xMidYMid slice"
           />
         </g>
       </svg>
     </section>
 
-    <!-- Внизу: музыка -->
+    <!-- Внизу: музыка в цвете капучино -->
     <section class="audio-player" id="audioPlayer">
       <div class="music-hint">нажмите здесь, чтобы включить музыку</div>
       <div class="waveform-box" id="waveformBox" role="button" aria-label="Включить музыку" tabindex="0">
@@ -280,7 +282,7 @@
 
       document.getElementById('coupleNames').textContent = CONFIG.names;
 
-      // Подставляем локальное фото, а если его нет — резервное
+      // Локальное фото или резервное
       const photoEl = document.getElementById('couplePhoto');
       const probe = new Image();
       probe.onload = () => photoEl.setAttribute('href', CONFIG.photoSrc);
