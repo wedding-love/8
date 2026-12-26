@@ -6,16 +6,18 @@
   <title>Wedding day — Александр & Екатерина</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #ffffff;
       --cappuccino-dark: #4f331e;
       --cappuccino-btn: #7c4b27;
+      --cappuccino-btn-hover: #8f562d;
       --cappuccino-wave: #8e6a4c;
       --cappuccino-hint: #8b6546;
       --calendar-line: #b5aaa0;
       --calendar-text: #6f675f;
+      --cream-text: #fffaf3;
     }
 
     * {
@@ -293,7 +295,7 @@
 
     .play-btn:hover {
       transform: translate(-50%, -50%) scale(1.08);
-      background-color: #8f562d;
+      background-color: var(--cappuccino-btn-hover);
       animation-play-state: paused;
     }
 
@@ -329,7 +331,7 @@
 
     /* ================= БЛОКИ ПРИГЛАШЕНИЯ НИЖЕ ================= */
     .invite-content {
-      padding: 18cqw 4cqw 12cqw;
+      padding: 18cqw 4cqw 8cqw;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -518,7 +520,7 @@
     .date-block.is-visible .cal-cell:nth-child(2) .cal-day { transition-delay: 0.42s; }
     .date-block.is-visible .cal-cell:nth-child(3) .cal-day { transition-delay: 0.52s; }
 
-    /* Двойное контурное сердце от руки — появляется сразу */
+    /* Двойное контурное сердце от руки — мягкая плавная пульсация */
     .cal-heart-svg {
       position: absolute;
       left: 50%;
@@ -531,17 +533,17 @@
       z-index: 2;
       transform-origin: 50% 52%;
       opacity: 0;
-      transition: opacity 0.35s ease 0.28s;
+      transition: opacity 0.35s ease 0.25s;
     }
 
     .date-block.is-visible .cal-heart-svg {
       opacity: 1;
-      animation: heartBeatPulse 1.85s ease-in-out 0.6s infinite;
+      animation: heartBeatPulse 2.2s ease-in-out 0.5s infinite;
     }
 
     .cal-heart-path {
       fill: none;
-      stroke: #7c4b27; /* коричневое сердце в тон капучино */
+      stroke: #7c4b27;
       stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -555,18 +557,146 @@
       0%, 100% {
         transform: translate(-50%, -48%) scale(1);
       }
-      12% {
-        transform: translate(-50%, -48%) scale(1.06);
+      20% {
+        transform: translate(-50%, -48%) scale(1.045);
       }
-      24% {
-        transform: translate(-50%, -48%) scale(0.985);
+      40% {
+        transform: translate(-50%, -48%) scale(1.005);
       }
-      38% {
-        transform: translate(-50%, -48%) scale(1.04);
+      55% {
+        transform: translate(-50%, -48%) scale(1.028);
       }
-      56% {
+      75% {
         transform: translate(-50%, -48%) scale(1);
       }
+    }
+
+    /* ================= БЛОК МЕСТО ПРАЗДНИКА В СТИЛЕ САЙТА ================= */
+    .location-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2cqw;
+    }
+
+    .location-title {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: clamp(2rem, 10.5cqw, 3.4rem);
+      color: var(--cappuccino-dark);
+      line-height: 1.05;
+      margin-bottom: 1.5cqw;
+    }
+
+    /* Полноширинная карточка с фото и белыми рваными краями */
+    .location-card {
+      position: relative;
+      width: calc(100% + 8cqw);
+      margin-inline: -4cqw;
+      overflow: hidden;
+      background-color: #b99e83;
+      isolation: isolate;
+    }
+
+    /* Фото в тёплом капучино-тонировании */
+    .location-photo {
+      display: block;
+      width: 100%;
+      height: clamp(320px, 74cqw, 520px);
+      object-fit: cover;
+      object-position: center 60%;
+      filter: sepia(0.22) saturate(0.92) contrast(0.98) brightness(0.96);
+    }
+
+    /* Тёплый коричневый градиент для читаемости текста */
+    .location-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(79, 51, 30, 0.62) 0%,
+        rgba(79, 51, 30, 0.30) 45%,
+        rgba(79, 51, 30, 0.14) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Рваные белые края сверху и снизу */
+    .torn-edge {
+      position: absolute;
+      left: -2%;
+      width: 104%;
+      height: 7.5%;
+      z-index: 3;
+      pointer-events: none;
+      display: block;
+    }
+
+    .torn-edge-top {
+      top: -1px;
+    }
+
+    .torn-edge-bottom {
+      bottom: -1px;
+    }
+
+    /* Адрес поверх фото — тёплый белый с коричневой тенью */
+    .location-info {
+      position: absolute;
+      top: 11%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      text-align: center;
+      z-index: 2;
+      color: var(--cream-text);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: clamp(0.92rem, 3.7cqw, 1.25rem);
+      line-height: 1.4;
+      text-shadow: 0 1px 8px rgba(55, 32, 12, 0.72);
+    }
+
+    .location-info span {
+      display: block;
+    }
+
+    /* Кнопка «Показать на карте» в цвете капучино */
+    .map-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 13.5%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58%;
+      padding: 3.6cqw 6cqw;
+      background-color: var(--cappuccino-btn);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: clamp(0.95rem, 3.9cqw, 1.28rem);
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      border-radius: 1.6cqw;
+      box-shadow: 0 6px 18px rgba(79, 51, 30, 0.34);
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .map-btn:hover {
+      background-color: var(--cappuccino-btn-hover);
+      transform: translateX(-50%) translateY(-2px);
+      box-shadow: 0 8px 22px rgba(79, 51, 30, 0.4);
+    }
+
+    .map-btn:active {
+      transform: translateX(-50%) translateY(0) scale(0.98);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -640,7 +770,7 @@
       <audio id="bgAudio" src="music.mp3" loop preload="none"></audio>
     </main>
 
-    <!-- НИЖЕ: обращение, абзац и календарь на сентябрь -->
+    <!-- НИЖЕ: обращение, абзац, календарь и место праздника -->
     <section class="invite-content">
       <article class="reveal">
         <h2 class="greeting-title">Дорогие родные!</h2>
@@ -664,9 +794,8 @@
             <span class="cal-weekday">пятница</span>
             <span class="cal-day">17</span>
 
-            <!-- Двойное контурное сердце от руки (как на рисунке) -->
+            <!-- Двойное контурное сердце от руки с мягкой пульсацией -->
             <svg class="cal-heart-svg" viewBox="0 0 140 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <!-- Основной перекрывающийся контур -->
               <path class="cal-heart-path" d="
                 M 66,134
                 C 46,112 22,90 22,64
@@ -676,7 +805,6 @@
                 C 105,20 107,44 100,70
                 C 93,96 76,122 62,142
               " />
-              <!-- Второй смещённый контур, создающий двойные линии -->
               <path class="cal-heart-path thin" d="
                 M 38,52
                 C 28,64 30,86 42,104
@@ -694,6 +822,76 @@
           </div>
         </div>
       </article>
+
+      <!-- БЛОК МЕСТО ПРАЗДНИКА В КАПУЧИНО-СТИЛЕ -->
+      <article class="location-block reveal">
+        <h2 class="location-title">Место праздника</h2>
+
+        <div class="location-card">
+          <img
+            id="locationPhoto"
+            class="location-photo"
+            src="Изображение 1.jpeg"
+            alt="Пляжный клуб «Лазурный берег»"
+            loading="lazy"
+          />
+
+          <!-- Рваный верхний край (белый) -->
+          <svg class="torn-edge torn-edge-top" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#ffffff" d="
+              M 0,0 L 1000,0 L 1000,18
+              C 965,24 940,10 908,16
+              C 876,22 850,38 815,26
+              C 782,14 756,4 722,12
+              C 690,20 664,36 630,28
+              C 595,20 568,6 532,14
+              C 498,22 470,40 436,30
+              C 402,20 376,8 340,15
+              C 305,22 278,36 242,26
+              C 208,16 182,5 146,12
+              C 112,19 84,34 48,24
+              C 28,18 12,10 0,16
+              Z
+            " />
+          </svg>
+
+          <!-- Текст на фото -->
+          <div class="location-info">
+            <span>Пляжный клуб «Лазурный берег»</span>
+            <span>Краснодарский край,</span>
+            <span>пос. Джубга, ул. Морская, 25</span>
+          </div>
+
+          <!-- Кнопка карты в стиле капучино -->
+          <a
+            class="map-btn"
+            href="https://yandex.ru/maps/?text=Краснодарский%20край%2C%20пос.%20Джубга%2C%20ул.%20Морская%2C%2025"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Показать на карте
+          </a>
+
+          <!-- Рваный нижний край (белый) -->
+          <svg class="torn-edge torn-edge-bottom" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#ffffff" d="
+              M 0,60 L 1000,60 L 1000,42
+              C 968,34 940,48 906,40
+              C 872,32 846,18 812,28
+              C 778,38 752,50 718,42
+              C 684,34 658,16 622,24
+              C 588,32 562,46 526,36
+              C 492,26 466,12 430,22
+              C 396,32 370,46 334,38
+              C 300,30 274,16 238,26
+              C 204,36 178,48 142,40
+              C 108,32 82,18 46,28
+              C 26,34 10,44 0,40
+              Z
+            " />
+          </svg>
+        </div>
+      </article>
     </section>
   </div>
 
@@ -702,7 +900,9 @@
       const CONFIG = {
         names: 'Александр & Екатерина',
         photoSrc: 'Изображение.jpeg',
-        fallbackPhoto: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85'
+        fallbackPhoto: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85',
+        locationSrc: 'Изображение 1.jpeg',
+        locationFallback: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=85'
       };
 
       document.getElementById('coupleNames').textContent = CONFIG.names;
@@ -720,6 +920,14 @@
         photoBgEl.setAttribute('href', CONFIG.fallbackPhoto);
       };
       probe.src = CONFIG.photoSrc;
+
+      const locPhoto = document.getElementById('locationPhoto');
+      if (locPhoto) {
+        locPhoto.addEventListener('error', function onErr() {
+          locPhoto.removeEventListener('error', onErr);
+          locPhoto.src = CONFIG.locationFallback;
+        });
+      }
 
       /* ====== ПОЯВЛЕНИЕ БЛОКОВ ПРИ ПРОКРУТКЕ ====== */
       const revealEls = document.querySelectorAll('.reveal');
