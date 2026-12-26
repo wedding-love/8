@@ -329,12 +329,17 @@
 
     /* ================= БЛОКИ ПРИГЛАШЕНИЯ НИЖЕ ================= */
     .invite-content {
-      padding: 2cqw 7cqw 12cqw;
+      /* Блок "Дорогие родные!" опущен чуть ниже */
+      padding: 9cqw 7cqw 12cqw;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8.5cqw;
+      gap: 9.5cqw;
       text-align: center;
+    }
+
+    .invite-content > article {
+      width: 100%;
     }
 
     /* Плавное появление блоков при прокрутке */
@@ -360,17 +365,21 @@
       font-size: clamp(2rem, 10.5cqw, 3.4rem);
       color: var(--cappuccino-dark);
       line-height: 1.1;
-      margin-bottom: 2.5cqw;
+      margin-bottom: 2.8cqw;
     }
 
+    /* Абзац выровнен по всей ширине */
     .invite-paragraph {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 500;
       font-size: clamp(1.05rem, 4.9cqw, 1.45rem);
-      line-height: 1.55;
+      line-height: 1.58;
       color: #5a4230;
-      max-width: 92%;
-      margin: 0 auto;
+      width: 100%;
+      max-width: 100%;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
     }
 
     /* ================= БЛОК ДАТЫ С КАЛЕНДАРЁМ ================= */
@@ -379,28 +388,19 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3.5cqw;
-    }
-
-    .date-caption {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
-      font-size: clamp(0.72rem, 2.8cqw, 0.95rem);
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--cappuccino-hint);
+      gap: 4.5cqw;
     }
 
     .date-title {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
-      font-size: clamp(1.5rem, 7.2cqw, 2.2rem);
+      font-size: clamp(1.6rem, 7.4cqw, 2.3rem);
       color: var(--cappuccino-dark);
-      letter-spacing: 0.04em;
-      margin-top: -1.5cqw;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    /* Календарная полоса как на референсе */
+    /* Календарная лента как на референсе */
     .calendar-strip {
       position: relative;
       width: min(100%, 420px);
@@ -446,14 +446,14 @@
       transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* Коричневое нарисованное сердце вокруг 17 */
+    /* Классическое обычное сердце вокруг 17 */
     .cal-heart-svg {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 118%;
-      height: 135%;
-      transform: translate(-50%, -48%);
+      width: 112%;
+      height: 132%;
+      transform: translate(-50%, -47%);
       pointer-events: none;
       overflow: visible;
       z-index: 2;
@@ -461,40 +461,31 @@
 
     .cal-heart-path {
       fill: none;
-      stroke: #7a4623; /* коричневое сердце в тон капучино */
-      stroke-width: 3.4;
+      stroke: #7a4623; /* коричневое сердце */
+      stroke-width: 3.2;
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-dasharray: 420;
       stroke-dashoffset: 420;
-      transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
     }
 
     .cal-heart-path.second-stroke {
-      stroke-width: 1.8;
-      opacity: 0.75;
+      stroke-width: 1.6;
+      opacity: 0.65;
       stroke-dasharray: 400;
       stroke-dashoffset: 400;
-      transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+      transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
     }
 
     .date-block.is-visible .cal-heart-path {
       stroke-dashoffset: 0;
     }
 
-    /* Задержки появления ячеек календаря */
-    .date-block.is-visible .cal-cell:nth-child(1) .cal-day { transition-delay: 0.15s; }
-    .date-block.is-visible .cal-cell:nth-child(2) .cal-day { transition-delay: 0.3s; }
-    .date-block.is-visible .cal-cell:nth-child(3) .cal-day { transition-delay: 0.45s; }
-
-    .date-note {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(1rem, 4.3cqw, 1.3rem);
-      color: var(--cappuccino-hint);
-      margin-top: 1cqw;
-    }
+    /* Задержки появления цифр */
+    .date-block.is-visible .cal-cell:nth-child(1) .cal-day { transition-delay: 0.12s; }
+    .date-block.is-visible .cal-cell:nth-child(2) .cal-day { transition-delay: 0.25s; }
+    .date-block.is-visible .cal-cell:nth-child(3) .cal-day { transition-delay: 0.38s; }
 
     @media (prefers-reduced-motion: reduce) {
       *,
@@ -567,9 +558,9 @@
       <audio id="bgAudio" src="music.mp3" loop preload="none"></audio>
     </main>
 
-    <!-- НИЖЕ: обращение, абзац приглашения и дата с календарём -->
+    <!-- НИЖЕ: обращение, абзац приглашения и календарь на сентябрь -->
     <section class="invite-content">
-      <!-- Блок "Дорогие родные!" + абзац -->
+      <!-- Блок "Дорогие родные!" (опущен чуть ниже) + абзац на всю ширину -->
       <article class="reveal">
         <h2 class="greeting-title">Дорогие родные!</h2>
         <p class="invite-paragraph">
@@ -579,12 +570,11 @@
         </p>
       </article>
 
-      <!-- Блок даты: 17 сентября 2027 + календарь с коричневым сердцем -->
+      <!-- Блок "Сентябрь" + календарная лента с коричневым сердцем вокруг 17 -->
       <article class="date-block reveal" id="dateBlock">
-        <span class="date-caption">Сохраните дату</span>
-        <h3 class="date-title">17 сентября 2027</h3>
+        <h3 class="date-title">Сентябрь</h3>
 
-        <div class="calendar-strip" aria-label="Календарь: 17 сентября 2027">
+        <div class="calendar-strip" aria-label="Календарь: сентябрь, 17 число">
           <div class="cal-cell">
             <span class="cal-weekday">четверг</span>
             <span class="cal-day">16</span>
@@ -594,28 +584,26 @@
             <span class="cal-weekday">пятница</span>
             <span class="cal-day">17</span>
 
-            <!-- Коричневое нарисованное от руки сердце вокруг 17 -->
-            <svg class="cal-heart-svg" viewBox="0 0 140 130" aria-hidden="true">
-              <!-- Основной штрих -->
+            <!-- Обычное классическое сердце вокруг 17 -->
+            <svg class="cal-heart-svg" viewBox="0 0 120 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <path class="cal-heart-path" d="
-                M 70,114
-                C 42,88 16,64 17,36
-                C 18,14 40,8 56,16
-                C 64,20 68,29 70,35
-                C 73,28 79,18 90,15
-                C 108,10 125,22 123,44
-                C 121,68 93,92 68,116
-                C 67,118 69,124 70,128
+                M 60,122
+                C 52,113 10,82 10,44
+                C 10,20 28,8 46,8
+                C 54,8 58,14 60,20
+                C 62,14 66,8 74,8
+                C 92,8 110,20 110,44
+                C 110,82 68,113 60,122
+                Z
               " />
-              <!-- Второй лёгкий штрих для эффекта маркера/карандаша -->
               <path class="cal-heart-path second-stroke" d="
-                M 71,111
-                C 45,85 21,62 22,37
-                C 23,18 42,12 56,20
-                C 63,24 67,32 69,37
-                C 73,30 80,21 89,19
-                C 105,14 120,24 119,44
-                C 117,66 90,89 67,112
+                M 60,119
+                C 54,110 14,80 14,44
+                C 14,22 30,11 46,11
+                C 53,11 58,16 60,23
+                C 62,16 67,11 74,11
+                C 90,11 106,22 106,44
+                C 106,80 66,110 60,119
               " />
             </svg>
           </div>
@@ -625,8 +613,6 @@
             <span class="cal-day">18</span>
           </div>
         </div>
-
-        <p class="date-note">Этот день навсегда изменит нашу жизнь</p>
       </article>
     </section>
   </div>
@@ -843,3 +829,4 @@
   </script>
 </body>
 </html>
+
