@@ -20,6 +20,9 @@
       --calendar-text: #6f675f;
       --cream-text: #fffaf3;
       --wishes-bg: #6b2d1a;
+      --input-bg: #f9f5ef;
+      --input-border: #d9cbbd;
+      --icon-muted: #c9beb2;
     }
 
     * {
@@ -45,7 +48,6 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* Общая вертикальная колонка приглашения */
     .invite-page {
       width: min(100vw, 590px);
       background-color: var(--bg);
@@ -158,7 +160,6 @@
       }
     }
 
-    /* Музыка внизу справа внутри hero */
     .audio-player {
       position: absolute;
       right: 5%;
@@ -332,7 +333,7 @@
       );
     }
 
-    /* ================= БЛОКИ ПРИГЛАШЕНИЯ НИЖЕ ================= */
+    /* ================= ОБЩИЕ БЛОКИ ================= */
     .invite-content {
       padding: 18cqw 4cqw 10cqw;
       display: flex;
@@ -346,16 +347,15 @@
       width: 100%;
     }
 
-    /* Исправлено: приоритет выше, чем у .invite-content > article */
     .invite-content > article.wishes-block,
-    .invite-content > article.dresscode-block {
+    .invite-content > article.dresscode-block,
+    .invite-content > article.contacts-block {
       width: calc(100% + 8cqw);
       margin-left: -4cqw;
       margin-right: -4cqw;
       max-width: none;
     }
 
-    /* Плавное появление блоков при прокрутке */
     .reveal {
       opacity: 0;
       transform: translateY(26px);
@@ -424,7 +424,7 @@
       filter: blur(0);
     }
 
-    /* ================= БЛОК ДАТЫ С КАЛЕНДАРЁМ ================= */
+    /* ================= КАЛЕНДАРЬ ================= */
     .date-block {
       width: 100%;
       display: flex;
@@ -565,24 +565,14 @@
     }
 
     @keyframes heartBeatPulse {
-      0%, 100% {
-        transform: translate(-50%, -48%) scale(1);
-      }
-      20% {
-        transform: translate(-50%, -48%) scale(1.045);
-      }
-      40% {
-        transform: translate(-50%, -48%) scale(1.005);
-      }
-      55% {
-        transform: translate(-50%, -48%) scale(1.028);
-      }
-      75% {
-        transform: translate(-50%, -48%) scale(1);
-      }
+      0%, 100% { transform: translate(-50%, -48%) scale(1); }
+      20% { transform: translate(-50%, -48%) scale(1.045); }
+      40% { transform: translate(-50%, -48%) scale(1.005); }
+      55% { transform: translate(-50%, -48%) scale(1.028); }
+      75% { transform: translate(-50%, -48%) scale(1); }
     }
 
-    /* ================= БЛОК МЕСТО ПРАЗДНИКА ================= */
+    /* ================= МЕСТО ПРАЗДНИКА ================= */
     .location-block {
       width: 100%;
       display: flex;
@@ -644,13 +634,8 @@
       display: block;
     }
 
-    .torn-edge-top {
-      top: -1px;
-    }
-
-    .torn-edge-bottom {
-      bottom: -1px;
-    }
+    .torn-edge-top { top: -1px; }
+    .torn-edge-bottom { bottom: -1px; }
 
     .location-info {
       position: absolute;
@@ -668,9 +653,7 @@
       text-shadow: 0 1px 8px rgba(55, 32, 12, 0.72);
     }
 
-    .location-info span {
-      display: block;
-    }
+    .location-info span { display: block; }
 
     .map-btn {
       position: absolute;
@@ -706,7 +689,7 @@
       transform: translateX(-50%) translateY(0) scale(0.98);
     }
 
-    /* ================= БЛОК ПРОГРАММА ДНЯ ================= */
+    /* ================= ПРОГРАММА ДНЯ ================= */
     .schedule-block {
       width: 100%;
       display: flex;
@@ -869,16 +852,91 @@
       color: #6d533f;
     }
 
-    /* ================= БЛОК ПОЖЕЛАНИЯ ================= */
+    /* ================= ПОЖЕЛАНИЯ ================= */
     .wishes-block {
-      padding: 0;
+      position: relative;
+      padding-top: 17cqw;
+    }
+
+    .wishes-photos {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72cqw;
+      height: 30cqw;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .wish-photo {
+      position: absolute;
+      width: 27.5cqw;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      padding: 1.1cqw;
+      border-radius: 1px;
+      box-shadow: 0 8px 22px rgba(35, 14, 5, 0.34);
+      opacity: 0;
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition:
+        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wish-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.12) saturate(0.94) contrast(0.98);
+    }
+
+    .wish-photo.photo-left {
+      left: 6.5cqw;
+      top: 4cqw;
+      z-index: 2;
+      transform: translateY(-24px) scale(0.85) rotate(-16deg);
+    }
+
+    .wish-photo.photo-right {
+      right: 6.5cqw;
+      top: 1.2cqw;
+      z-index: 3;
+      transform: translateY(-26px) scale(0.85) rotate(14deg);
+    }
+
+    .wishes-block.is-visible .wish-photo.photo-left {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(-10deg);
+      transition-delay: 0.18s;
+    }
+
+    .wishes-block.is-visible .wish-photo.photo-right {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(11deg);
+      transition-delay: 0.36s;
+    }
+
+    .wishes-block.is-visible .wish-photo.photo-left:hover {
+      z-index: 5;
+      transform: translateY(-4px) scale(1.04) rotate(-8deg);
+      transition-delay: 0s;
+    }
+
+    .wishes-block.is-visible .wish-photo.photo-right:hover {
+      z-index: 5;
+      transform: translateY(-4px) scale(1.04) rotate(9deg);
+      transition-delay: 0s;
     }
 
     .wishes-card {
       width: 100%;
       background-color: var(--wishes-bg);
       color: var(--cream-text);
-      padding: 8.5cqw 5cqw 9cqw;
+      padding: 14.5cqw 5cqw 9.5cqw;
       text-align: center;
     }
 
@@ -890,14 +948,14 @@
       text-transform: uppercase;
       line-height: 1.16;
       color: #fffaf3;
-      margin-bottom: 3.4cqw;
+      margin-bottom: 3.2cqw;
       opacity: 0;
       transform: translateY(16px);
       filter: blur(3px);
       transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
-        filter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
+        filter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
     }
 
     .wishes-block.is-visible .wishes-title {
@@ -912,14 +970,14 @@
       font-size: clamp(0.82rem, 3.25cqw, 1rem);
       line-height: 1.55;
       color: #f4e6d6;
-      max-width: 92%;
+      max-width: 90%;
       margin: 0 auto;
       text-wrap: balance;
       opacity: 0;
       transform: translateY(14px);
       transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
     }
 
     .wishes-block.is-visible .wishes-text {
@@ -927,55 +985,11 @@
       transform: translateY(0);
     }
 
-    .wishes-photos {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2.5cqw;
-      width: 100%;
-      margin-top: 6.5cqw;
-      padding: 0 0.5cqw;
-    }
-
-    .wish-photo {
-      aspect-ratio: 1 / 1;
-      background: #ffffff;
-      padding: 1cqw;
-      border-radius: 2px;
-      box-shadow: 0 8px 20px rgba(35, 14, 5, 0.34);
-      opacity: 0;
-      transform: translateY(20px) scale(0.92);
-      transition:
-        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .wish-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: sepia(0.12) saturate(0.94) contrast(0.98);
-    }
-
-    .wishes-block.is-visible .wish-photo {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .wishes-block.is-visible .wish-photo:nth-child(1) { transition-delay: 0.45s; }
-    .wishes-block.is-visible .wish-photo:nth-child(2) { transition-delay: 0.6s; }
-    .wishes-block.is-visible .wish-photo:nth-child(3) { transition-delay: 0.75s; }
-
-    .wish-photo:hover {
-      transform: translateY(-3px) scale(1.03) !important;
-      transition-delay: 0s !important;
-    }
-
-    /* ================= БЛОК ДРЕСС-КОД (ФОТО ВПЛОТНУЮ К ПРАВОМУ КРАЮ) ================= */
+    /* ================= ДРЕСС-КОД ================= */
     .dresscode-block {
       padding: 2cqw 0;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.02fr 0.98fr;
       align-items: center;
       gap: 0;
       text-align: left;
@@ -987,14 +1001,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2cqw 3.5cqw 2cqw 4.5cqw;
+      padding: 2cqw 3.5cqw 2cqw 4cqw;
     }
 
     .dress-hint {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
-      font-size: clamp(0.58rem, 2.1cqw, 0.72rem);
-      color: #c9c0b8;
+      font-weight: 500;
+      font-size: clamp(0.62rem, 2.25cqw, 0.78rem);
+      color: #6f4e37;
       letter-spacing: 0.01em;
       margin-bottom: 4.5cqw;
       opacity: 0;
@@ -1083,11 +1097,10 @@
       transform: translateY(-2px) scale(1.04);
     }
 
-    /* Квадратное фото вплотную к правой границе без отступов */
     .dress-gallery-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 3 / 4.35;
       overflow: hidden;
       background-color: #e7ddd0;
       margin: 0;
@@ -1115,9 +1128,7 @@
       cursor: grab;
     }
 
-    .dress-gallery::-webkit-scrollbar {
-      display: none;
-    }
+    .dress-gallery::-webkit-scrollbar { display: none; }
 
     .dress-slide {
       flex: 0 0 100%;
@@ -1130,7 +1141,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 20%;
       display: block;
       filter: sepia(0.1) saturate(0.95);
       pointer-events: none;
@@ -1138,7 +1149,7 @@
 
     .dress-dots {
       position: absolute;
-      bottom: 2.2cqw;
+      bottom: 2.4cqw;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -1164,6 +1175,454 @@
       transform: scale(1.3);
     }
 
+    /* ================= АНКЕТА ГОСТЯ ================= */
+    .rsvp-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2cqw 0 1cqw;
+    }
+
+    .rsvp-header {
+      text-align: center;
+      margin-bottom: 3.2cqw;
+    }
+
+    .rsvp-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.4rem, 6.4cqw, 2.05rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cappuccino-dark);
+      line-height: 1.1;
+      opacity: 0;
+      transform: translateY(-10px);
+      filter: blur(3px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+        filter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+
+    .rsvp-block.is-visible .rsvp-title {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .rsvp-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2cqw;
+      margin-top: 0.8cqw;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: clamp(0.85rem, 3.6cqw, 1.15rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cappuccino-gold);
+      opacity: 0;
+      transition: opacity 0.95s ease 0.25s;
+    }
+
+    .rsvp-block.is-visible .rsvp-subtitle {
+      opacity: 1;
+    }
+
+    .rsvp-subtitle::before,
+    .rsvp-subtitle::after {
+      content: "";
+      width: 5cqw;
+      height: 1px;
+      background-color: var(--cappuccino-gold);
+      opacity: 0.7;
+    }
+
+    .rsvp-intro {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: clamp(0.82rem, 3.35cqw, 1rem);
+      line-height: 1.55;
+      color: #6b513d;
+      max-width: 92%;
+      margin: 0 auto 2cqw;
+      text-wrap: balance;
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+    }
+
+    .rsvp-block.is-visible .rsvp-intro {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .rsvp-form {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6.5cqw;
+      text-align: left;
+      padding: 6.5cqw 5.5cqw;
+      background-color: #fcfaf6;
+      border: 1px solid #eadfd2;
+      border-radius: 3.5cqw;
+      box-shadow: 0 10px 28px rgba(79, 51, 30, 0.06);
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+    }
+
+    .rsvp-block.is-visible .rsvp-form {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .rsvp-label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: clamp(0.8rem, 3.2cqw, 0.96rem);
+      color: var(--cappuccino-dark);
+      margin-bottom: 2.4cqw;
+      letter-spacing: 0.01em;
+    }
+
+    .rsvp-label .req {
+      color: var(--wishes-bg);
+      margin-left: 0.3cqw;
+    }
+
+    .rsvp-input {
+      width: 100%;
+      padding: 3.4cqw 3.8cqw;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.86rem, 3.4cqw, 1rem);
+      color: var(--cappuccino-dark);
+      background-color: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 2.4cqw;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .rsvp-input::placeholder {
+      color: #b5a493;
+    }
+
+    .rsvp-input:focus {
+      background-color: #ffffff;
+      border-color: var(--cappuccino-btn);
+      box-shadow: 0 0 0 4px rgba(124, 75, 39, 0.12);
+    }
+
+    /* Выбор Да / Нет с сердечком и крестиком */
+    .attendance-options {
+      display: flex;
+      justify-content: center;
+      gap: 11cqw;
+      padding: 2cqw 0 1cqw;
+    }
+
+    .attendance-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2cqw;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.82rem, 3.2cqw, 0.96rem);
+      font-weight: 500;
+      color: var(--calendar-text);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .attendance-icon {
+      width: 17cqw;
+      height: 17cqw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d8cdc2;
+      transition: color 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+    }
+
+    .attendance-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+      display: block;
+    }
+
+    .attendance-option:hover .attendance-icon {
+      color: #c2b09f;
+      transform: scale(1.06);
+    }
+
+    .attendance-option.selected {
+      color: var(--cappuccino-btn);
+    }
+
+    .attendance-option.selected .attendance-icon {
+      color: var(--cappuccino-btn);
+      transform: scale(1.1);
+      filter: drop-shadow(0 4px 10px rgba(124, 75, 39, 0.25));
+    }
+
+    /* Чекбоксы напитков */
+    .drinks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5cqw;
+      margin-top: 1cqw;
+    }
+
+    .drink-item {
+      display: flex;
+      align-items: center;
+      gap: 2.8cqw;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: clamp(0.82rem, 3.25cqw, 0.98rem);
+      color: #5a4230;
+      transition: color 0.2s ease;
+    }
+
+    .drink-item:hover {
+      color: var(--cappuccino-btn);
+    }
+
+    .drink-item input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .custom-checkbox {
+      width: 5cqw;
+      height: 5cqw;
+      min-width: 20px;
+      min-height: 20px;
+      border-radius: 1.2cqw;
+      border: 1.5px solid var(--input-border);
+      background-color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .custom-checkbox svg {
+      width: 68%;
+      height: 68%;
+      stroke: #ffffff;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset 0.3s ease;
+    }
+
+    .drink-item input:checked + .custom-checkbox {
+      background-color: var(--cappuccino-btn);
+      border-color: var(--cappuccino-btn);
+    }
+
+    .drink-item input:checked + .custom-checkbox svg {
+      stroke-dashoffset: 0;
+    }
+
+    /* Кнопка Отправить */
+    .rsvp-submit {
+      width: 100%;
+      margin-top: 1.5cqw;
+      padding: 3.8cqw 6cqw;
+      border: none;
+      border-radius: 2.4cqw;
+      background-color: var(--cappuccino-btn);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: clamp(0.92rem, 3.6cqw, 1.08rem);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(79, 51, 30, 0.28);
+      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .rsvp-submit:hover {
+      background-color: var(--cappuccino-btn-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(79, 51, 30, 0.36);
+    }
+
+    .rsvp-submit:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .rsvp-error {
+      color: #a63a22;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.75rem, 2.9cqw, 0.88rem);
+      margin-top: -2cqw;
+      display: none;
+    }
+
+    .rsvp-error.visible {
+      display: block;
+    }
+
+    .rsvp-success {
+      display: none;
+      padding: 4.5cqw 4cqw;
+      border-radius: 2.4cqw;
+      background-color: #f3e8dc;
+      border: 1px solid #dcc6b0;
+      color: var(--cappuccino-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.85rem, 3.3cqw, 1rem);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .rsvp-success.visible {
+      display: block;
+      animation: successPop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes successPop {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ================= КОНТАКТЫ ================= */
+    .contacts-block {
+      width: 100%;
+      padding: 10cqw 5cqw 6cqw;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #fbf8f3;
+    }
+
+    .contacts-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.35rem, 6.2cqw, 2rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cappuccino-dark);
+      line-height: 1.15;
+      margin-bottom: 2.8cqw;
+      opacity: 0;
+      transform: translateY(-12px);
+      filter: blur(3px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+        filter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+
+    .contacts-block.is-visible .contacts-title {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .contacts-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: clamp(0.82rem, 3.35cqw, 1rem);
+      line-height: 1.55;
+      color: #6b513d;
+      max-width: 88%;
+      margin: 0 auto 6.5cqw;
+      text-wrap: balance;
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+    }
+
+    .contacts-block.is-visible .contacts-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .contacts-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5cqw;
+      width: 100%;
+      max-width: 430px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+    }
+
+    .contacts-block.is-visible .contacts-buttons {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 15cqw;
+      min-height: 54px;
+      background-color: var(--wishes-bg);
+      color: #ffffff;
+      border-radius: 1.6cqw;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(79, 51, 30, 0.24);
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .contact-btn:hover {
+      background-color: var(--cappuccino-btn);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(79, 51, 30, 0.34);
+    }
+
+    .contact-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .contact-btn svg {
+      width: 7.5cqw;
+      height: 7.5cqw;
+      min-width: 26px;
+      min-height: 26px;
+      fill: #ffffff;
+      display: block;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -1178,7 +1637,7 @@
 <body>
 
   <div class="invite-page">
-    <!-- HERO: сердце с фото, имена и музыка -->
+    <!-- HERO -->
     <main class="hero">
       <svg class="heart-svg" viewBox="0 0 590 945" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -1190,11 +1649,9 @@
             C 522,444 378,698 126,942
             C 86,894 42,842 0,788
             Z" />
-
           <clipPath id="heartClip">
             <use href="#heartCutoutPath" />
           </clipPath>
-
           <filter id="softBgBlur" x="-10%" y="-10%" width="120%" height="120%">
             <feGaussianBlur stdDeviation="12" />
           </filter>
@@ -1235,7 +1692,7 @@
       <audio id="bgAudio" src="music.mp3" loop preload="none"></audio>
     </main>
 
-    <!-- НИЖЕ: обращение, календарь, локация, программа, пожелания, дресс-код -->
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
     <section class="invite-content">
       <article class="reveal">
         <h2 class="greeting-title">Дорогие родные!</h2>
@@ -1404,45 +1861,37 @@
         </div>
       </article>
 
-      <!-- ПОЖЕЛАНИЯ (БЕЗ БЕЛЫХ ОТСТУПОВ ПО БОКАМ) -->
+      <!-- ПОЖЕЛАНИЯ -->
       <article class="wishes-block reveal" id="wishesBlock">
+        <div class="wishes-photos">
+          <div class="wish-photo photo-left">
+            <img
+              src="Изображение 7.jpeg"
+              data-fallback="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=85"
+              alt="Фото пары 1"
+              loading="lazy"
+            />
+          </div>
+          <div class="wish-photo photo-right">
+            <img
+              src="Изображение 9.jpeg"
+              data-fallback="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=85"
+              alt="Фото пары 2"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
         <div class="wishes-card">
           <h2 class="wishes-title">Пожелания</h2>
           <p class="wishes-text">
             Пожалуйста, не ломайте голову над подарком, мы будем очень рады
             вашему приятному вкладу в наше свадебное путешествие.
           </p>
-
-          <div class="wishes-photos">
-            <div class="wish-photo">
-              <img
-                src="Изображение 7.jpeg"
-                data-fallback="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=85"
-                alt="Фото пары 1"
-                loading="lazy"
-              />
-            </div>
-            <div class="wish-photo">
-              <img
-                src="Изображение 8.jpeg"
-                data-fallback="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85"
-                alt="Фото пары 2"
-                loading="lazy"
-              />
-            </div>
-            <div class="wish-photo">
-              <img
-                src="Изображение 9.jpeg"
-                data-fallback="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=85"
-                alt="Фото пары 3"
-                loading="lazy"
-              />
-            </div>
-          </div>
         </div>
       </article>
 
-      <!-- ДРЕСС-КОД (ФОТО ВПЛОТНУЮ К ПРАВОМУ КРАЮ БЕЗ БЕЛОГО ОТСТУПА) -->
+      <!-- ДРЕСС-КОД -->
       <article class="dresscode-block reveal" id="dressBlock">
         <div class="dress-left">
           <span class="dress-hint">Листайте примеры образов →</span>
@@ -1483,6 +1932,157 @@
           </div>
 
           <div class="dress-dots" id="dressDots" aria-label="Переключение фото образов"></div>
+        </div>
+      </article>
+
+      <!-- АНКЕТА ГОСТЯ -->
+      <article class="rsvp-block reveal" id="rsvpBlock">
+        <div class="rsvp-header">
+          <h2 class="rsvp-title">Анкета</h2>
+          <div class="rsvp-subtitle">гостя</div>
+        </div>
+        <p class="rsvp-intro">
+          Мы очень стараемся сделать праздник незабываемым, поэтому будем рады,
+          если вы подтвердите свое присутствие до 15 мая.
+        </p>
+
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <div class="rsvp-field">
+            <label class="rsvp-label" for="guestName">Ваше имя и фамилия <span class="req">*</span></label>
+            <input
+              class="rsvp-input"
+              type="text"
+              id="guestName"
+              name="guestName"
+              placeholder="Например: Иванов Иван"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="rsvp-field">
+            <span class="rsvp-label">Придете ли вы на торжество <span class="req">*</span></span>
+            <div class="attendance-options" role="radiogroup" aria-label="Придете ли вы на торжество">
+              <button type="button" class="attendance-option" data-value="yes" aria-pressed="false">
+                <span class="attendance-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </span>
+                <span>Да</span>
+              </button>
+
+              <button type="button" class="attendance-option" data-value="no" aria-pressed="false">
+                <span class="attendance-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4z"/>
+                  </svg>
+                </span>
+                <span>Нет</span>
+              </button>
+            </div>
+            <input type="hidden" id="attendanceValue" name="attendance" value="" />
+          </div>
+
+          <div class="rsvp-field">
+            <span class="rsvp-label">Предпочтения по напиткам:</span>
+            <div class="drinks-list">
+              <label class="drink-item">
+                <input type="checkbox" name="drinks" value="Виски" />
+                <span class="custom-checkbox">
+                  <svg viewBox="0 0 24 24"><polyline points="5 13 10 18 19 7"></polyline></svg>
+                </span>
+                <span>Виски</span>
+              </label>
+              <label class="drink-item">
+                <input type="checkbox" name="drinks" value="Ром" />
+                <span class="custom-checkbox">
+                  <svg viewBox="0 0 24 24"><polyline points="5 13 10 18 19 7"></polyline></svg>
+                </span>
+                <span>Ром</span>
+              </label>
+              <label class="drink-item">
+                <input type="checkbox" name="drinks" value="Коньяк" />
+                <span class="custom-checkbox">
+                  <svg viewBox="0 0 24 24"><polyline points="5 13 10 18 19 7"></polyline></svg>
+                </span>
+                <span>Коньяк</span>
+              </label>
+              <label class="drink-item">
+                <input type="checkbox" name="drinks" value="Водка" />
+                <span class="custom-checkbox">
+                  <svg viewBox="0 0 24 24"><polyline points="5 13 10 18 19 7"></polyline></svg>
+                </span>
+                <span>Водка</span>
+              </label>
+              <label class="drink-item">
+                <input type="checkbox" name="drinks" value="Вино белое" />
+                <span class="custom-checkbox">
+                  <svg viewBox="0 0 24 24"><polyline points="5 13 10 18 19 7"></polyline></svg>
+                </span>
+                <span>Вино белое</span>
+              </label>
+              <label class="drink-item">
+                <input type="checkbox" name="drinks" value="Вино красное" />
+                <span class="custom-checkbox">
+                  <svg viewBox="0 0 24 24"><polyline points="5 13 10 18 19 7"></polyline></svg>
+                </span>
+                <span>Вино красное</span>
+              </label>
+              <label class="drink-item">
+                <input type="checkbox" name="drinks" value="Безалкогольные напитки" />
+                <span class="custom-checkbox">
+                  <svg viewBox="0 0 24 24"><polyline points="5 13 10 18 19 7"></polyline></svg>
+                </span>
+                <span>Безалкогольные напитки</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rsvp-error" id="rsvpError">
+            Пожалуйста, укажите ваше имя и выберите, сможете ли вы прийти.
+          </div>
+
+          <button type="submit" class="rsvp-submit">Отправить</button>
+
+          <div class="rsvp-success" id="rsvpSuccess">
+            Спасибо! Ваш ответ сохранён — мы очень ждём встречи с вами на нашем празднике!
+          </div>
+        </form>
+      </article>
+
+      <!-- КОНТАКТЫ (ПОСЛЕДНИЙ БЛОК) -->
+      <article class="contacts-block reveal" id="contactsBlock">
+        <h2 class="contacts-title">Контакты</h2>
+        <p class="contacts-text">
+          Если у вас есть вопросы или уточнения, мы с удовольствием ответим.
+          Напишите нам — мы на связи
+        </p>
+
+        <div class="contacts-buttons">
+          <a
+            class="contact-btn"
+            href="https://wa.me/79000000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Написать в WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.34-.5.05-1.14.07-1.84-.12-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.26 1.63 2.04 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+            </svg>
+          </a>
+
+          <a
+            class="contact-btn"
+            href="https://t.me/username"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Написать в Telegram"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.2-7.1c.5-.3 1-.1.6.2l-9 8.2-.3 4.9c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.3-15.4c.3-1.3-.5-1.9-1.9-1z"/>
+            </svg>
+          </a>
         </div>
       </article>
     </section>
@@ -1555,6 +2155,52 @@
         }, { passive: true });
       }
 
+      /* ====== АНКЕТА ГОСТЯ ====== */
+      const attendanceButtons = document.querySelectorAll('.attendance-option');
+      const attendanceValue = document.getElementById('attendanceValue');
+      const rsvpForm = document.getElementById('rsvpForm');
+      const guestNameInput = document.getElementById('guestName');
+      const rsvpError = document.getElementById('rsvpError');
+      const rsvpSuccess = document.getElementById('rsvpSuccess');
+
+      attendanceButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          attendanceButtons.forEach((b) => {
+            b.classList.remove('selected');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('selected');
+          btn.setAttribute('aria-pressed', 'true');
+          attendanceValue.value = btn.getAttribute('data-value');
+          rsvpError.classList.remove('visible');
+        });
+      });
+
+      if (rsvpForm) {
+        rsvpForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = guestNameInput.value.trim();
+          const attendVal = attendanceValue.value;
+
+          if (!nameVal || !attendVal) {
+            rsvpError.classList.add('visible');
+            if (!nameVal) {
+              guestNameInput.focus();
+            }
+            return;
+          }
+
+          rsvpError.classList.remove('visible');
+          rsvpSuccess.classList.add('visible');
+
+          // Мягко скрываем форму после показа благодарности
+          const submitBtn = rsvpForm.querySelector('.rsvp-submit');
+          if (submitBtn) {
+            submitBtn.style.display = 'none';
+          }
+        });
+      }
+
       /* ====== ПОЯВЛЕНИЕ БЛОКОВ ПРИ ПРОКРУТКЕ ====== */
       const revealEls = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
@@ -1567,7 +2213,7 @@
               }
             });
           },
-          { threshold: 0.15 }
+          { threshold: 0.12 }
         );
         revealEls.forEach((el) => observer.observe(el));
       } else {
