@@ -10,19 +10,20 @@
   <style>
     :root {
       --bg: #ffffff;
-      --cappuccino-dark: #4f331e;
+      --brown: #7c4b27;
+      --brown-hover: #8f562d;
+      --cappuccino-dark: #7c4b27;
       --cappuccino-btn: #7c4b27;
       --cappuccino-btn-hover: #8f562d;
-      --cappuccino-wave: #8e6a4c;
-      --cappuccino-hint: #8b6546;
-      --cappuccino-gold: #b38f6b;
+      --cappuccino-wave: #7c4b27;
+      --cappuccino-hint: #7c4b27;
+      --cappuccino-gold: #7c4b27;
       --calendar-line: #b5aaa0;
       --calendar-text: #6f675f;
       --cream-text: #fffaf3;
-      --wishes-bg: #6b2d1a;
-      --input-bg: #f9f5ef;
+      --wishes-bg: #7c4b27;
+      --input-bg: #ffffff;
       --input-border: #d9cbbd;
-      --icon-muted: #c9beb2;
     }
 
     * {
@@ -162,9 +163,9 @@
 
     .audio-player {
       position: absolute;
-      right: 5%;
+      right: 4.5%;
       bottom: 5.5%;
-      width: 48%;
+      width: 52%;
       z-index: 3;
       display: flex;
       flex-direction: column;
@@ -185,13 +186,13 @@
 
     .music-hint {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
-      font-size: 2cqw;
-      line-height: 1.28;
-      color: var(--cappuccino-hint);
+      font-weight: 600;
+      font-size: 2.75cqw;
+      line-height: 1.3;
+      color: var(--brown);
       text-align: right;
-      margin-right: 4cqw;
-      margin-bottom: 1cqw;
+      margin-right: 3.5cqw;
+      margin-bottom: 1.2cqw;
       transition: opacity 0.35s ease;
       animation: hintReveal 0.9s ease 1.3s both;
     }
@@ -202,7 +203,7 @@
     }
 
     .audio-player.playing .music-hint {
-      opacity: 0.55;
+      opacity: 0.65;
     }
 
     .waveform-box {
@@ -232,7 +233,7 @@
     .wave-bar {
       width: 0.55cqw;
       min-width: 1.4px;
-      background-color: var(--cappuccino-wave);
+      background-color: var(--brown);
       border-radius: 99px;
       transform-origin: center center;
       will-change: height, transform;
@@ -264,7 +265,7 @@
       height: 12cqw;
       border-radius: 50%;
       border: none;
-      background-color: var(--cappuccino-btn);
+      background-color: var(--brown);
       box-shadow: 0 3px 10px rgba(90, 50, 20, 0.25);
       display: flex;
       align-items: center;
@@ -299,7 +300,7 @@
 
     .play-btn:hover {
       transform: translate(-50%, -50%) scale(1.08);
-      background-color: var(--cappuccino-btn-hover);
+      background-color: var(--brown-hover);
       animation-play-state: paused;
     }
 
@@ -341,6 +342,7 @@
       align-items: center;
       gap: 11cqw;
       text-align: center;
+      background-color: #ffffff;
     }
 
     .invite-content > article {
@@ -378,7 +380,7 @@
       font-size: clamp(1.35rem, 6.2cqw, 2rem);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cappuccino-dark);
+      color: var(--brown);
       line-height: 1.15;
       margin-bottom: 2.8cqw;
       opacity: 0;
@@ -401,7 +403,7 @@
       font-weight: 400;
       font-size: clamp(0.88rem, 3.8cqw, 1.15rem);
       line-height: 1.62;
-      color: #5a4230;
+      color: var(--brown);
       width: 98%;
       max-width: 98%;
       margin: 0 auto;
@@ -437,7 +439,7 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
       font-size: clamp(1.25rem, 5.8cqw, 1.85rem);
-      color: var(--cappuccino-dark);
+      color: var(--brown);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       opacity: 0;
@@ -460,8 +462,8 @@
       width: min(100%, 440px);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border-top: 1.5px solid var(--calendar-line);
-      border-bottom: 1.5px solid var(--calendar-line);
+      border-top: 1.5px solid var(--brown);
+      border-bottom: 1.5px solid var(--brown);
       background: #ffffff;
       margin-top: 1.5cqw;
       opacity: 0;
@@ -485,7 +487,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      border-right: 1.5px solid var(--calendar-line);
+      border-right: 1.5px solid var(--brown);
       opacity: 0;
       transform: translateY(8px);
       transition:
@@ -510,21 +512,21 @@
       width: 100%;
       text-align: center;
       padding: 2.2cqw 0.5cqw;
-      border-bottom: 1.5px solid var(--calendar-line);
+      border-bottom: 1.5px solid var(--brown);
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
       font-size: clamp(0.62rem, 2.5cqw, 0.82rem);
       letter-spacing: 0.04em;
-      color: var(--calendar-text);
+      color: var(--brown);
     }
 
     .cal-day {
       padding: 5.5cqw 0 6.5cqw;
       font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
+      font-weight: 500;
       font-size: clamp(1.8rem, 8.4cqw, 2.7rem);
       line-height: 1;
-      color: #6a625a;
+      color: var(--brown);
       transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -554,7 +556,7 @@
 
     .cal-heart-path {
       fill: none;
-      stroke: #7c4b27;
+      stroke: var(--brown);
       stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -587,7 +589,7 @@
       font-size: clamp(1.25rem, 5.8cqw, 1.85rem);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cappuccino-dark);
+      color: var(--brown);
       line-height: 1.15;
       margin-bottom: 2.2cqw;
     }
@@ -597,7 +599,7 @@
       width: calc(100% + 8cqw);
       margin-inline: -4cqw;
       overflow: hidden;
-      background-color: #b99e83;
+      background-color: var(--brown);
       isolation: isolate;
     }
 
@@ -616,9 +618,9 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(79, 51, 30, 0.62) 0%,
-        rgba(79, 51, 30, 0.30) 45%,
-        rgba(79, 51, 30, 0.14) 100%
+        rgba(124, 75, 39, 0.65) 0%,
+        rgba(124, 75, 39, 0.32) 45%,
+        rgba(124, 75, 39, 0.14) 100%
       );
       z-index: 1;
       pointer-events: none;
@@ -647,7 +649,7 @@
       z-index: 2;
       color: var(--cream-text);
       font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
+      font-weight: 500;
       font-size: clamp(0.82rem, 3.3cqw, 1.08rem);
       line-height: 1.48;
       text-shadow: 0 1px 8px rgba(55, 32, 12, 0.72);
@@ -666,7 +668,7 @@
       justify-content: center;
       min-width: 58%;
       padding: 3.4cqw 6cqw;
-      background-color: var(--cappuccino-btn);
+      background-color: var(--brown);
       color: #ffffff;
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
@@ -674,15 +676,15 @@
       letter-spacing: 0.03em;
       text-decoration: none;
       border-radius: 1.6cqw;
-      box-shadow: 0 6px 18px rgba(79, 51, 30, 0.34);
+      box-shadow: 0 6px 18px rgba(124, 75, 39, 0.34);
       transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
       white-space: nowrap;
     }
 
     .map-btn:hover {
-      background-color: var(--cappuccino-btn-hover);
+      background-color: var(--brown-hover);
       transform: translateX(-50%) translateY(-2px);
-      box-shadow: 0 8px 22px rgba(79, 51, 30, 0.4);
+      box-shadow: 0 8px 22px rgba(124, 75, 39, 0.4);
     }
 
     .map-btn:active {
@@ -704,7 +706,7 @@
       font-size: clamp(1.25rem, 5.8cqw, 1.85rem);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cappuccino-dark);
+      color: var(--brown);
       margin-bottom: 7cqw;
       opacity: 0;
       transform: translateY(-10px);
@@ -740,10 +742,10 @@
       width: 1.5px;
       background: linear-gradient(
         180deg,
-        rgba(179, 143, 107, 0.25) 0%,
-        rgba(124, 75, 39, 0.85) 15%,
-        rgba(124, 75, 39, 0.85) 85%,
-        rgba(179, 143, 107, 0.25) 100%
+        rgba(124, 75, 39, 0.25) 0%,
+        rgba(124, 75, 39, 0.9) 15%,
+        rgba(124, 75, 39, 0.9) 85%,
+        rgba(124, 75, 39, 0.25) 100%
       );
       transform: translateX(-50%) scaleY(0);
       transform-origin: top center;
@@ -771,7 +773,7 @@
       min-width: 8px;
       min-height: 8px;
       border-radius: 50%;
-      background-color: var(--cappuccino-dark);
+      background-color: var(--brown);
       box-shadow: 0 0 0 3px rgba(124, 75, 39, 0.18);
       transform: translate(-50%, -50%) scale(0);
       transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -825,9 +827,9 @@
 
     .timeline-time {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
+      font-weight: 600;
       font-size: clamp(1.08rem, 4.5cqw, 1.4rem);
-      color: var(--cappuccino-gold);
+      color: var(--brown);
       line-height: 1.1;
       margin-bottom: 0.8cqw;
       letter-spacing: 0.02em;
@@ -837,7 +839,7 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
       font-size: clamp(0.92rem, 3.7cqw, 1.15rem);
-      color: var(--cappuccino-dark);
+      color: var(--brown);
       text-transform: uppercase;
       letter-spacing: 0.03em;
       line-height: 1.25;
@@ -849,24 +851,73 @@
       font-weight: 400;
       font-size: clamp(0.72rem, 2.85cqw, 0.9rem);
       line-height: 1.45;
-      color: #6d533f;
+      color: var(--brown);
     }
 
-    /* ================= ПОЖЕЛАНИЯ ================= */
+    /* ================= ПОЖЕЛАНИЯ (ФОТО ВНУТРИ КОРИЧНЕВОГО БЛОКА) ================= */
     .wishes-block {
       position: relative;
-      padding-top: 17cqw;
     }
 
+    .wishes-card {
+      width: 100%;
+      background-color: var(--brown);
+      color: var(--cream-text);
+      padding: 8.5cqw 5cqw 9.5cqw;
+      text-align: center;
+    }
+
+    .wishes-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.35rem, 6.4cqw, 2.05rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.16;
+      color: #ffffff;
+      margin-bottom: 3.2cqw;
+      opacity: 0;
+      transform: translateY(16px);
+      filter: blur(3px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+        filter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .wishes-block.is-visible .wishes-title {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .wishes-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: clamp(0.82rem, 3.25cqw, 1rem);
+      line-height: 1.55;
+      color: #fffaf3;
+      max-width: 90%;
+      margin: 0 auto;
+      text-wrap: balance;
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    .wishes-block.is-visible .wishes-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Контейнер фото внутри коричневого блока, сохраняем наклонное расположение 7 и 9 */
     .wishes-photos {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 72cqw;
-      height: 30cqw;
-      z-index: 3;
-      pointer-events: none;
+      position: relative;
+      width: 68cqw;
+      height: 35cqw;
+      margin: 6.5cqw auto 0;
     }
 
     .wish-photo {
@@ -895,14 +946,14 @@
     }
 
     .wish-photo.photo-left {
-      left: 6.5cqw;
+      left: 4.5cqw;
       top: 4cqw;
       z-index: 2;
       transform: translateY(-24px) scale(0.85) rotate(-16deg);
     }
 
     .wish-photo.photo-right {
-      right: 6.5cqw;
+      right: 4.5cqw;
       top: 1.2cqw;
       z-index: 3;
       transform: translateY(-26px) scale(0.85) rotate(14deg);
@@ -911,13 +962,13 @@
     .wishes-block.is-visible .wish-photo.photo-left {
       opacity: 1;
       transform: translateY(0) scale(1) rotate(-10deg);
-      transition-delay: 0.18s;
+      transition-delay: 0.5s;
     }
 
     .wishes-block.is-visible .wish-photo.photo-right {
       opacity: 1;
       transform: translateY(0) scale(1) rotate(11deg);
-      transition-delay: 0.36s;
+      transition-delay: 0.68s;
     }
 
     .wishes-block.is-visible .wish-photo.photo-left:hover {
@@ -930,59 +981,6 @@
       z-index: 5;
       transform: translateY(-4px) scale(1.04) rotate(9deg);
       transition-delay: 0s;
-    }
-
-    .wishes-card {
-      width: 100%;
-      background-color: var(--wishes-bg);
-      color: var(--cream-text);
-      padding: 14.5cqw 5cqw 9.5cqw;
-      text-align: center;
-    }
-
-    .wishes-title {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: clamp(1.35rem, 6.4cqw, 2.05rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      line-height: 1.16;
-      color: #fffaf3;
-      margin-bottom: 3.2cqw;
-      opacity: 0;
-      transform: translateY(16px);
-      filter: blur(3px);
-      transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
-        filter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
-    }
-
-    .wishes-block.is-visible .wishes-title {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
-
-    .wishes-text {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
-      font-size: clamp(0.82rem, 3.25cqw, 1rem);
-      line-height: 1.55;
-      color: #f4e6d6;
-      max-width: 90%;
-      margin: 0 auto;
-      text-wrap: balance;
-      opacity: 0;
-      transform: translateY(14px);
-      transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
-    }
-
-    .wishes-block.is-visible .wishes-text {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     /* ================= ДРЕСС-КОД ================= */
@@ -1006,9 +1004,9 @@
 
     .dress-hint {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
+      font-weight: 600;
       font-size: clamp(0.62rem, 2.25cqw, 0.78rem);
-      color: #6f4e37;
+      color: var(--brown);
       letter-spacing: 0.01em;
       margin-bottom: 4.5cqw;
       opacity: 0;
@@ -1029,7 +1027,7 @@
       font-size: clamp(1.1rem, 4.9cqw, 1.55rem);
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--cappuccino-dark);
+      color: var(--brown);
       line-height: 1.12;
       margin-bottom: 3.2cqw;
       text-align: center;
@@ -1053,7 +1051,7 @@
       font-weight: 400;
       font-size: clamp(0.72rem, 2.9cqw, 0.92rem);
       line-height: 1.52;
-      color: #5a4230;
+      color: var(--brown);
       text-align: center;
       margin-bottom: 5cqw;
       opacity: 0;
@@ -1175,28 +1173,25 @@
       transform: scale(1.3);
     }
 
-    /* ================= АНКЕТА ГОСТЯ ================= */
+    /* ================= АНКЕТА ГОСТЯ (ЕДИНЫЙ ЗАГОЛОВОК, ЧИСТО БЕЛЫЙ ФОН, РАДИОКНОПКИ В СТОЛБИК) ================= */
     .rsvp-block {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 2cqw 0 1cqw;
-    }
-
-    .rsvp-header {
-      text-align: center;
-      margin-bottom: 3.2cqw;
+      background-color: #ffffff;
     }
 
     .rsvp-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
-      font-size: clamp(1.4rem, 6.4cqw, 2.05rem);
-      letter-spacing: 0.1em;
+      font-size: clamp(1.25rem, 5.8cqw, 1.85rem);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cappuccino-dark);
-      line-height: 1.1;
+      color: var(--brown);
+      line-height: 1.15;
+      margin-bottom: 3cqw;
       opacity: 0;
       transform: translateY(-10px);
       filter: blur(3px);
@@ -1212,48 +1207,20 @@
       filter: blur(0);
     }
 
-    .rsvp-subtitle {
-      display: inline-flex;
-      align-items: center;
-      gap: 2cqw;
-      margin-top: 0.8cqw;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
-      font-size: clamp(0.85rem, 3.6cqw, 1.15rem);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--cappuccino-gold);
-      opacity: 0;
-      transition: opacity 0.95s ease 0.25s;
-    }
-
-    .rsvp-block.is-visible .rsvp-subtitle {
-      opacity: 1;
-    }
-
-    .rsvp-subtitle::before,
-    .rsvp-subtitle::after {
-      content: "";
-      width: 5cqw;
-      height: 1px;
-      background-color: var(--cappuccino-gold);
-      opacity: 0.7;
-    }
-
     .rsvp-intro {
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
       font-size: clamp(0.82rem, 3.35cqw, 1rem);
       line-height: 1.55;
-      color: #6b513d;
+      color: var(--brown);
       max-width: 92%;
-      margin: 0 auto 2cqw;
+      margin: 0 auto 3cqw;
       text-wrap: balance;
       opacity: 0;
       transform: translateY(14px);
       transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
     }
 
     .rsvp-block.is-visible .rsvp-intro {
@@ -1267,18 +1234,15 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 6.5cqw;
+      gap: 6cqw;
       text-align: left;
-      padding: 6.5cqw 5.5cqw;
-      background-color: #fcfaf6;
-      border: 1px solid #eadfd2;
-      border-radius: 3.5cqw;
-      box-shadow: 0 10px 28px rgba(79, 51, 30, 0.06);
+      padding: 4cqw 0;
+      background-color: #ffffff;
       opacity: 0;
       transform: translateY(18px);
       transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
     }
 
     .rsvp-block.is-visible .rsvp-form {
@@ -1291,13 +1255,13 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
       font-size: clamp(0.8rem, 3.2cqw, 0.96rem);
-      color: var(--cappuccino-dark);
-      margin-bottom: 2.4cqw;
+      color: var(--brown);
+      margin-bottom: 2.2cqw;
       letter-spacing: 0.01em;
     }
 
     .rsvp-label .req {
-      color: var(--wishes-bg);
+      color: var(--brown);
       margin-left: 0.3cqw;
     }
 
@@ -1306,12 +1270,12 @@
       padding: 3.4cqw 3.8cqw;
       font-family: 'Montserrat', sans-serif;
       font-size: clamp(0.86rem, 3.4cqw, 1rem);
-      color: var(--cappuccino-dark);
-      background-color: var(--input-bg);
+      color: var(--brown);
+      background-color: #ffffff;
       border: 1.5px solid var(--input-border);
       border-radius: 2.4cqw;
       outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .rsvp-input::placeholder {
@@ -1319,67 +1283,73 @@
     }
 
     .rsvp-input:focus {
-      background-color: #ffffff;
-      border-color: var(--cappuccino-btn);
-      box-shadow: 0 0 0 4px rgba(124, 75, 39, 0.12);
+      border-color: var(--brown);
+      box-shadow: 0 0 0 3px rgba(124, 75, 39, 0.12);
     }
 
-    /* Выбор Да / Нет с сердечком и крестиком */
-    .attendance-options {
-      display: flex;
-      justify-content: center;
-      gap: 11cqw;
-      padding: 2cqw 0 1cqw;
-    }
-
-    .attendance-option {
+    /* Радиокнопки в один столбик: Да / Нет / Ещё не знаю */
+    .attendance-radios {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
+      gap: 2.8cqw;
+      margin-top: 0.5cqw;
+    }
+
+    .radio-option {
+      display: inline-flex;
       align-items: center;
-      gap: 2cqw;
-      background: none;
-      border: none;
+      gap: 2.8cqw;
       cursor: pointer;
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.82rem, 3.2cqw, 0.96rem);
-      font-weight: 500;
-      color: var(--calendar-text);
-      transition: color 0.25s ease, transform 0.25s ease;
+      font-weight: 400;
+      font-size: clamp(0.84rem, 3.3cqw, 1rem);
+      color: var(--brown);
+      transition: color 0.2s ease;
     }
 
-    .attendance-icon {
-      width: 17cqw;
-      height: 17cqw;
-      display: flex;
+    .radio-option input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .radio-circle {
+      width: 5cqw;
+      height: 5cqw;
+      min-width: 20px;
+      min-height: 20px;
+      border-radius: 50%;
+      border: 1.8px solid var(--brown);
+      background-color: #ffffff;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #d8cdc2;
-      transition: color 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .attendance-icon svg {
-      width: 100%;
-      height: 100%;
-      fill: currentColor;
-      display: block;
+    .radio-circle::after {
+      content: "";
+      width: 2.6cqw;
+      height: 2.6cqw;
+      min-width: 10px;
+      min-height: 10px;
+      border-radius: 50%;
+      background-color: var(--brown);
+      transform: scale(0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .attendance-option:hover .attendance-icon {
-      color: #c2b09f;
+    .radio-option input:checked + .radio-circle::after {
+      transform: scale(1);
+    }
+
+    .radio-option:hover .radio-circle {
       transform: scale(1.06);
     }
 
-    .attendance-option.selected {
-      color: var(--cappuccino-btn);
-    }
-
-    .attendance-option.selected .attendance-icon {
-      color: var(--cappuccino-btn);
-      transform: scale(1.1);
-      filter: drop-shadow(0 4px 10px rgba(124, 75, 39, 0.25));
-    }
-
-    /* Чекбоксы напитков */
     .drinks-list {
       display: flex;
       flex-direction: column;
@@ -1395,12 +1365,12 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
       font-size: clamp(0.82rem, 3.25cqw, 0.98rem);
-      color: #5a4230;
+      color: var(--brown);
       transition: color 0.2s ease;
     }
 
     .drink-item:hover {
-      color: var(--cappuccino-btn);
+      color: var(--brown-hover);
     }
 
     .drink-item input {
@@ -1421,7 +1391,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
       flex-shrink: 0;
     }
 
@@ -1439,36 +1409,35 @@
     }
 
     .drink-item input:checked + .custom-checkbox {
-      background-color: var(--cappuccino-btn);
-      border-color: var(--cappuccino-btn);
+      background-color: var(--brown);
+      border-color: var(--brown);
     }
 
     .drink-item input:checked + .custom-checkbox svg {
       stroke-dashoffset: 0;
     }
 
-    /* Кнопка Отправить */
     .rsvp-submit {
       width: 100%;
       margin-top: 1.5cqw;
       padding: 3.8cqw 6cqw;
       border: none;
       border-radius: 2.4cqw;
-      background-color: var(--cappuccino-btn);
+      background-color: var(--brown);
       color: #ffffff;
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
       font-size: clamp(0.92rem, 3.6cqw, 1.08rem);
       letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(79, 51, 30, 0.28);
+      box-shadow: 0 6px 18px rgba(124, 75, 39, 0.28);
       transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
     }
 
     .rsvp-submit:hover {
-      background-color: var(--cappuccino-btn-hover);
+      background-color: var(--brown-hover);
       transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(79, 51, 30, 0.36);
+      box-shadow: 0 8px 22px rgba(124, 75, 39, 0.36);
     }
 
     .rsvp-submit:active {
@@ -1476,8 +1445,9 @@
     }
 
     .rsvp-error {
-      color: #a63a22;
+      color: var(--brown);
       font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
       font-size: clamp(0.75rem, 2.9cqw, 0.88rem);
       margin-top: -2cqw;
       display: none;
@@ -1491,10 +1461,11 @@
       display: none;
       padding: 4.5cqw 4cqw;
       border-radius: 2.4cqw;
-      background-color: #f3e8dc;
-      border: 1px solid #dcc6b0;
-      color: var(--cappuccino-dark);
+      background-color: #f6eee5;
+      border: 1px solid #d8bea6;
+      color: var(--brown);
       font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
       font-size: clamp(0.85rem, 3.3cqw, 1rem);
       line-height: 1.5;
       text-align: center;
@@ -1506,34 +1477,28 @@
     }
 
     @keyframes successPop {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ================= КОНТАКТЫ ================= */
+    /* ================= КОНТАКТЫ (ЧИСТО БЕЛЫЙ ФОН) ================= */
     .contacts-block {
       width: 100%;
-      padding: 10cqw 5cqw 6cqw;
+      padding: 8cqw 5cqw 6cqw;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      background-color: #fbf8f3;
+      background-color: #ffffff;
     }
 
     .contacts-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
-      font-size: clamp(1.35rem, 6.2cqw, 2rem);
+      font-size: clamp(1.25rem, 5.8cqw, 1.85rem);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cappuccino-dark);
+      color: var(--brown);
       line-height: 1.15;
       margin-bottom: 2.8cqw;
       opacity: 0;
@@ -1556,7 +1521,7 @@
       font-weight: 400;
       font-size: clamp(0.82rem, 3.35cqw, 1rem);
       line-height: 1.55;
-      color: #6b513d;
+      color: var(--brown);
       max-width: 88%;
       margin: 0 auto 6.5cqw;
       text-wrap: balance;
@@ -1596,18 +1561,18 @@
       justify-content: center;
       height: 15cqw;
       min-height: 54px;
-      background-color: var(--wishes-bg);
+      background-color: var(--brown);
       color: #ffffff;
       border-radius: 1.6cqw;
       text-decoration: none;
-      box-shadow: 0 6px 18px rgba(79, 51, 30, 0.24);
+      box-shadow: 0 6px 18px rgba(124, 75, 39, 0.24);
       transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .contact-btn:hover {
-      background-color: var(--cappuccino-btn);
+      background-color: var(--brown-hover);
       transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(79, 51, 30, 0.34);
+      box-shadow: 0 8px 22px rgba(124, 75, 39, 0.34);
     }
 
     .contact-btn:active {
@@ -1861,37 +1826,37 @@
         </div>
       </article>
 
-      <!-- ПОЖЕЛАНИЯ -->
+      <!-- ПОЖЕЛАНИЯ (ФОТО ВНУТРИ КОРИЧНЕВОГО БЛОКА) -->
       <article class="wishes-block reveal" id="wishesBlock">
-        <div class="wishes-photos">
-          <div class="wish-photo photo-left">
-            <img
-              src="Изображение 7.jpeg"
-              data-fallback="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=85"
-              alt="Фото пары 1"
-              loading="lazy"
-            />
-          </div>
-          <div class="wish-photo photo-right">
-            <img
-              src="Изображение 9.jpeg"
-              data-fallback="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=85"
-              alt="Фото пары 2"
-              loading="lazy"
-            />
-          </div>
-        </div>
-
         <div class="wishes-card">
           <h2 class="wishes-title">Пожелания</h2>
           <p class="wishes-text">
             Пожалуйста, не ломайте голову над подарком, мы будем очень рады
             вашему приятному вкладу в наше свадебное путешествие.
           </p>
+
+          <div class="wishes-photos">
+            <div class="wish-photo photo-left">
+              <img
+                src="Изображение 7.jpeg"
+                data-fallback="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=85"
+                alt="Фото пары 1"
+                loading="lazy"
+              />
+            </div>
+            <div class="wish-photo photo-right">
+              <img
+                src="Изображение 9.jpeg"
+                data-fallback="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=85"
+                alt="Фото пары 2"
+                loading="lazy"
+              />
+            </div>
+          </div>
         </div>
       </article>
 
-      <!-- ДРЕСС-КОД -->
+      <!-- ДРЕСС-КОД (БЕЗ ПЕРВОГО ФОТО 8) -->
       <article class="dresscode-block reveal" id="dressBlock">
         <div class="dress-left">
           <span class="dress-hint">Листайте примеры образов →</span>
@@ -1915,9 +1880,6 @@
         <div class="dress-gallery-wrap">
           <div class="dress-gallery" id="dressGallery">
             <div class="dress-slide">
-              <img src="Изображение 8.jpeg" data-fallback="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Пример образа 1" loading="lazy" />
-            </div>
-            <div class="dress-slide">
               <img src="Изображение 6.jpeg" data-fallback="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=85" alt="Пример образа 2" loading="lazy" />
             </div>
             <div class="dress-slide">
@@ -1935,12 +1897,9 @@
         </div>
       </article>
 
-      <!-- АНКЕТА ГОСТЯ -->
+      <!-- АНКЕТА ГОСТЯ (ЕДИНЫЙ ЗАГОЛОВОК, РАДИОКНОПКИ В СТОЛБИК) -->
       <article class="rsvp-block reveal" id="rsvpBlock">
-        <div class="rsvp-header">
-          <h2 class="rsvp-title">Анкета</h2>
-          <div class="rsvp-subtitle">гостя</div>
-        </div>
+        <h2 class="rsvp-title">Анкета гостя</h2>
         <p class="rsvp-intro">
           Мы очень стараемся сделать праздник незабываемым, поэтому будем рады,
           если вы подтвердите свое присутствие до 15 мая.
@@ -1962,26 +1921,25 @@
 
           <div class="rsvp-field">
             <span class="rsvp-label">Придете ли вы на торжество <span class="req">*</span></span>
-            <div class="attendance-options" role="radiogroup" aria-label="Придете ли вы на торжество">
-              <button type="button" class="attendance-option" data-value="yes" aria-pressed="false">
-                <span class="attendance-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                  </svg>
-                </span>
+            <div class="attendance-radios" role="radiogroup" aria-label="Придете ли вы на торжество">
+              <label class="radio-option">
+                <input type="radio" name="attendance" value="yes" />
+                <span class="radio-circle" aria-hidden="true"></span>
                 <span>Да</span>
-              </button>
+              </label>
 
-              <button type="button" class="attendance-option" data-value="no" aria-pressed="false">
-                <span class="attendance-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4z"/>
-                  </svg>
-                </span>
+              <label class="radio-option">
+                <input type="radio" name="attendance" value="no" />
+                <span class="radio-circle" aria-hidden="true"></span>
                 <span>Нет</span>
-              </button>
+              </label>
+
+              <label class="radio-option">
+                <input type="radio" name="attendance" value="maybe" />
+                <span class="radio-circle" aria-hidden="true"></span>
+                <span>Ещё не знаю</span>
+              </label>
             </div>
-            <input type="hidden" id="attendanceValue" name="attendance" value="" />
           </div>
 
           <div class="rsvp-field">
@@ -2040,7 +1998,7 @@
           </div>
 
           <div class="rsvp-error" id="rsvpError">
-            Пожалуйста, укажите ваше имя и выберите, сможете ли вы прийти.
+            Пожалуйста, укажите ваше имя и выберите вариант ответа.
           </div>
 
           <button type="submit" class="rsvp-submit">Отправить</button>
@@ -2051,7 +2009,7 @@
         </form>
       </article>
 
-      <!-- КОНТАКТЫ (ПОСЛЕДНИЙ БЛОК) -->
+      <!-- КОНТАКТЫ (ПОСЛЕДНИЙ БЛОК, ЧИСТО БЕЛЫЙ ФОН) -->
       <article class="contacts-block reveal" id="contactsBlock">
         <h2 class="contacts-title">Контакты</h2>
         <p class="contacts-text">
@@ -2156,33 +2114,18 @@
       }
 
       /* ====== АНКЕТА ГОСТЯ ====== */
-      const attendanceButtons = document.querySelectorAll('.attendance-option');
-      const attendanceValue = document.getElementById('attendanceValue');
       const rsvpForm = document.getElementById('rsvpForm');
       const guestNameInput = document.getElementById('guestName');
       const rsvpError = document.getElementById('rsvpError');
       const rsvpSuccess = document.getElementById('rsvpSuccess');
 
-      attendanceButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          attendanceButtons.forEach((b) => {
-            b.classList.remove('selected');
-            b.setAttribute('aria-pressed', 'false');
-          });
-          btn.classList.add('selected');
-          btn.setAttribute('aria-pressed', 'true');
-          attendanceValue.value = btn.getAttribute('data-value');
-          rsvpError.classList.remove('visible');
-        });
-      });
-
       if (rsvpForm) {
         rsvpForm.addEventListener('submit', (e) => {
           e.preventDefault();
           const nameVal = guestNameInput.value.trim();
-          const attendVal = attendanceValue.value;
+          const attendEl = rsvpForm.querySelector('input[name="attendance"]:checked');
 
-          if (!nameVal || !attendVal) {
+          if (!nameVal || !attendEl) {
             rsvpError.classList.add('visible');
             if (!nameVal) {
               guestNameInput.focus();
@@ -2193,11 +2136,16 @@
           rsvpError.classList.remove('visible');
           rsvpSuccess.classList.add('visible');
 
-          // Мягко скрываем форму после показа благодарности
           const submitBtn = rsvpForm.querySelector('.rsvp-submit');
           if (submitBtn) {
             submitBtn.style.display = 'none';
           }
+        });
+
+        rsvpForm.querySelectorAll('input[name="attendance"]').forEach((radio) => {
+          radio.addEventListener('change', () => {
+            rsvpError.classList.remove('visible');
+          });
         });
       }
 
