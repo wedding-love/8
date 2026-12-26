@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Свадебное приглашение — Дмитрий & Диана</title>
+  <!-- Шрифты -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-sky-top: #87b6d9;
+      --bg-sky-bottom: #f3d6b3;
+      --ticket-light: #d6ebfa;
+      --ticket-blue: #4f81a8;
+      --ticket-blue-dark: #3b678a;
+      --ticket-white: #ffffff;
+      --text-dark: #2c4a63;
+      --accent-blue: #3f6fa0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #7ba7cc 0%, #c9dceb 35%, #f5dcc0 75%, #e6c39c 100%);
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Фоновые облака (имитация референса 2) */
+    .sky-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      filter: blur(20px);
+      animation: floatClouds 18s ease-in-out infinite alternate;
+    }
+
+    .cloud-1 { width: 450px; height: 220px; bottom: 10%; left: -10%; }
+    .cloud-2 { width: 550px; height: 260px; bottom: 2%; right: -10%; animation-delay: -5s; }
+    .cloud-3 { width: 350px; height: 180px; top: 15%; right: 10%; opacity: 0.5; animation-delay: -9s; }
+
+    @keyframes floatClouds {
+      0% { transform: translateX(0) translateY(0); }
+      100% { transform: translateX(40px) translateY(-15px); }
+    }
+
+    /* Главный контейнер первого экрана */
+    .hero {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1180px;
+      padding: 30px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1200px;
+    }
+
+    /* Шапка над билетом */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 24px;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(44, 74, 99, 0.35);
+    }
+
+    .airline-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 12px;
+      opacity: 0.95;
+    }
+
+    .hero-title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 400;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .hero-subtitle {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(32px, 4.5vw, 48px);
+      line-height: 1.1;
+      color: #fff;
+      margin-top: -4px;
+      text-shadow: 0 3px 12px rgba(30, 55, 80, 0.45);
+    }
+
+    /* ================= БИЛЕТ (ГЛАВНЫЙ БЛОК) ================= */
+    .ticket-wrapper {
+      width: 100%;
+      max-width: 1020px;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+
+    .boarding-pass {
+      position: relative;
+      width: 100%;
+      background: var(--ticket-light);
+      border-radius: 22px;
+      box-shadow:
+        0 25px 50px rgba(25, 48, 72, 0.28),
+        0 4px 12px rgba(25, 48, 72, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      display: grid;
+      grid-template-columns: 1fr 255px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* ЛЕВАЯ ЧАСТЬ БИЛЕТА */
+    .ticket-main {
+      position: relative;
+      padding: 22px 26px 20px;
+      min-height: 370px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Верхняя строка: иконка + BOARDING PASS */
+    .main-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 4;
+      margin-bottom: 10px;
+    }
+
+    .plane-badge {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--ticket-blue);
+      border: 3px solid var(--ticket-light);
+      box-shadow: 0 0 0 2px var(--ticket-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .plane-badge svg {
+      width: 42px;
+      height: 42px;
+      fill: #fff;
+      transform: rotate(45deg);
+    }
+
+    .pass-title-group {
+      text-align: right;
+      margin-right: 140px; /* отступ под штрих-код */
+    }
+
+    .pass-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(20px, 2.4vw, 28px);
+      letter-spacing: 1px;
+      color: var(--ticket-blue);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .pass-couple {
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      letter-spacing: 2.5px;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Тёмно-синяя фигурная плашка на фоне (как в референсе 1) */
+    .blue-backdrop {
+      position: absolute;
+      left: 0;
+      top: 46px;
+      bottom: 0;
+      width: 34%;
+      background: var(--ticket-blue);
+      z-index: 1;
+    }
+
+    .blue-backdrop::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -60px;
+      width: 120px;
+      height: 100%;
+      background: var(--ticket-blue);
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+    }
+
+    /* Центральная часть: поля слева, глобус в центре, штрих-код справа */
+    .main-body {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 245px 1fr 105px;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      margin-top: 6px;
+    }
+
+    /* Поля ввода/данных */
+    .fields-column {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      background: rgba(214, 235, 250, 0.92);
+      border-bottom: 2.5px solid var(--ticket-blue);
+      padding: 3px 8px 4px;
+      border-radius: 3px 3px 0 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+
+    .field-row.pair {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ticket-blue);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .field-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Глобус с самолётом */
+    .globe-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .globe-svg {
+      width: 100%;
+      max-width: 235px;
+      height: auto;
+      filter: drop-shadow(0 6px 12px rgba(28, 58, 88, 0.25));
+      animation: pulseGlobe 6s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlobe {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.015); }
+    }
+
+    /* Штрих-код */
+    .barcode-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 8px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(79, 129, 168, 0.25);
+    }
+
+    .barcode {
+      width: 72px;
+      height: 178px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        #1b2b3a 0px, #1b2b3a 2px,
+        transparent 2px, transparent 4px,
+        #1b2b3a 4px, #1b2b3a 5px,
+        transparent 5px, transparent 8px,
+        #1b2b3a 8px, #1b2b3a 11px,
+        transparent 11px, transparent 13px,
+        #1b2b3a 13px, #1b2b3a 14px,
+        transparent 14px, transparent 17px
+      );
+      border-left: 1px solid rgba(0,0,0,0.1);
+      border-right: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .barcode-number {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      color: var(--ticket-blue);
+      margin-top: 4px;
+      writing-mode: vertical-rl;
+      display: none;
+    }
+
+    /* ПРАВАЯ ЧАСТЬ (КОРЕШОК) */
+    .ticket-stub {
+      position: relative;
+      background: #cbe3f7;
+      padding: 24px 22px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 2.5px dashed #4f81a8;
+    }
+
+    /* Круглые вырезы по краям пунктира */
+    .ticket-stub::before,
+    .ticket-stub::after {
+      content: '';
+      position: absolute;
+      left: -13px;
+      width: 24px;
+      height: 24px;
+      background: #7da8cc; /* под цвет неба/фона, либо сделаем прозрачный вырез */
+      border-radius: 50%;
+      border: 2px solid rgba(79, 129, 168, 0.35);
+      z-index: 5;
+    }
+
+    .ticket-stub::before { top: -14px; }
+    .ticket-stub::after { bottom: -14px; }
+
+    .stub-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .stub-row {
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 5px 10px;
+      box-shadow: 0 1px 3px rgba(44, 74, 99, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stub-row.two-col {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stub-row .field-label {
+      color: var(--ticket-blue);
+      font-size: 10px;
+    }
+
+    .stub-row .field-value {
+      color: var(--text-dark);
+      font-size: 13px;
+    }
+
+    .stub-footer {
+      text-align: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(79, 129, 168, 0.25);
+    }
+
+    .stub-footer-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--ticket-blue);
+      text-transform: uppercase;
+    }
+
+    .stub-heart {
+      color: var(--ticket-blue);
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    /* ================= КНОПКА И НИЖНИЙ БЛОК ================= */
+    .cta-wrapper {
+      margin-top: 32px;
+      text-align: center;
+      z-index: 3;
+    }
+
+    .btn-open {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--accent-blue);
+      border: 2px dashed rgba(255, 255, 255, 0.65);
+      padding: 16px 36px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(34, 66, 98, 0.35);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .btn-open:hover {
+      background: #2f5a87;
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(34, 66, 98, 0.45);
+    }
+
+    .btn-open:active {
+      transform: translateY(-1px);
+    }
+
+    /* Скрытый блок, который открывается по кнопке */
+    .invitation-details {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease, margin 0.5s ease;
+      width: 100%;
+      max-width: 820px;
+      margin-top: 0;
+      z-index: 3;
+    }
+
+    .invitation-details.open {
+      max-height: 650px;
+      opacity: 1;
+      margin-top: 30px;
+    }
+
+    .details-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 18px 40px rgba(30, 55, 80, 0.2);
+      border: 1px solid #fff;
+      text-align: center;
+    }
+
+    .details-card h2 {
+      font-family: 'Caveat', cursive;
+      font-size: 38px;
+      color: var(--ticket-blue);
+      margin-bottom: 10px;
+    }
+
+    .details-card p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-dark);
+      max-width: 600px;
+      margin: 0 auto 18px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .detail-box {
+      background: var(--ticket-light);
+      padding: 14px;
+      border-radius: 12px;
+      border-bottom: 3px solid var(--ticket-blue);
+    }
+
+    .detail-box strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--ticket-blue);
+      margin-bottom: 4px;
+    }
+
+    .detail-box span {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* ================= АДАПТИВНОСТЬ ================= */
+    @media (max-width: 900px) {
+      .boarding-pass {
+        grid-template-columns: 1fr;
+        max-width: 540px;
+        margin: 0 auto;
+      }
+
+      .ticket-main {
+        min-height: auto;
+        padding: 20px 18px 24px;
+      }
+
+      .plane-badge {
+        width: 60px;
+        height: 60px;
+      }
+
+      .plane-badge svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .pass-title-group {
+        margin-right: 0;
+      }
+
+      .blue-backdrop {
+        width: 100%;
+        height: 120px;
+        top: 0;
+        bottom: auto;
+        clip-path: none;
+      }
+
+      .blue-backdrop::after {
+        display: none;
+      }
+
+      .main-body {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 16px;
+      }
+
+      .fields-column {
+        order: 2;
+      }
+
+      .globe-container {
+        order: 1;
+        max-width: 210px;
+        margin: 0 auto;
+      }
+
+      .barcode-box {
+        order: 3;
+        flex-direction: row;
+        gap: 12px;
+        padding: 10px;
+      }
+
+      .barcode {
+        width: 100%;
+        height: 48px;
+        background-image: repeating-linear-gradient(
+          to right,
+          #1b2b3a 0px, #1b2b3a 2px,
+          transparent 2px, transparent 4px,
+          #1b2b3a 4px, #1b2b3a 5px,
+          transparent 5px, transparent 8px,
+          #1b2b3a 8px, #1b2b3a 11px,
+          transparent 11px, transparent 13px
+        );
+      }
+
+      .ticket-stub {
+        border-left: none;
+        border-top: 2.5px dashed #4f81a8;
+        padding: 20px 18px;
+      }
+
+      .ticket-stub::before,
+      .ticket-stub::after {
+        top: -13px;
+        bottom: auto;
+      }
+
+      .ticket-stub::before { left: -14px; }
+      .ticket-stub::after { left: auto; right: -14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Фоновые облака -->
+  <div class="sky-background">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- ПЕРВЫЙ БЛОК / HERO -->
+  <main class="hero">
+    <header class="hero-header">
+      <div class="airline-brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+        <span>KUZNETSOVO SKY</span>
+      </div>
+      <h1 class="hero-title">ПРИГЛАШЕНИЕ</h1>
+      <div class="hero-subtitle">в страну любви</div>
+    </header>
+
+    <!-- Обёртка билета для 3D-эффекта -->
+    <div class="ticket-wrapper" id="ticketWrapper">
+      <div class="boarding-pass">
+
+        <!-- ЛЕВАЯ ОСНОВНАЯ ЧАСТЬ -->
+        <div class="ticket-main">
+          <div class="blue-backdrop"></div>
+
+          <div class="main-top">
+            <div class="plane-badge" title="Свадебный рейс">
+              <!-- Иконка самолёта в круге -->
+              <svg viewBox="0 0 24 24">
+                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+              </svg>
+            </div>
+
+            <div class="pass-title-group">
+              <div class="pass-title">BOARDING PASS</div>
+              <div class="pass-couple" id="headerCouple">ДМИТРИЙ &amp; ДИАНА</div>
+            </div>
+          </div>
+
+          <div class="main-body">
+            <!-- Левая колонка полей -->
+            <div class="fields-column">
+              <div class="field-row pair">
+                <div class="field-item">
+                  <span class="field-label">Flight:</span>
+                  <span class="field-value" id="fieldFlight">LOVE-2026</span>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">Gate:</span>
+                  <span class="field-value" id="fieldGate">ЗАГС</span>
+                </div>
+              </div>
+
+              <div class="field-row pair">
+                <div class="field-item">
+                  <span class="field-label">Date:</span>
+                  <span class="field-value" id="fieldDate">16.09.2026</span>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">Time:</span>
+                  <span class="field-value" id="fieldTime">15:00</span>
+                </div>
+              </div>
+
+              <div class="field-row pair">
+                <div class="field-item">
+                  <span class="field-label">From:</span>
+                  <span class="field-value" id="fieldFrom">ОДИНОЧЕСТВО</span>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">To:</span>
+                  <span class="field-value" id="fieldTo">СТРАНА ЛЮБВИ</span>
+                </div>
+              </div>
+
+              <div class="field-row pair">
+                <div class="field-item">
+                  <span class="field-label">Class:</span>
+                  <span class="field-value" id="fieldClass">ПЕРВЫЙ КЛАСС</span>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">Seat:</span>
+                  <span class="field-value" id="fieldSeat">РЯДОМ</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Глобус с самолётом (SVG в стиле референса 1) -->
+            <div class="globe-container">
+              <svg class="globe-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <clipPath id="globeClip">
+                    <circle cx="130" cy="130" r="112"/>
+                  </clipPath>
+                </defs>
+
+                <!-- Внешний белый контур и светлый океан -->
+                <circle cx="130" cy="130" r="116" fill="#d6ebfa" stroke="#ffffff" stroke-width="5"/>
+                <circle cx="130" cy="130" r="112" fill="#cbe3f7"/>
+
+                <!-- Континенты (стилизованные под референс) -->
+                <g clip-path="url(#globeClip)" fill="#4f81a8">
+                  <!-- Северная Америка -->
+                  <path d="M55 48 C75 38, 105 42, 112 60 C118 72, 102 85, 95 98 C88 110, 96 122, 86 130 C76 136, 66 124, 58 112 C46 96, 40 70, 55 48 Z"/>
+                  <!-- Южная Америка -->
+                  <path d="M96 140 C108 134, 122 144, 120 162 C118 180, 108 205, 98 218 C92 208, 88 185, 86 165 C85 152, 88 144, 96 140 Z"/>
+                  <!-- Европа и Африка -->
+                  <path d="M138 52 C158 44, 188 48, 198 64 C206 78, 192 92, 176 96 C184 110, 192 132, 182 158 C172 184, 154 202, 144 190 C136 178, 142 154, 136 136 C130 120, 122 112, 128 96 C132 84, 132 68, 138 52 Z"/>
+                  <!-- Азия / восток -->
+                  <path d="M178 68 C202 64, 228 78, 232 102 C235 120, 216 132, 200 124 C188 118, 182 98, 178 68 Z"/>
+                </g>
+
+                <!-- Меридианы и параллели (тонкие белые линии) -->
+                <g clip-path="url(#globeClip)" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.5">
+                  <ellipse cx="130" cy="130" rx="58" ry="112"/>
+                  <ellipse cx="130" cy="130" rx="26" ry="112"/>
+                  <line x1="130" y1="18" x2="130" y2="242"/>
+                  <line x1="18" y1="130" x2="242" y2="130"/>
+                  <path d="M 32 82 Q 130 106 228 82"/>
+                  <path d="M 32 178 Q 130 154 228 178"/>
+                </g>
+
+                <!-- Белая дуга-маршрут вокруг глобуса -->
+                <path d="M 36 198 C 20 232, 78 258, 136 246 C 185 236, 218 208, 214 178"
+                      fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+
+                <!-- Самолёт поверх глобуса -->
+                <g transform="translate(145, 118) rotate(28) scale(1.25)">
+                  <path d="M 0 -42
+                           C 6 -42, 9 -28, 9 -12
+                           L 54 14
+                           L 54 24
+                           L 9 10
+                           L 9 28
+                           L 24 39
+                           L 24 46
+                           L 0 39
+                           L -24 46
+                           L -24 39
+                           L -9 28
+                           L -9 10
+                           L -54 24
+                           L -54 14
+                           L -9 -12
+                           C -9 -28, -6 -42, 0 -42 Z"
+                        fill="#ffffff" stroke="#4f81a8" stroke-width="3" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Штрих-код -->
+            <div class="barcode-box">
+              <div class="barcode" aria-label="Штрих-код билета"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ПРАВАЯ ЧАСТЬ (КОРЕШОК) -->
+        <aside class="ticket-stub">
+          <div class="stub-fields">
+            <div class="stub-row two-col">
+              <div>
+                <div class="field-label">Flight:</div>
+                <div class="field-value" id="stubFlight">LOVE-2026</div>
+              </div>
+              <div>
+                <div class="field-label">Gate:</div>
+                <div class="field-value" id="stubGate">ЗАГС</div>
+              </div>
+            </div>
+
+            <div class="stub-row two-col">
+              <div>
+                <div class="field-label">Date:</div>
+                <div class="field-value" id="stubDate">16.09.2026</div>
+              </div>
+              <div>
+                <div class="field-label">Time:</div>
+                <div class="field-value" id="stubTime">15:00</div>
+              </div>
+            </div>
+
+            <div class="stub-row two-col">
+              <div>
+                <div class="field-label">From:</div>
+                <div class="field-value" id="stubFrom">ОДИНОЧЕСТВО</div>
+              </div>
+              <div>
+                <div class="field-label">To:</div>
+                <div class="field-value" id="stubTo">СТРАНА ЛЮБВИ</div>
+              </div>
+            </div>
+
+            <div class="stub-row two-col">
+              <div>
+                <div class="field-label">Class:</div>
+                <div class="field-value" id="stubClass">ПЕРВЫЙ КЛАСС</div>
+              </div>
+              <div>
+                <div class="field-label">Seat:</div>
+                <div class="field-value" id="stubSeat">РЯДОМ</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stub-footer">
+            <div class="stub-heart">❤</div>
+            <div class="stub-footer-text">С ЛЮБОВЬЮ ЖДЁМ ВАС</div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- Кнопка открытия приглашения -->
+    <div class="cta-wrapper">
+      <button class="btn-open" id="openInviteBtn">Открыть приглашение</button>
+    </div>
+
+    <!-- Дополнительный блок, который открывается по кнопке -->
+    <section class="invitation-details" id="invitationDetails">
+      <div class="details-card">
+        <h2>Дорогие друзья и близкие!</h2>
+        <p>
+          В этот особенный день мы отправляемся в самый счастливый рейс нашей жизни —
+          в страну любви и семейного тепла. Будем искренне рады, если вы разделите с нами
+          этот праздник!
+        </p>
+        <div class="details-grid">
+          <div class="detail-box">
+            <strong>Дата рейса</strong>
+            <span id="detailDate">16 сентября 2026</span>
+          </div>
+          <div class="detail-box">
+            <strong>Время вылета</strong>
+            <span id="detailTime">15:00</span>
+          </div>
+          <div class="detail-box">
+            <strong>Аэропорт назначения</strong>
+            <span id="detailVenue">Банкетный зал «Облака»</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================
+    // НАСТРОЙКИ ПРИГЛАШЕНИЯ (меняйте имена, дату и поля здесь)
+    // =========================================================
+    const weddingData = {
+      couple: "ДМИТРИЙ & ДИАНА",
+      flight: "LOVE-2026",
+      gate: "ЗАГС №1",
+      date: "16.09.2026",
+      dateFull: "16 сентября 2026",
+      time: "15:00",
+      from: "ОДИНОЧЕСТВО",
+      to: "СТРАНА ЛЮБВИ",
+      flightClass: "ПЕРВЫЙ КЛАСС",
+      seat: "РЯДОМ",
+      venue: "Банкетный зал «Облака»"
+    };
+
+    // Заполнение всех полей билета из объекта weddingData
+    function populateTicket(data) {
+      const map = {
+        headerCouple: data.couple,
+        fieldFlight: data.flight,
+        fieldGate: data.gate,
+        fieldDate: data.date,
+        fieldTime: data.time,
+        fieldFrom: data.from,
+        fieldTo: data.to,
+        fieldClass: data.flightClass,
+        fieldSeat: data.seat,
+
+        stubFlight: data.flight,
+        stubGate: data.gate,
+        stubDate: data.date,
+        stubTime: data.time,
+        stubFrom: data.from,
+        stubTo: data.to,
+        stubClass: data.flightClass,
+        stubSeat: data.seat,
+
+        detailDate: data.dateFull,
+        detailTime: data.time,
+        detailVenue: data.venue
+      };
+
+      Object.entries(map).forEach(([id, value]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      });
+
+      document.title = `Свадебное приглашение — ${data.couple}`;
+    }
+
+    populateTicket(weddingData);
+
+    // =========================================================
+    // 3D-ЭФФЕКТ БИЛЕТА ПРИ ДВИЖЕНИИ МЫШИ
+    // =========================================================
+    const ticketWrapper = document.getElementById('ticketWrapper');
+    const MAX_TILT = 6; // градусы наклона
+
+    document.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 900) return;
+      const rect = ticketWrapper.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      const deltaX = (e.clientX - centerX) / (window.innerWidth / 2);
+      const deltaY = (e.clientY - centerY) / (window.innerHeight / 2);
+
+      const rotateY = deltaX * MAX_TILT;
+      const rotateX = -deltaY * MAX_TILT;
+
+      ticketWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    document.addEventListener('mouseleave', () => {
+      ticketWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    // =========================================================
+    // КНОПКА "ОТКРЫТЬ ПРИГЛАШЕНИЕ"
+    // =========================================================
+    const openBtn = document.getElementById('openInviteBtn');
+    const detailsSection = document.getElementById('invitationDetails');
+
+    openBtn.addEventListener('click', () => {
+      const isOpen = detailsSection.classList.toggle('open');
+      if (isOpen) {
+        openBtn.textContent = 'Скрыть детали';
+        setTimeout(() => {
+          detailsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 200);
+      } else {
+        openBtn.textContent = 'Открыть приглашение';
+      }
+    });
+  </script>
+</body>
+</html>
