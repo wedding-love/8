@@ -15,6 +15,7 @@
       --cappuccino-btn-hover: #8f562d;
       --cappuccino-wave: #8e6a4c;
       --cappuccino-hint: #8b6546;
+      --cappuccino-gold: #b38f6b;
       --calendar-line: #b5aaa0;
       --calendar-text: #6f675f;
       --cream-text: #fffaf3;
@@ -331,7 +332,7 @@
 
     /* ================= БЛОКИ ПРИГЛАШЕНИЯ НИЖЕ ================= */
     .invite-content {
-      padding: 18cqw 4cqw 8cqw;
+      padding: 18cqw 4cqw 10cqw;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -571,7 +572,7 @@
       }
     }
 
-    /* ================= БЛОК МЕСТО ПРАЗДНИКА В СТИЛЕ САЙТА ================= */
+    /* ================= БЛОК МЕСТО ПРАЗДНИКА ================= */
     .location-block {
       width: 100%;
       display: flex;
@@ -589,7 +590,6 @@
       margin-bottom: 1.5cqw;
     }
 
-    /* Полноширинная карточка с фото и белыми рваными краями */
     .location-card {
       position: relative;
       width: calc(100% + 8cqw);
@@ -599,7 +599,6 @@
       isolation: isolate;
     }
 
-    /* Фото в тёплом капучино-тонировании */
     .location-photo {
       display: block;
       width: 100%;
@@ -609,7 +608,6 @@
       filter: sepia(0.22) saturate(0.92) contrast(0.98) brightness(0.96);
     }
 
-    /* Тёплый коричневый градиент для читаемости текста */
     .location-card::before {
       content: "";
       position: absolute;
@@ -624,7 +622,6 @@
       pointer-events: none;
     }
 
-    /* Рваные белые края сверху и снизу */
     .torn-edge {
       position: absolute;
       left: -2%;
@@ -643,7 +640,6 @@
       bottom: -1px;
     }
 
-    /* Адрес поверх фото — тёплый белый с коричневой тенью */
     .location-info {
       position: absolute;
       top: 11%;
@@ -664,7 +660,6 @@
       display: block;
     }
 
-    /* Кнопка «Показать на карте» в цвете капучино */
     .map-btn {
       position: absolute;
       left: 50%;
@@ -697,6 +692,173 @@
 
     .map-btn:active {
       transform: translateX(-50%) translateY(0) scale(0.98);
+    }
+
+    /* ================= БЛОК ПРОГРАММА ДНЯ ================= */
+    .schedule-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4cqw 0 2cqw;
+    }
+
+    .schedule-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.25rem, 5.8cqw, 1.85rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cappuccino-dark);
+      margin-bottom: 7cqw;
+      opacity: 0;
+      transform: translateY(-10px);
+      filter: blur(3px);
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+        filter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+
+    .schedule-block.is-visible .schedule-title {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .timeline {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 6.5cqw;
+      padding: 1cqw 0;
+    }
+
+    /* Центральная вертикальная линия, плавно прорисовывающаяся сверху вниз */
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: linear-gradient(
+        180deg,
+        rgba(179, 143, 107, 0.25) 0%,
+        rgba(124, 75, 39, 0.85) 15%,
+        rgba(124, 75, 39, 0.85) 85%,
+        rgba(179, 143, 107, 0.25) 100%
+      );
+      transform: translateX(-50%) scaleY(0);
+      transform-origin: top center;
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .schedule-block.is-visible .timeline::before {
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      align-items: start;
+    }
+
+    /* Точка на центральной линии */
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 1.6cqw;
+      width: 2.2cqw;
+      height: 2.2cqw;
+      min-width: 8px;
+      min-height: 8px;
+      border-radius: 50%;
+      background-color: var(--cappuccino-dark);
+      box-shadow: 0 0 0 3px rgba(124, 75, 39, 0.18);
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+
+    .schedule-block.is-visible .timeline-dot {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .schedule-block.is-visible .timeline-item:nth-child(1) .timeline-dot { transition-delay: 0.35s; }
+    .schedule-block.is-visible .timeline-item:nth-child(2) .timeline-dot { transition-delay: 0.75s; }
+    .schedule-block.is-visible .timeline-item:nth-child(3) .timeline-dot { transition-delay: 1.15s; }
+    .schedule-block.is-visible .timeline-item:nth-child(4) .timeline-dot { transition-delay: 1.55s; }
+
+    .timeline-content {
+      width: 100%;
+      opacity: 0;
+      filter: blur(3px);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Правые пункты */
+    .timeline-item.right .timeline-content {
+      grid-column: 2;
+      text-align: left;
+      padding-left: 4.5cqw;
+      transform: translateX(18px);
+    }
+
+    /* Левые пункты */
+    .timeline-item.left .timeline-content {
+      grid-column: 1;
+      text-align: right;
+      padding-right: 4.5cqw;
+      transform: translateX(-18px);
+    }
+
+    .schedule-block.is-visible .timeline-item.right .timeline-content,
+    .schedule-block.is-visible .timeline-item.left .timeline-content {
+      opacity: 1;
+      transform: translateX(0);
+      filter: blur(0);
+    }
+
+    .schedule-block.is-visible .timeline-item:nth-child(1) .timeline-content { transition-delay: 0.45s; }
+    .schedule-block.is-visible .timeline-item:nth-child(2) .timeline-content { transition-delay: 0.85s; }
+    .schedule-block.is-visible .timeline-item:nth-child(3) .timeline-content { transition-delay: 1.25s; }
+    .schedule-block.is-visible .timeline-item:nth-child(4) .timeline-content { transition-delay: 1.65s; }
+
+    .timeline-time {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: clamp(1.08rem, 4.5cqw, 1.4rem);
+      color: var(--cappuccino-gold);
+      line-height: 1.1;
+      margin-bottom: 0.8cqw;
+      letter-spacing: 0.02em;
+    }
+
+    .timeline-event {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.92rem, 3.7cqw, 1.15rem);
+      color: var(--cappuccino-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      margin-bottom: 1.4cqw;
+    }
+
+    .timeline-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: clamp(0.72rem, 2.85cqw, 0.9rem);
+      line-height: 1.45;
+      color: #6d533f;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -770,7 +932,7 @@
       <audio id="bgAudio" src="music.mp3" loop preload="none"></audio>
     </main>
 
-    <!-- НИЖЕ: обращение, абзац, календарь и место праздника -->
+    <!-- НИЖЕ: обращение, абзац, календарь, место праздника и программа дня -->
     <section class="invite-content">
       <article class="reveal">
         <h2 class="greeting-title">Дорогие родные!</h2>
@@ -823,7 +985,7 @@
         </div>
       </article>
 
-      <!-- БЛОК МЕСТО ПРАЗДНИКА В КАПУЧИНО-СТИЛЕ -->
+      <!-- БЛОК МЕСТО ПРАЗДНИКА С НОВЫМ АДРЕСОМ -->
       <article class="location-block reveal">
         <h2 class="location-title">Место праздника</h2>
 
@@ -832,7 +994,7 @@
             id="locationPhoto"
             class="location-photo"
             src="Изображение 1.jpeg"
-            alt="Пляжный клуб «Лазурный берег»"
+            alt="Загородный клуб «Тихий берег»"
             loading="lazy"
           />
 
@@ -855,17 +1017,17 @@
             " />
           </svg>
 
-          <!-- Текст на фото -->
+          <!-- Новый адрес локации -->
           <div class="location-info">
-            <span>Пляжный клуб «Лазурный берег»</span>
-            <span>Краснодарский край,</span>
-            <span>пос. Джубга, ул. Морская, 25</span>
+            <span>Загородный клуб «Тихий берег»</span>
+            <span>Московская область,</span>
+            <span>дер. Раздоры, ул. Речная, 12</span>
           </div>
 
           <!-- Кнопка карты в стиле капучино -->
           <a
             class="map-btn"
-            href="https://yandex.ru/maps/?text=Краснодарский%20край%2C%20пос.%20Джубга%2C%20ул.%20Морская%2C%2025"
+            href="https://yandex.ru/maps/?text=Московская%20область%2C%20дер.%20Раздоры%2C%20ул.%20Речная%2C%2012"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -890,6 +1052,61 @@
               Z
             " />
           </svg>
+        </div>
+      </article>
+
+      <!-- БЛОК ПРОГРАММА ДНЯ -->
+      <article class="schedule-block reveal" id="scheduleBlock">
+        <h2 class="schedule-title">Программа дня</h2>
+
+        <div class="timeline">
+          <!-- 15:30 справа -->
+          <div class="timeline-item right">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-time">15:30</div>
+              <div class="timeline-event">Сбор гостей</div>
+              <p class="timeline-desc">
+                Теплая встреча всех гостей на территории оранжереи
+              </p>
+            </div>
+          </div>
+
+          <!-- 16:00 слева -->
+          <div class="timeline-item left">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-time">16:00</div>
+              <div class="timeline-event">Церемония</div>
+              <p class="timeline-desc">
+                Готовим платочки, камеры и поздравления
+              </p>
+            </div>
+          </div>
+
+          <!-- 17:00 справа -->
+          <div class="timeline-item right">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-time">17:00</div>
+              <div class="timeline-event">Банкет</div>
+              <p class="timeline-desc">
+                Время вкусной еды, веселых танцев и, конечно, любви
+              </p>
+            </div>
+          </div>
+
+          <!-- 23:00 слева -->
+          <div class="timeline-item left">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-time">23:00</div>
+              <div class="timeline-event">Финал вечера</div>
+              <p class="timeline-desc">
+                Много объятий и напутствий в семейную жизнь
+              </p>
+            </div>
+          </div>
         </div>
       </article>
     </section>
